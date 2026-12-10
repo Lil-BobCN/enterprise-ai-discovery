@@ -1,0 +1,38 @@
+# B. 数据工程与数据治理工具：各自覆盖 loop 的哪一段
+
+研究日期 2026-12-10。GitHub 数字取自 `gh api` 当日返回值；闭源厂商取官网/官方文档。表中 URL 均于 2026-12-10 访问。证据等级：【已验证】有官方文档或仓库直接支撑；【仅宣称】只有厂商营销页；【无方案】查过仓库与文档，未发现该能力。
+
+| 工具 | 类别 | 覆盖 loop 阶段 | AI 能力（自动执行 / 只建议） | 成熟度证据 | 前提假设 | 来源 URL | 证据等级 |
+|---|---|---|---|---|---|---|---|
+| dbt Core / dbt platform | 转换与建模 | 语义裁决（承载）、代码生成、上线维护 | Core 无 AI；平台侧 AI 已由 dbt Wizard 承担，Copilot 于 2026-11-19 起停售 | 14,270 stars；v2.0.15（2026-12-03）；文档完整 | 已有 warehouse、dbt 项目与 manifest；业务口径需人先写进模型和测试 | https://github.com/dbt-labs/dbt-core ；https://docs.getdbt.com/docs/dbt-ai/copilot-overview | 【已验证】 |
+| dbt Wizard | AI 辅助数据工程 | 语义裁决（读取）、代码生成、验证 oracle（有限）、上线维护 | 自动执行：调查→改文件→跑 dbt 命令→评审；Light/Medium/Heavy 三档验证；官方明说“validation is evidence, not a guarantee” | 平台 Beta、本地 Public preview；2026-09-01 起按 token 计费；文档完整 | 依赖 dbt Information Schema、现有测试/契约/dev target；无法推断业务不变量，需人补充 | https://docs.getdbt.com/docs/platform/wizard-overview ；https://docs.getdbt.com/best-practices/how-to-use-wizard/wizard-3-validate-changes | 【已验证】 |
+| SQLMesh | 转换与建模 | 代码生成（SQL 模板）、验证 oracle、上线维护 | 无 AI；强项是 plan 的环境 diff、breaking change 分类、audits、dev 环境 | 3,371 stars；v0.236.4（2026-10-22）；文档完整；2025-09-03 被 Fivetran 收购 | 需可查询 warehouse 和可对比的 prod 环境；模型仍由人编写 | https://github.com/TobikoData/sqlmesh ；https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation | 【已验证】；AI 为【无方案】 |
+| Dagster | 编排 / 资产 | 上线维护、资产级验证 | Dagster+ AI（early access）：对话排障、主动扫描建 Issue、派 AI agent 开修复 PR | 16,527 stars；1.13.32（2026-12-04）；文档完整 | 已有 asset 定义、运行历史和 Dagster+ 账号 | https://docs.dagster.io/guides/labs/dagster-ai | 【已验证】功能；效果【仅宣称】 |
+| Airbyte | 集成 | 输入获取、上线维护 | MCP 让 Claude/ChatGPT/Cursor 等外部 agent 建/管 pipeline、排障、读日志、改调度；Cloud 可直读源数据 | 22,503 stars；v2.0.0（2025-10-15）；700+ connectors；文档完整 | 源系统凭据、目标 schema；能力限于 connector 覆盖范围 | https://docs.airbyte.com/platform/airbyte-mcp | 【已验证】 |
+| Fivetran | 集成 | 输入获取 | 无 pipeline 生成 AI；定位是“给 AI 供干净数据”，由 dbt/agent 消费 | 闭源；2025-09-03 收购 Tobiko（SQLMesh）；文档完整 | 连接器覆盖、目标 warehouse；schema 映射仍需人 | https://www.fivetran.com/use-case/operations/connect-ai-to-data | 【已验证】；生成为【无方案】 |
+| Great Expectations | 数据质量 | 验证 oracle | 无内置 LLM；随包发布 agent skills，让 Claude Code/Codex/Cursor 通过公开 Python API 建 Data Source、Expectations、Checkpoint | 11,975 stars；1.25.0（2026-11-12）；文档完整 | 期望需人（或 agent）先写；只验证已编码的断言 | https://docs.greatexpectations.io/docs/core/set_up_a_gx_environment/install_agent_skills | 【已验证】 |
+| Soda | 数据质量 / 契约 | 语义裁决（草拟）、验证 oracle、修复 | Soda AI 从元数据草拟 contract 与 checks，人审批；Agentic Cleansing 宣称检测坏记录、生成修复并在源端应用 | soda-core 2,469 stars；v4.34.0（2026-12-08）；商业能力闭源 | 可连元数据；写入源端需权限；变更需人审批 | https://www.soda.io/product/soda-ai ；https://www.soda.io/product/agentic-data-cleansing | 【已验证】产品存在；修复效果【仅宣称】 |
+| Monte Carlo | 数据 + Agent 可观测 | 验证 oracle、上线维护 | Bayes AI teammate：根因定位、建议修复、一键部署；按自治级别运行，改动经人批准 | 闭源；产品页与文档存在；无公开 release | 已有基线流量、血缘、Agent/数据接入；冷启动需学习期 | https://www.montecarlodata.com/bayes | 【已验证】功能；效果与“only”表述【仅宣称】 |
+| Datafold | 数据 diff / 迁移 | 验证 oracle（历史）、上线维护（服务） | 已无 AI 工具产品；转为 DatafoldOS + 前部署工程师的迁移/建模/AI 应用交付服务 | data-diff 2,981 stars，但 2024-05-17 后归档；官网已改为服务模式 | 需两份可比数据与主键；现在是项目制服务，不是自助工具 | https://www.datafold.com/ ；https://github.com/datafold/data-diff | 【已验证】 |
+| OpenMetadata | 元数据 / 目录 | 语义裁决（承载）、给 agent 供上下文 | 2.0 定位 Open Context Layer：context/ontology/memory + MCP server；不生成 pipeline | 15,999 stars；2.1.1（2026-11-24）；文档完整 | 已有元数据、血缘、术语；语义正确性仍要人确认 | https://github.com/open-metadata/OpenMetadata ；https://open-metadata.org/blog/announcing-openmetadata-2-0-the-open-context-layer-for-ai-agents | 【已验证】功能；“trusted context”【仅宣称】 |
+| DataHub | 元数据 / 目录 | 语义裁决（承载） | MCP server；Context Hub 让人审批 AI 提议的 context，再经 MCP/GraphQL 供给 agent | 13,064 stars；v1.9.1（2026-11-19）；文档完整 | 已有 catalog 与血缘；AI 提议必须人审 | https://github.com/datahub-project/datahub | 【已验证】 |
+| Atlan | 元数据 / 目录 | 语义裁决（文档化） | Context Agents（Scout/Scribe/Doc/Lexis/Nexus/Quant）自动写描述、术语、指标文档，人可审 | 闭源；产品页与文档存在 | 已有 query history、lineage、dbt 逻辑；文档质量需人把关 | https://atlan.com/context-agents/ | 【已验证】产品；87% 质量说法【仅宣称】 |
+| Collibra | 治理 / 目录 | 语义裁决（治理层） | AI Command Center 管 AI agent 的可见性、合规与追溯；不做数据工程生成 | 闭源；产品页与文档存在 | 已有治理策略与资产目录；面向 AI 治理而非 pipeline | https://www.collibra.com/learn/ai-command-center | 【已验证】 |
+| Alation | 元数据 / 目录 | 语义裁决（文档化） | ALLIE AI 生成描述、语义搜索；“Alation Agent”是内网连接器代理，不是 AI agent | 闭源；docs.alation.com 可访问，官网主域本次不可达 | 已有 catalog；AI 只做文档与搜索 | https://docs.alation.com/en/latest/steward/AISuggestedDescriptions/index.html | 【已验证】文档；pipeline 生成为【无方案】 |
+| Cube | 语义层 | 语义裁决、验证 oracle（agent 答案） | AI Context Layer + MCP；Cube Evals 用“问题+已知正确答案”的用例给 agent 打分，可回归对比 | 21,366 stars；v1.8.38（2026-12-09）；文档完整 | 指标/join/权限需人先定义；Evals 需人写标准答案 | https://cube.dev/product/ai-context-layer | 【已验证】 |
+| MetricFlow / dbt Semantic Layer | 语义层 | 语义裁决 | 无 AI；把 metric 定义编译成 SQL；参与 Open Semantic Interchange 标准 | MetricFlow 1,915 stars，仓库活跃；dbt SL 为商业产品 | 需人先定义 semantic model 与 metrics | https://github.com/dbt-labs/metricflow ；https://www.getdbt.com/product/semantic-layer | 【已验证】；AI 为【无方案】 |
+| ODCS + datacontract-cli + skills | 数据契约 | 语义裁决、验证 oracle、代码生成（导出） | 规范 v3.2.0；CLI 支持 import/test/lint/breaking change/export；skills 让 coding agent 建约、测试、导出 dbt/GX | ODCS 1,270 stars；CLI 1,131 stars、v1.2.12（2026-12-03）；skills 仓库仅 8 stars | 生产方与消费方先就 schema/SLA 达成一致；需数据访问权限 | https://github.com/bitol-io/open-data-contract-standard ；https://github.com/datacontract/datacontract-skills | 【已验证】 |
+| Altimate Code | AI 数据工程 harness | 代码生成、验证（工具）、上线维护（PR review） | 开源 agent harness：100+ deterministic tools，跑在终端或 Claude Code/Codex 下，自动改 dbt/SQL、开 PR、做 dbt PR 审查 | 824 stars；MIT；2026-12-09 仍在推送；npm 包 | 已有 dbt 项目、warehouse 凭据；工具只保证机械正确 | https://github.com/AltimateAI/altimate-code | 【已验证】 |
+| dlt / dltHub | 集成 | 输入获取、代码生成（脚手架） | dlt 本身无 AI；文档与 “LLM-native workflow” 面向 coding agent；dltHub 提供 agent-native 平台 | 6,197 stars；v1.33.0（2026-12-02）；文档完整 | 源 API 文档/凭据；schema 推断后仍需人确认 | https://github.com/dlt-hub/dlt | 【已验证】；agent-native 效果【仅宣称】 |
+| Mage | 编排 | 代码生成、上线维护 | OSS 无 AI；Mage Pro 的 AI Sidekick / Mage Agent 可建、调试、运维 pipeline | 8,853 stars；0.9.81（2026-11-18）；AI 在闭源 Pro | 已有 Mage 项目与 Pro 订阅 | https://docs.mage.ai/ai/sidekick | 【已验证】 |
+| Kestra | 编排 | 代码生成、上线维护 | UI 内 AI Copilot 建/调试 flow，Plan 模式逐步确认；发布 Agent Skills + MCP 供外部 coding agent 使用 | 30,493 stars；v2.1.0（2026-12-01）；文档完整 | 已有 Kestra 环境；变更需人确认 | https://kestra.io/docs/develop-with-ai/ai-copilot | 【已验证】 |
+
+## 结论
+
+现有工具链能把“给定已裁决的语义”这一段自动化：连接器把数据搬进来，dbt/SQLMesh 按人写好的模型生成 SQL，SQLMesh 的 plan diff、dbt tests、GX/Soda 的 checks、Cube Evals 做机械对照，Dagster+ AI 和 Monte Carlo Bayes 再做监控、根因和修复建议，最后以 PR 或“一键部署”回到人面前。真正卡住的是两头。第一头是语义裁决：catalog（OpenMetadata、DataHub、Atlan、Alation）、语义层（Cube、MetricFlow）和契约（ODCS）都只是存放人已确认的定义，AI 能草拟（Soda AI、Atlan Context Agents、dbt Wizard），但每一家都把最终确认留给人；没有任何工具能从原始数据推出“这个指标的口径应该是什么”。第二头是验证 oracle：所有验证都在检验“已编码的期望”，dbt 官方文档自己写“validation is evidence, not a guarantee”，Datafold 干脆把 data-diff 归档、转做迁移服务；没有一个 oracle 能独立于生成代码判断业务上对不对。所以 agent 可以自动写出并跑通 pipeline，但 loop 在“业务意图 → 可验收语义 → 可信 oracle”这一段仍然断开，工具的前提假设始终是“schema 已干净、口径已定义、正确答案已知”。市场信号也指向同一处：Fivetran 收购 Tobiko、dbt 用 Wizard 取代 Copilot、Datafold 退出工具市场，单点工具正在被“上下文 + agent”平台吸收；同时 dbt、GX、Kestra、Airbyte、datacontract 都在发布 agent skills/MCP，竞争点已从“工具有没有 AI”转为“工具是否把确定性原语暴露给 agent”。
+
+## 三个最关键来源
+
+1. dbt Wizard 的验证边界（官方承认 evidence ≠ guarantee）：https://docs.getdbt.com/best-practices/how-to-use-wizard/wizard-3-validate-changes
+2. Fivetran 收购 Tobiko/SQLMesh（2025-09-03）：https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation
+3. Cube AI Context Layer + Evals（语义层充当 agent oracle 的代表）：https://cube.dev/product/ai-context-layer
