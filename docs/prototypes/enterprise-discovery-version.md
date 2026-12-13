@@ -1,4 +1,4 @@
-# 企业经营问题顾问｜2026-12-13 RC1 版本清单
+# 企业经营问题顾问｜2026-12-13 RC2 版本清单
 
 **制作快照，不是验收结果。** 受测者仅取得[独立试用包](../../trial/企业经营问题顾问-试用版.zip)。评估者另取同版[内部验收清单](enterprise-discovery-acceptance.md)和本清单。以下为冻结指纹；共享时另记固定提交和本清单的 SHA-256，避免文件自引用。没有获准共享位置和回读之前，不算已交接。
 
@@ -7,10 +7,10 @@
 在同一版本的仓库根目录执行 `shasum -a 256` 核对以下文件。ZIP 只含两项，分别对应[启动说明](../../trial/先读我.txt)和[运行规则](../../skills/enterprise-discovery/SKILL.md)，解压后必须与包外文件逐字节相同。
 
 ```text
-77211e60be7de62378335555b9a6a06300c1adb03418c85d8efdbdf597e0515f  trial/企业经营问题顾问-试用版.zip
-8e892f6beae9098131c69e0d828f2bb94db3522e3ec6e5c2c2c9a3ad125a331d  trial/先读我.txt
-03a7a4c02fb5380c0a979c4319633300e14d8e7aa52ecfbca2f757abf5556bda  skills/enterprise-discovery/SKILL.md
-4a0d88c222d35cbf68cf3993eb9df69e38ffaf6661fbf5fb24128a7ec188d5e9  docs/prototypes/enterprise-discovery-acceptance.md
+e388f90f836e2add45a3e3a56cfdf771d4f2e1e96baa56a48b8b687b4e0a92fb  trial/企业经营问题顾问-试用版.zip
+f136da32845e4c0959c712cf1a3880923832d9cdd15b5e0e00d7c1959a59ad47  trial/先读我.txt
+4403b0c67da60a388cbe9956bcc33c154f0010b62fd8b458f27df532512d357b  skills/enterprise-discovery/SKILL.md
+f121434bd51813e7d83c87708eecc39a98b12a1c59e4e34848d5b5de7207af8c  docs/prototypes/enterprise-discovery-acceptance.md
 ```
 
 ```sh
@@ -56,6 +56,16 @@ cmp "$tmp/enterprise-discovery/SKILL.md" skills/enterprise-discovery/SKILL.md
 - [诊断信源查法](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/15d8fed2f89d9c2134897b11cb99021c7a45b206/docs/research/diagnostic-source-paths.md#L5-L34) → 38–66、M–O。保留国家统计局发布、巨潮、EDGAR 与六篇案例；加入披露更正、专业要求的正文和转引核查。国家数据未取得同口径序列，国家标准全文公开系统未证实批次时限条款，不作随包的已证路径；并非认定网站失效。按通用查法继续找适用原文。保留外部资料的适用限制，不预填评测数字。
 - [行动证据](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/89adef318e7d82e258895886d4c73c2348547fcc/docs/research/action-evidence-conditions.md#L45-L81) → 49、75–86、M–R。新增原刊、PubMed、PMC 比较与反查。文书用时与终签是不同终点，不能把组合干预归给单项动作。不带研究数字和评分答案，不把摘要当全文。
 - [什么情况下可以邀请老板继续沟通，能够承诺什么、交接什么？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/34#issuecomment-7661883602) → 88–100、L/S/T。确有具体价值才可主动邀请一次，不以发材料换交流。拒绝和未回应均不追邀。原视频不可确认不猜联系方式。不收集线索、不代发。
+
+## 制作阶段的修订
+
+RC1 固定提交 `43ddabbe972e5504a82f7f99bc063175f4a86225`。在该提交下看同路径文件及指纹。仅用解压包启动的内部两轮模拟中，首轮询问最近一次经历，第二轮原话节选：“本次结论：晚交付已经确认，晚交付的原因尚未确认，AI 排队系统是否值得购买尚未判断。”输入只证实 15:00 承诺可取和 15:45 实际交接，不能证明哪时备妥。C/D 此处未通过。RC2 在第 32、73 行明确同一动作才比较履约、叫停保留待核范围，并将两轮原话及判据加入验收清单。该构造题已接触，不作独立留出。一次定点检查不代替整包复测。
+
+RC2 同题复验（2026-12-13）：两个版本各用一个独立会话，仅提供解压文件和同样两轮业务输入，禁用网络和内网。RC2 首轮问最近一次经历，第二轮原话节选：“但这45分钟不能直接算成眼镜晚配好了45分钟。”随后以实际可取时间为恢复点，未用补录算工时、未建议采购、未要求当场回复。该例的动作区分已纠正；没有观察到问题改写后的再核实、正面推荐或邀请，不判这些能力通过。未控制模型随机性，不作跨场景推断。
+
+制作核验：源码与解压目录经 `quick_validate.py` 校验；核对 ZIP 条目、两项字节及四项指纹。Codex CLI 0.177.3 在隔离个人目录的 `skills/list` 识别并启用该 Skill。仅验证发现，不代替粘贴、附件、原生调用三种实际对话。
+
+公开入口在制作时检查可达性，不判断正文支持。12 个入口中 11 个返回 200，SEC EDGAR 对本次命令行请求返回 403；另用网页工具能读到检索页。保留发布方入口，不能据此断言站点失效或顾问已读。未取得正文时按 O 暂停；具备正常访问条件后再核具体问询与答复。
 
 ## 历史与交接边界
 
