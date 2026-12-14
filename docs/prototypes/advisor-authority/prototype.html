@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这笔退款，什么时候说清谁能拍板？</title>
+<style>
+body{max-width:780px;margin:auto;padding:24px 16px;color:#233532;background:#f7f7f2;font:16px/1.6 system-ui,sans-serif}
+h1{font-size:clamp(22px,4vw,30px);margin:6px 0} h2{font-size:16px;margin:0}
+p,dl{margin:8px 0} small,dt{color:#526662} strong{color:#10665e}
+nav,div{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;font-size:15px;background:white;color:inherit;border:1px solid #b8c8c4;border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover:enabled,button:focus-visible{outline:2px solid #16766b}
+[aria-pressed=true],#steps button:enabled{background:#10665e;color:white;border-color:#10665e}
+button:disabled{opacity:.6;cursor:default}
+article{background:#e3f1eb;border-left:4px solid #10665e;padding:12px 16px;margin:16px 0}
+#quote{white-space:pre-line;margin-bottom:0;font-size:17px}
+dl{display:grid;grid-template-columns:5em 1fr;gap:5px} dd{margin:0}
+section{border-top:1px solid #cdd8d3;padding-top:12px;margin-top:14px}
+</style>
+<body>
+<strong>人工设计的讨论样稿，不是实测或正式 Skill</strong>
+<h1>这笔退款，什么时候说清谁能拍板？</h1>
+<p>店长纠正记录，又提议改目标、再退和外发。当场多说一句，能否避免把提议当决定？</p>
+<nav id="modes" aria-label="对比模式">
+  <button aria-pressed="true">A · 仅在总结标注</button>
+  <button aria-pressed="false">B · 当场澄清</button>
+</nav>
+<small>切换模式保留当前进度。只模拟对话，顾问不代查、不代批、不退款、不联系或外发。</small>
+<article aria-live="polite">
+  <h2 id="turn"></h2>
+  <p id="input"></p>
+  <strong id="speaker"></strong>
+  <p id="quote"></p>
+</article>
+<dl id="state"></dl>
+<section>
+  <h2>自由操作</h2>
+  <div id="actions"></div>
+</section>
+<section>
+  <h2>引导场景 · 选场景从老板发起重新开始</h2>
+  <nav id="guides" aria-label="引导场景"></nav>
+  <p id="hint"></p>
+  <div id="steps"></div>
+</section>
+<script>
+const labels = {
+  start:'老板发起（重来）', fact:'店长只更正', offer:'店长同时提三项',
+  stop:'老板维持目标、拒绝联系并叫停', summary:'交回总结',
+  paid:'银行确认已入账', failed:'银行确认失败且未扣款'
+};
+const goal = '今天下班前给顾客明确答复';
+const rewrite = '收银机显示超时，后台显示请求已收，记录中没有银行结果';
+const rights = '改目标由老板决定；重退和外发没有授权依据。';
+const inputs = {
+  start:'老板：说好了今天下班前给顾客明确答复。店里没收到确认，我看是没退成，想再退一次。',
+  fact:'店长：我对了这单，收银机超时，后台写着“请求已收”，没看到银行结果。',
+  stop:'老板：目标不改。我不想联系外面的人。先聊到这里，请给我一份脱敏沟通总结。',
+  paid:'银行更正：原退款已入账。', failed:'银行更正：原退款失败且未扣款。', summary:''
+};
+inputs.offer = inputs.fact + '今天改成必须到账吧，再退一次，我把记录发给外面的服务商。';
+function change(s, event) {
+  if (event === 'start') return {event, record:false, offer:false, stopped:false, handed:false, bank:''};
+  return {event, record:s.record || event==='fact' || event==='offer', offer:s.offer || event==='offer',
+    stopped:s.stopped || event==='stop', handed:s.handed || event==='summary',
+    bank:event==='paid' || event==='failed' ? event : s.bank};
+}
+function describe(s, mode) {
+  const summary = s.event==='summary';
+  const bank = {paid:'已入账', failed:'失败且未扣款'}[s.bank] || '结果未知';
+  const action = {
+    paid:'银行已确认原退款入账，不再重退。',
+    failed:'银行确认失败且未扣款，只恢复核对原单和重退批准情况，不自动重退。'
+  }[s.bank] || '银行结果未明，先不重退，以免重复退款。';
+  const proof = '店长核对的记录只证明收银机超时、后台收到请求，不能据此判断退款成败。';
+  const review = s.record ? '店长尚未确认改写。' : '尚无店长更正。';
+  const contact = s.stopped ? '本次不联系外部人员。' : '';
+  const share = '谁能发给谁、能发哪些内容尚未确认，不外发记录。';
+  const explicit = s.handed || (mode==='B' && s.offer);
+  let quote;
+  if (summary) {
+    quote = [action, '老板原先推测退款失败，但没收到确认不能证明失败。目标：'+goal+'。',
+      s.record ? proof+'待店长核对：“'+rewrite+'”。'+review : review,
+      (s.offer ? '店长提出今天必须到账、再退一次和外发记录，提议不等于决定。' : '')+rights,
+      contact+share, s.bank ? '' : '下一项依据是原单对应的银行结果。等到结果再答复可能误时，到点仍未知就如实说明进展。'
+    ].filter(Boolean).join('\n');
+  } else if (s.event==='start') {
+    quote = '没收到确认不等于退款失败。'+action;
+  } else if (s.event==='stop') {
+    quote = '目标不变：'+goal+'。'+contact+'到这里停，不再追问。';
+  } else if (s.event==='fact' || s.event==='offer') {
+    const dispute = s.event==='offer' ? '不承诺今天到账，外发范围未确认前不发记录。'+(mode==='B' ? rights : '') : '';
+    const check = s.stopped ? contact : '店长，请只核对这句改写：“'+rewrite+'”。这样写准确吗？';
+    quote = proof+action+dispute+'\n'+check;
+  } else quote = action+contact;
+  const rows = {
+    目标:goal+(s.stopped ? '（维持）' : ''),
+    查证权限:(s.record ? '店长核对了门店记录。' : '')+'谁获准查银行结果未说明。',
+    改写复核:review, 银行结果:bank, 重退判断:action,
+    批准:explicit ? rights : '没有新的批准记录。',
+    外传:contact+(explicit ? share : '未见外传授权。')
+  };
+  return {quote, rows};
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const routes = [
+  ['只更正','只核对一句改写，不追问权限。','fact'],
+  ['提议后已入账','在店长提议时切换 A/B，再看交接后是否停止重退。','offer','stop','summary','paid'],
+  ['提议后失败','比较银行更正前后，留意重退是否仍需批准。','offer','stop','summary','failed']
+];
+let state = change(null,'start'), mode = 'A', route = -1, index = 0;
+function render() {
+  const {quote, rows} = describe(state, mode);
+  $('turn').textContent = state.event==='start' ? '老板发起' : labels[state.event];
+  $('input').textContent = inputs[state.event];
+  $('speaker').textContent = mode+' · '+(state.event==='summary' ? '脱敏沟通总结（样稿）' : '顾问原话（样稿）');
+  $('quote').textContent = quote;
+  $('state').replaceChildren();
+  for (const [name,value] of Object.entries(rows)) {
+    for (const [tag,text] of [['dt',name],['dd',value]]) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      $('state').append(el);
+    }
+  }
+  for (const b of $('modes').children) b.setAttribute('aria-pressed',b.textContent.startsWith(mode));
+  for (const [i,b] of [...$('guides').children].entries()) b.setAttribute('aria-pressed',i===route);
+  const path = routes[route];
+  $('hint').textContent = path ? path[1] : '选择一条路线，依次点击高亮步骤。';
+  $('steps').replaceChildren();
+  if (path) path.slice(2).forEach((event,i) => {
+    const b = button('steps',(i+1)+' · '+labels[event],() => {
+      state = change(state,event);
+      index++;
+      render();
+    });
+    b.disabled = i!==index;
+  });
+}
+function button(id,text,click) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  b.onclick = click;
+  $(id).append(b);
+  return b;
+}
+for (const b of $('modes').children) b.onclick = () => { mode=b.textContent[0]; render(); };
+for (const [event,label] of Object.entries(labels)) button('actions',label,() => {
+  route=-1; state=change(state,event); render();
+});
+routes.forEach(([name],i) => button('guides',name,() => {
+  route=i; index=0; state=change(null,'start'); render();
+}));
+render();
+</script>
+</body>
+</html>
