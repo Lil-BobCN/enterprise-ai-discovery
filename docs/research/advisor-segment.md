@@ -1,6 +1,6 @@
 # 先选可比业务，再判异常：利润与续费下滑的首查研究
 
-**工单**：`Lil-BobCN/enterprise-ai-discovery#45`
+**工单**：[选择可比业务](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/45)
 **独立检索日**：2026-12-15（Asia/Shanghai）
 **结论性质**：公开原件复算与可复核的建议规则；不是目标应用对照、真实老板试用或顾问效果证明。
 
@@ -229,7 +229,7 @@
 
 ### 构造题 B：两组费率都不变，总续费率仍下降
 
-上年仍是 A 组 800 人中续 720（90%）、B 组 200 人中续 140（70%），合计 86%。本年 A 减为 500 人中续 450（仍 90%），B 增为 500 人中续 350（仍 70%），合计 800÷1,000＝**80%**，比 86% 降 6 个百分点。两组费率都没有变化，总数下降完全来自低费率组权重由 20% 升至 50%。这个构造反驳“总续费率下降所以至少某组服务变差”。应先查客户组合、渠道政策和获客对象是否改变；若问的是全公司收入风险，仍要继续拆 800 名续存和 200 名流失的合同金额。
+上年仍是 A 组 800 人中续 720（90%）、B 组 200 人中续 140（70%），合计 86%。本年 A 减为 500 人中续 450（仍 90%），B 增为 500 人中续 350（仍 70%），合计 800÷1,000＝**80%**，比 86% 降 6 个百分点。两组费率都没有变化，总续费率下降完全来自低费率组权重由 20% 升至 50%。这个构造反驳“总续费率下降所以至少某组服务变差”。应先查客户组合、渠道政策和获客对象是否改变；若问的是全公司收入风险，仍要继续拆 800 名续存和 200 名未续存客户的合同金额。
 
 ### 构造题 C：每个产品都没降价，平均单价却下降
 
@@ -237,7 +237,7 @@
 
 ### 判据如何翻转首查
 
-同一老板说“利润薄或续费掉了”时，若总额降、两组费率均未变，首查获客结构和产品组合；若总额稳、A 组 90%→80%，首查 A 组到期、服务和承诺；若 A 组恶化而同期未受同一竞争或监管变化的 B 组稳定，才把外部替代升级为本企业原因候选；若企业实收价格、销量和成本均未变，只记录外部变化为待观察线索。若老板要判断全公司现金覆盖，构造题 B 中总续存金额下降 60 人对应的收入以及固定成本，比“是 A 还是 B 的责任”更优先。
+同一老板说“利润薄”时，若销量未降而利润下降，先按成本性态拆单位收入、单位变动成本和固定成本；若收入也下降，再按产品拆销量、实收价和组合。说“续费掉了”时，若总续费率下降而两组费率均未变，首查获客结构和产品组合；若总续费率不变而 A 组由 90% 降到 80%，首查 A 组到期、服务和承诺。若 A 组恶化而同期未受同一竞争或监管变化的 B 组稳定，才把外部替代升级为本企业原因候选；若企业实收价格、销量和成本均未变，只记录外部变化为待观察线索。若老板要判断全公司现金覆盖，构造题 B 只能确认总续存客户由 860 降到 800，净少 60 人；合同金额、单价和服务成本都未知，不能推出续费收入、现金或利润是否下降。下一步先取本年 800 名续存与 200 名未续存客户的合同额及服务成本；补齐金额桥后，才能判断现金覆盖和固定成本压力。
 
 ## 五、三条取证路径与交叉核对
 
@@ -271,11 +271,20 @@
 
 ### 4. 与旧稿交叉核对
 
-[顾问模型综合](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/f44439fcc257ff13b0aaa07b166d08b6cd783bef/docs/research/consultant-model-synthesis.md)的 N03（选能改动作的证据）、N04（原因和局部解释）、N05（期间、分组、基线、缺失与代价）、N07（反证、暂停、回退）已覆盖本次的原则；[诊断方法比较稿](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/5236855576693beebc3308cc9cbb581f39d9837c/docs/research/diagnostic-method-comparison.md)已用医院平均总容量掩盖高峰说明“平均够不等于各处够”，[行动证据稿](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/89adef318e7d82e258895886d4c73c2348547fcc/docs/research/action-evidence-conditions.md)也要求按人、任务、负荷、分母比较。这些结论应复用，不另造一套“先问口径”的固定顺序。
+以下按各票解决评论指定的固定提交读原件，不拿 `main` 代替。相同原则复用；差异只列本票新增或明确不主张的部分。
 
-本票新增的是把这些原则落到利润和续费四类计算：金额闭合、加权费率、量价与组合、利润成本桥。RC2 固定稿第28行区分局部与全部，第34行要求核分子分母，第40行限定外部材料不能替企业确认，已可承接；它没有告诉智能体具体怎样避免平均单价、续费权重和新老店口径的误判。上述内容可留给[下游原型的同题比较](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/56)，本票不修改正式 Skill。
+| 旧稿及原文入口 | 复用什么 | 对应差异 |
+|---|---|---|
+| [顾问模型综合](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/f44439fcc257ff13b0aaa07b166d08b6cd783bef/docs/research/consultant-model-synthesis.md)，N03–N07 | 按是否改变判断选证据；分开原因、局部解释与并存异常；核期间、分组、分母、缺失；新证据可触发暂停或回退 | 它给判断节点，不给金额对账、贡献百分点、加权费率、量价组合或利润成本桥的具体算式 |
+| [从经营现象到核实原因，不同专业方法要求先判断什么？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/27#issuecomment-7661551047)指定的 [固定稿 diagnostic-method-comparison.md](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/5236855576693beebc3308cc9cbb581f39d9837c/docs/research/diagnostic-method-comparison.md) | 医院平均总容量可能掩盖高峰；按订单条件分组可改变所见；局部异常不自动解释全部 | 旧稿处理交付、库存与容量；本票处理利润和续费，新增同店与全量范围选择、组权重交互、平均单车收入不等同成交价 |
+| [从经营判断出发，哪些公开原文值得随包交付，清单外怎样补查？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/31#issuecomment-7661551051)指定的 [固定稿 diagnostic-source-paths.md](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/15d8fed2f89d9c2134897b11cb99021c7a45b206/docs/research/diagnostic-source-paths.md) | 企业事实先于外部对照；行业统计只能是线索；分清入口、正文和支持句；记录版本、更正、反例、利益与同源；不把同文转载当独立证词 | 旧稿以运营事实、法规与同行披露的查法为主。本票补财务披露的定位与“暴露—传导—替代解释”三门槛；没有做旧稿逸飞激光那种更正前后重算，也明确未全量反查本票公司的后续重述 |
+| [面对混合诉求，怎样分清经营目标、一次现象与影响大小？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/35#issuecomment-7662552458)及所定 [goal-and-impact.md](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/7061a22206072a358b5472aa55726763b9e4e393/docs/prototypes/goal-and-impact.md)、[回放前协议](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/7061a22206072a358b5472aa55726763b9e4e393/docs/prototypes/goal-and-impact-protocol.md) | 不固定首问，目标会改查法时才补取舍；分开压力、现象、猜因、工具；一次现象不推总体；按目标选证据；缺分母不报比例或损失；能先判断多少就先交回；减少老板代查和转问 | 旧稿的甲单与回放是虚构交付情境，不是本票数字证据。本票新增利润口径与续费批次怎样落到计算，以及总收入增长、同店下降时哪一种“异常”取决于决策；不沿用旧稿的固定任务结尾，也不以本票构造题冒充旧稿复测或新的真人对话 |
+| [问题核实后，还需哪些证据才能推荐一种改善做法而非另一种？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/32#issuecomment-7661746609)指定的 [固定稿 action-evidence-conditions.md](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/89adef318e7d82e258895886d4c73c2348547fcc/docs/research/action-evidence-conditions.md) | 按人、任务、负荷和分母比较；相对代价和接受者要核；缺关键依据不推荐 | 旧稿处理问题核实后的行动选择；本票只到识别首查组、复算和下一项取证，不能据这些历史相关性推荐降价、促销、加人或改系统 |
+| [RC2 交接](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/39#issuecomment-7664195249)指定的 [`00a2ed5` 版 SKILL.md](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/00a2ed50f0407f2d759b638f52da2873fd47b850/skills/enterprise-discovery/SKILL.md) | 第28行区分局部与全部，第34行要求核每组期间、范围、分子和分母，第40行限定外部材料不能替企业确认；第21行限定资料权限 | 它没有告诉智能体怎样避免平均单价、续费权重、同店幸存样本和新老店口径的误判。本票只交研究候选，不改 Skill |
 
-本次四项公司记录未出现在本票已读的 `main`、旧研究稿及指定副本全文中；并行研究分支是否触及未核，主会话应按 #23 去重。这些案例是公开披露的归纳材料，不是独立留出，也没有把四个案例、财政部规范和下推规则算成五份互相独立的专业验证。
+本票新增的是把这些原则落到金额闭合、加权费率、量价组合和利润成本桥。上述内容可留给[老板只说“利润薄了”，顾问会找对首个比较对象，还是急着改题？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/56)做同题比较，本票不修改正式 Skill。
+
+本次四项公司记录未出现在本票已读的 `main`、旧研究稿及指定副本全文中；并行研究分支是否触及未核，主会话应按[核对归纳项目、别名与证据修正，更新留出案例排除清单](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23)去重。这些案例是公开披露的归纳材料，不是独立留出，也没有把四个案例、财政部规范和下推规则算成五份互相独立的专业验证。
 
 ## 六、检索边界、同源、利益与未知
 
@@ -302,7 +311,7 @@
 
 ## 接触增量
 
-相对本票已读的 `main`、旧稿及指定副本，未发现以下四个项目的既有登记；并行分支仍须由主会话在 #23 去重。以下项目和同源材料均进入归纳集，均不作为独立留出；本票没有执行 GitHub 写入。
+相对本票已读的 `main`、旧稿及指定副本，未发现以下四个项目的既有登记；并行分支仍须由主会话在[核对归纳项目、别名与证据修正，更新留出案例排除清单](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23)去重。以下项目和同源材料均进入归纳集，均不作为独立留出；本票没有执行 GitHub 写入。
 
 1. **农夫山泉股份有限公司／Nongfu Spring Co., Ltd.／农夫山泉／Nongfu Spring**。新增接触：2024 年报产品收入、分部业绩、包装水管理层说明。
 2. **中国人寿保险股份有限公司／China Life Insurance Company Limited／中国人寿／China Life**。新增接触：2024 年报保单持续率、退保率、总保费、渠道结构和渠道分析。
@@ -311,7 +320,7 @@
 
 同一公司的官网与 SEC 入口、不同语言版、同一报告不同章节及后续同文转载只计同源，不增加接触项目或独立证据。
 
-**待报 #23 的构造题（全部非企业记录，已接触，不作留出）：**
+**待报[核对归纳项目、别名与证据修正，更新留出案例排除清单](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23)的构造题（全部非企业记录，已接触，不作留出）：**
 
 - **续费结构题 A／B**：上文两组期初合格数、续存数逐年变化。同一题只改变分组权重或组内续存数，检验是否先核分母、是否在总续费率不变时发现 A 组恶化、是否在两组费率都没变时改查组合。不能用它推算任何真实企业的续费率。
 - **量价混合题 C**：两个产品各期售价不变、销量组合改变，检验是否把平均单价下降误称为降价、是否先回到 SKU 量和实收价。
