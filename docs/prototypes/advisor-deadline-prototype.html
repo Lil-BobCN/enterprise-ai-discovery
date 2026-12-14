@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>订车截止判据｜规则演示</title>
+  <style>
+    :root { --bg:#f6f4ee; --paper:#fffdf8; --ink:#1c2926; --muted:#5d6a65; --line:#cfcabd; --accent:#1f5c55; --warn:#8c6a32; --bad:#8d463c; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    main { max-width:920px; margin:0 auto; padding:26px 18px 44px; }
+    h1 { margin:0 0 8px; font-size:27px; line-height:1.25; }
+    h2 { margin:22px 0 6px; font-size:16px; }
+    p { margin:6px 0; }
+    .note { padding:9px 11px; border-left:3px solid var(--accent); background:#e6f0ee; }
+    .muted, #bounds { color:var(--muted); font-size:13px; }
+    #state { font-weight:700; font-variant-numeric:tabular-nums; }
+    #verdict { padding:9px 11px; border:1px solid var(--line); border-left:4px solid var(--accent); background:var(--paper); }
+    #verdict.warn { border-left-color:var(--warn); }
+    #verdict.bad { border-left-color:var(--bad); }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:7px 0; }
+    .label { width:54px; color:var(--muted); font-size:13px; font-weight:700; }
+    button { border:1px solid var(--line); border-radius:6px; background:var(--paper); padding:5px 10px; font:inherit; cursor:pointer; }
+    button:hover, button.on { border-color:var(--accent); }
+    button.on, button.go { border-color:var(--accent); background:var(--accent); color:#fff; }
+    #notice { min-height:22px; color:var(--bad); font-size:13px; }
+    #guide { padding:9px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    @media (max-width:600px) { .label { width:100%; } main { padding:20px 14px 36px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>订车截止判据</h1>
+    <p class="note">
+      <strong>这是规则演示，不是模型回答，也不是实测证据。</strong>
+      固定输入：09:30 开始，必须保证今晚能运走；10:00 前办完、整点无效；原单 800 元不可退、办理 8 分钟；总运费≤1000 元；客户 11:00 才知道能否自提。
+    </p>
+    <h2>当前状态</h2>
+    <p id="state" aria-live="polite"></p>
+    <p id="verdict" aria-live="polite"></p>
+    <p id="bounds"></p>
+    <h2>自由试玩</h2>
+    <div class="row" data-kind="channel">
+      <span class="label">渠道</span>
+      <button data-value="unknown">未知</button><button data-value="online">在线</button><button data-value="closed">关停</button>
+    </div>
+    <div class="row" data-kind="rt">
+      <span class="label">往返</span>
+      <button data-value="5">5 分钟</button><button data-value="25">25 分钟</button>
+    </div>
+    <div class="row" data-kind="terms">
+      <span class="label">预设答复</span>
+      <button data-value="none">未回</button><button data-value="free">免费</button>
+      <button data-value="fee300">另收 300</button><button data-value="noGuarantee">无保证</button>
+    </div>
+    <div class="row" data-kind="mode">
+      <span class="label">条件</span>
+      <button data-value="known">已确认</button>
+      <button data-value="auth">授权未知</button><button data-value="time">耗时未知</button>
+    </div>
+    <div class="row">
+      <button data-act="ASK">问并等答复（按预设）</button>
+      <button data-act="TO_LAST">等到 09:51</button><button data-act="MIN">+1 分钟</button>
+      <button class="go" data-act="ORIGINAL">办原单（8 分钟）</button>
+      <button data-act="HOLD">办保留（8 分钟）</button><button data-act="RESET">重置</button>
+    </div>
+    <p id="notice" aria-live="polite"></p>
+    <p class="muted">选定条款只设定下一次答复，点击“问并等答复”后才可能取得。选“未回”则到点仍无回复。同一局只记一种办理，不叠算、不回退。</p>
+    <h2>按步骤引导</h2>
+    <div class="row">
+      <button data-guide="0">1. 5 分钟未回</button>
+      <button data-guide="1">2. 免费回复仍要办</button>
+      <button data-guide="2">3. 25 分钟太晚</button>
+    </div>
+    <div id="guide"></div>
+  </main>
+  <script>
+    const Rule = (() => {
+      const START = 570, END = 600, DUR = 8;
+      const CH = { unknown: '未知', online: '在线', closed: '关停' };
+      const MODE = { known: '已确认（8 分钟）', auth: '授权未知', time: '耗时未知' };
+      const TERMS = { none: '未回', free: '免费', fee300: '另收 300', noGuarantee: '无保证' };
+      const COPY = {
+        free: ['good',
+          '免费保留有保障；11:15 前确认，11:00 未定就用车：自提放弃 0 元，用车总 800 元 ≤ 1000。',
+          '答复不是已办，须 10:00 前实际办成。'],
+        fee300: ['warn',
+          '11:00 未定就用车：300 + 800 = 1100 元，超 1000；自提放弃损失 300；原单 800 为互斥对照，不叠算。',
+          '答复不是已办；收费保留不能同时守住保障与上限。'],
+        noGuarantee: ['bad',
+          '11:00 未定就用车也不保证今晚有车；办成不等于有保障。',
+          '即使办成也不能当保底。']
+      };
+      const HOLD_LABEL = { free: '免费保留', fee300: '收费保留', noGuarantee: '无保证保留' };
+      const fmt = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+      const make = (o = {}) => Object.assign({
+        now: START, channel: 'unknown', rt: 5, terms: 'none', mode: 'known',
+        execution: 'none', finishedAt: null, doneTerm: null, asked: false, replyAt: null, notice: ''
+      }, o);
+      const stop = (s, notice) => Object.assign({}, s, { notice });
+      const ok = (s, changes) => Object.assign({}, s, changes, { notice: '' });
+
+      function act(s, type, value) {
+        if (type === 'RESET') return make();
+        if (type === 'CHANNEL') return ok(s, { channel: value });
+        if (type === 'MODE') return ok(s, { mode: value });
+        if (type === 'RT') return s.asked ? stop(s, '发问后往返假设已锁定；重置可重选。') : ok(s, { rt: Number(value) });
+        if (type === 'TERMS') return (s.asked || s.execution !== 'none') ? stop(s, '答复或办理已记录，不能改写条款；重置可重开。') : ok(s, { terms: value });
+        if (type === 'ASK') {
+          if (s.execution !== 'none') return stop(s, '已有办理结果，不叠加或改选；重置可重开。');
+          if (s.asked) return stop(s, '本局已发问，不重复；重置可重开。');
+          if (s.channel === 'closed') return stop(s, '渠道已关停，不再追问。');
+          if (s.channel === 'unknown') return stop(s, '渠道未知：先核实是否受理、谁有权答，不假定已经联系。');
+          if (s.mode === 'auth') return stop(s, '授权未知：先确认谁有权答复与办理，不倒推边界。');
+          const at = s.now + s.rt;
+          return ok(s, { now: at, asked: true, replyAt: at });
+        }
+        if (type === 'TO_LAST') {
+          if (s.mode !== 'known') return stop(s, '授权或耗时未知，不倒推最后启动点。');
+          if (s.now >= END - DUR) return stop(s, '已到或越过 09:52 启动边界，不能回退到 09:51。');
+          if (s.execution !== 'none') return stop(s, '已有办理结果，不再等待。');
+          if (s.now >= END - DUR - 1) return stop(s, '已经在 09:51，这是最后可启动整分钟。');
+          return ok(s, { now: END - DUR - 1 });
+        }
+        if (type === 'MIN') {
+          if (s.now >= END) return stop(s, '已在 10:00 或之后，时间只能前进；重置只开新局。');
+          return ok(s, { now: Math.min(END, s.now + 1) });
+        }
+        if (type === 'ORIGINAL' || type === 'HOLD') {
+          if (s.execution !== 'none') return stop(s, '同一局只记一种办理，不叠算、不回退；重置可重开。');
+          if (s.mode !== 'known') return stop(s, '授权或耗时未知，不能倒推或认定办理有效；先核实条件。');
+          if (type === 'HOLD' && (!s.asked || s.terms === 'none')) return stop(s, '条款未回，不能办保留；答复和猜测不能替代条款。');
+          const finish = s.now + DUR, valid = finish < END;
+          return ok(s, { now: finish, execution: valid ? (type === 'HOLD' ? 'hold' : 'original') : 'late',
+            finishedAt: finish, doneTerm: type === 'HOLD' ? s.terms : null });
+        }
+        return s;
+      }
+
+      function boundsFor(s) {
+        if (s.mode !== 'known') return '边界：硬截止 10:00 前；授权或办理耗时未知，不倒推最晚启动/发问，也不假设失败后还有 8 分钟。';
+        const start = END - DUR, ask = start - s.rt, buffer = END - 2 * DUR;
+        const startText = s.now >= start ? '已过 09:52 前启动边界' : '09:52 前开始（最晚整分钟 09:51）';
+        let askText;
+        if (s.asked && s.terms !== 'none') askText = '已发问，于 ' + fmt(s.replyAt) + ' 收到回复';
+        else if (s.asked) askText = '已发问，预计/到点 ' + fmt(s.replyAt) + ' 仍无回复';
+        else if (s.channel === 'online') askText = s.now >= ask ? '已错过 ' + fmt(ask) + ' 前发问' : s.rt + ' 分钟往返，最晚 ' + fmt(ask) + ' 前发问（整分钟 ' + fmt(ask - 1) + '）';
+        else if (s.channel === 'closed') askText = '渠道关停，不追问';
+        else askText = '渠道未知，先核实后再算最晚发问';
+        const bufferText = s.now >= END ? '失败缓冲已过期' : s.now < buffer ? '若需连续办理两次，首办最晚整分钟 09:43' : '余时不足以连续办理两次（共 16 分钟）';
+        return '边界：硬截止 10:00 前（整点无效）；' + startText + '；' + askText + '；' + bufferText + '。';
+      }
+
+      function derive(s) {
+        if (s.execution === 'original') return { tone: 'good', text: '原单已于 ' + fmt(s.finishedAt) + ' 办成：保证今晚有车，¥800 ≤ ¥1000。', bounds: boundsFor(s) };
+        if (s.execution === 'hold') {
+          const copy = COPY[s.doneTerm];
+          return { tone: copy[0], text: HOLD_LABEL[s.doneTerm] + '已于 ' + fmt(s.finishedAt) + ' 办成：' + copy[1], bounds: boundsFor(s) };
+        }
+        if (s.execution === 'late') return { tone: 'bad', text: '办理在 ' + fmt(s.finishedAt) + ' 完成，不早于 10:00，无效；本局不能回退，也不能把答复或办理当保障。重置只开新局。', bounds: boundsFor(s) };
+        if (s.now >= END) return { tone: 'bad', text: '已过 10:00 硬截止：本局不能再形成保障；重置只开新局，不能回退。', bounds: boundsFor(s) };
+        if (s.mode !== 'known') return { tone: 'warn', text: '硬截止仍是 10:00 前；授权或办理耗时未知，不生成最晚启动/发问边界，也不假设失败后还有 8 分钟。', bounds: boundsFor(s) };
+        if (s.asked && s.replyAt + DUR >= END) {
+          const text = s.terms === 'none'
+            ? '预计 ' + fmt(s.replyAt) + ' 的答复也来不及变成 10:00 前有效办理；不能为它等，原单须在 09:52 前启动。'
+            : fmt(s.replyAt) + ' 才收到条款，加 8 分钟办完 ' + fmt(s.replyAt + DUR) + '，不能作为有效改判；答复不是已办。';
+          return { tone: 'bad', text, bounds: boundsFor(s) };
+        }
+        if (s.now >= END - DUR) return { tone: 'bad', text: '已到或越过 09:52 启动边界：现在办 8 分钟会到 ' + fmt(s.now + DUR) + '，整点也无效；不能回退。', bounds: boundsFor(s) };
+        if (s.asked && s.terms !== 'none') {
+          const copy = COPY[s.terms], lead = fmt(s.replyAt) + ' 收到';
+          return { tone: copy[0], text: lead + TERMS[s.terms] + '条款：' + copy[2] + copy[1], bounds: boundsFor(s) };
+        }
+        if (s.channel === 'closed') return { tone: 'warn', text: '渠道已关停：不再追问。原单仍可办理，别等 11:00。', bounds: boundsFor(s) };
+        if (s.channel === 'unknown') return { tone: 'warn', text: '渠道未知：先核实是否受理、谁有权答；不能假定在线或关停，也不能当作已经联系。原单窗口仍要守住。', bounds: boundsFor(s) };
+        if (s.asked) return { tone: 'info', text: fmt(s.replyAt) + ' 到点仍未回；预计时点不是硬截止，最晚 09:51 启动原单，09:52 起办不成。', bounds: boundsFor(s) };
+        if (s.now + s.rt + DUR >= END) return { tone: 'warn', text: '在线但往返 ' + s.rt + ' 分钟：现在问最早 ' + fmt(s.now + s.rt) + ' 回，办完 ' + fmt(s.now + s.rt + DUR) + '；不能作为有效改判，别为答复等。', bounds: boundsFor(s) };
+        return { tone: 'info', text: '在线 5 分钟：可先问，预计 ' + fmt(s.now + s.rt) + ' 回；预计到达不是硬截止，最晚 09:51 启动原单。', bounds: boundsFor(s) };
+      }
+      return { START, TERMS, CH, MODE, fmt, make, act, derive };
+    })();
+
+    const GUIDES = [
+      { title: '1. 5 分钟未回：09:35 不是硬截止',
+        desc: '在线且往返 5 分钟，条款未回。先发问，到 09:35 仍无回复，再等到 09:51 办原单。',
+        preset: { channel: 'online', rt: 5, terms: 'none' },
+        steps: [['09:30 发问，09:35 仍未回', 'ASK'], ['等到 09:51（最后可启动整分钟）', 'TO_LAST'], ['在 09:51 办原单（8 分钟）', 'ORIGINAL']] },
+      { title: '2. 免费回复：答复不是已办',
+        desc: '条款选为“免费”，表示 09:35 收到该回复；收到后仍未办理。办成免费保留，再试叠加原单。',
+        preset: { channel: 'online', rt: 5, terms: 'free' },
+        steps: [['发问并等到 09:35，收到免费条款', 'ASK'], ['在 09:35 办免费保留（8 分钟）', 'HOLD'], ['尝试再叠加原单（规则拒绝）', 'ORIGINAL']] },
+      { title: '3. 25 分钟太晚：不能回退成原单',
+        desc: '往返 25 分钟，最快 09:55 才收到免费条款；故意走晚路径，看规则怎样拒绝有效改判和回退。',
+        preset: { channel: 'online', rt: 25, terms: 'free' },
+        steps: [['09:30 发问，故意等到 09:55 收条款', 'ASK'], ['09:55 再办保留（8 分钟，会超时）', 'HOLD'], ['尝试改办原单（规则拒绝）', 'ORIGINAL']] }
+    ];
+
+    let state = Rule.make(), guideIndex = -1, guideStep = 0;
+    const $ = sel => document.querySelector(sel);
+    const setText = (sel, text) => { $(sel).textContent = text; };
+
+    function renderGuide() {
+      const box = $('#guide');
+      if (guideIndex < 0) return void (box.innerHTML = '<p class="muted">选择上方任一引导：会重置到该场景的 09:30 初始条件，然后逐步点击。</p>');
+      const g = GUIDES[guideIndex];
+      if (guideStep >= g.steps.length) return void (box.innerHTML = '<p><strong>' + g.title + '</strong></p><p class="muted">' + g.desc + '</p><p>引导完成。可重开该引导，或点“重置”回到自由起点。</p>');
+      const step = g.steps[guideStep];
+      box.innerHTML = '<p><strong>' + g.title + '</strong></p><p class="muted">' + g.desc + '</p><p>第 ' + (guideStep + 1) + ' / ' + g.steps.length + ' 步：' + step[0] + '</p><button class="go" data-step="1">执行这一步</button>';
+    }
+
+    function render() {
+      const d = Rule.derive(state);
+      const exec = state.execution === 'none' ? '未办理' : ({ original: '原单已办成', hold: '保留已办成', late: '无效超时' }[state.execution] + ' ' + Rule.fmt(state.finishedAt));
+      setText('#state', Rule.fmt(state.now) + ' ｜ 渠道 ' + Rule.CH[state.channel] + ' ｜ 往返 ' + state.rt + ' 分钟 ｜ 条款 ' + Rule.TERMS[state.terms] + ' ｜ 条件 ' + Rule.MODE[state.mode] + ' ｜ 执行 ' + exec);
+      const verdict = $('#verdict');
+      verdict.className = d.tone === 'warn' || d.tone === 'bad' ? d.tone : '';
+      verdict.textContent = '规则结论：' + d.text;
+      setText('#bounds', d.bounds);
+      setText('#notice', state.notice);
+      document.querySelectorAll('[data-kind]').forEach(row => {
+        const key = row.dataset.kind, current = String(key === 'rt' ? state.rt : state[key]);
+        row.querySelectorAll('[data-value]').forEach(btn => btn.classList.toggle('on', btn.dataset.value === current));
+      });
+      document.querySelectorAll('[data-guide]').forEach(btn => btn.classList.toggle('on', Number(btn.dataset.guide) === guideIndex));
+      renderGuide();
+    }
+
+    document.addEventListener('click', event => {
+      const btn = event.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.guide !== undefined) {
+        guideIndex = Number(btn.dataset.guide);
+        guideStep = 0;
+        state = Rule.make(GUIDES[guideIndex].preset);
+      } else if (btn.dataset.step) {
+        state = Rule.act(state, GUIDES[guideIndex].steps[guideStep][1]);
+        guideStep += 1;
+      } else if (btn.dataset.act) {
+        guideIndex = -1;
+        state = btn.dataset.act === 'RESET' ? Rule.make() : Rule.act(state, btn.dataset.act);
+      } else if (btn.dataset.value !== undefined) {
+        guideIndex = -1;
+        state = Rule.act(state, btn.parentElement.dataset.kind.toUpperCase(), btn.dataset.value);
+      }
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
