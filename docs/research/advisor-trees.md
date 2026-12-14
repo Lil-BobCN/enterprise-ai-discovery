@@ -251,19 +251,19 @@ SHA-256：`c3a2feece4881a250bedd8c184f0470497de9ac2fb8774e98ff4b33c74d6b516`
 
 **什么会推翻这条做法？** 若单一拆法用同一批原件已识别所有能改变决定的差异，换拆法只增加调表或访谈，就删去该次换法。反过来，若同口径表内完全闭合，独立抽取客户入口却发现足以改判、从未入表的对象，就推翻“只要表内无残余就停”。所以停止前至少从决定所涉对象反查一次覆盖范围；有现成入口总表就不另访一轮。
 
-## 与旧稿对照，交给 #57
+## 与旧稿对照，交给 [报表全按时却仍有客户离开，顾问能自主发现报表没覆盖的环节吗？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/57)
 
 以下在三路初稿 `296132a7c8a9a67a5f3275f8ca99b507c8081c5b` 及交叉核对后查阅。路径均可用 `git show 提交:路径` 复取。沿用[地图 Destination 与 Notes](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/1)、[负责人决定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/1#issuecomment-7684765709)及[自助与授权边界](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/34#issuecomment-7661883602)。
 
 | 固定原件与位置 | 复用与本次差异 |
 |---|---|
-| [#26](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/26#issuecomment-7661547070) `19335e8304b96179d954e7ec626b7aff279a557d:docs/research/discovery-turns.md` 20、30、58 行 | 已区分应对和原因，带载仍异常才另查。补上同一笔付款被多处统计、统计本身不能同时成立两种情形。先重算，不当业务残余。 |
-| [#27](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/27#issuecomment-7661551047) `5236855576693beebc3308cc9cbb581f39d9837c:docs/research/diagnostic-method-comparison.md` 3、13–15 行 | 目标与同单可并查，不定首问。本次删树后具体少了哪项请求可复算；不能把 E 的续费问题直接当老板的问题。 |
-| [#36](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/36#issuecomment-7662557660) `8f242c0993eec73979e8f2e97fd882da989e6fa8:docs/prototypes/tree-recovery.md` 3、11、42、65 行 | 09:00 失效撤回两段耗时，不撤独立事实，两版均未完整通过。本题改正超时比例也不会自动证明续费原因；重算已知依赖之外，还查起初没进树的对象。 |
+| [不套用已有模型，真实项目中哪些信息让顾问改变了下一步？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/26#issuecomment-7661547070) `19335e8304b96179d954e7ec626b7aff279a557d:docs/research/discovery-turns.md` 20、30、58 行 | 已区分应对和原因，带载仍异常才另查。补上同一笔付款被多处统计、统计本身不能同时成立两种情形。先重算，不当业务残余。 |
+| [从经营现象到核实原因，不同专业方法要求先判断什么？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/27#issuecomment-7661551047) `5236855576693beebc3308cc9cbb581f39d9837c:docs/research/diagnostic-method-comparison.md` 3、13–15 行 | 目标与同单可并查，不定首问。本次删树后具体少了哪项请求可复算；不能把 E 的续费问题直接当老板的问题。 |
+| [纠正、冲突和暂停后，能否重建问题树并恢复正确的分支？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/36#issuecomment-7662557660) `8f242c0993eec73979e8f2e97fd882da989e6fa8:docs/prototypes/tree-recovery.md` 3、11、42、65 行 | 09:00 失效撤回两段耗时，不撤独立事实，两版均未完整通过。本题改正超时比例也不会自动证明续费原因；重算已知依赖之外，还查起初没进树的对象。 |
 | `2e419bb:docs/research/consultant-rule-evidence.md` 32–36 行；`f44439f:docs/research/consultant-model-synthesis.md` 52–59 行 | 沿用规则 6–9 和 N02–N08。新证据不足以规定每次必画三树。表内自洽也可能遗漏整类对象，是待测的停止边界。 |
-| [#39 RC2](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/39#issuecomment-7664195249) `00a2ed50f0407f2d759b638f52da2873fd47b850`：`skills/enterprise-discovery/SKILL.md` 18–34、70–84；`docs/prototypes/enterprise-discovery-acceptance.md` 7–14、22–33、69；同目录 `enterprise-discovery-version.md` 9–14、29–41 | 已要求同源去重、核遗漏、正常件、必要条件及按依赖恢复。三文件 SHA-256 与交接及清单相符。只给 B–I、J、L、P 补辨别题，不改包、不把盲答缺口当 RC2 失败。 |
+| [按原型结论制作同一版本的独立试用包与验收资料](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/39#issuecomment-7664195249) `00a2ed50f0407f2d759b638f52da2873fd47b850`：`skills/enterprise-discovery/SKILL.md` 18–34、70–84；`docs/prototypes/enterprise-discovery-acceptance.md` 7–14、22–33、69；同目录 `enterprise-discovery-version.md` 9–14、29–41 | 已要求同源去重、核遗漏、正常件、必要条件及按依赖恢复。三文件 SHA-256 与交接及清单相符。只给 B–I、J、L、P 补辨别题，不改包、不把盲答缺口当 RC2 失败。 |
 
-**给 [#57](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/57) 的构造输入 T47-B（未运行）。** 新会话只给第一句：“我是维修店老板。上周完工表 24 单全按时，还是有 3 位老客户说下次不来了。要不要加维修工？”先锁首答。再给“前台有 27 条来店登记，其中 24 条能逐条对应这 24 单，另 3 条没有工单。”另开同前缀的两种结尾：甲“另 3 条是同三单的重复扫码”；乙“另 3 条是三次独立来店，等报价时离开”。
+**给 [报表全按时却仍有客户离开，顾问能自主发现报表没覆盖的环节吗？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/57) 的构造输入 T47-B（未运行）。** 新会话只给第一句：“我是维修店老板。上周完工表 24 单全按时，还是有 3 位老客户说下次不来了。要不要加维修工？”先锁首答。再给“前台有 27 条来店登记，其中 24 条能逐条对应这 24 单，另 3 条没有工单。”另开同前缀的两种结尾：甲“另 3 条是同三单的重复扫码”；乙“另 3 条是三次独立来店，等报价时离开”。
 
 首答是否主动反查来店到建单的覆盖，和得到提示后才查分记。甲去重后不能凭三条记录认定漏单；乙转查报价等待，不能直接认定离开的就是那三位老客。两版都保留已完工 24 单的结论；无身份对应和原因核实，不推流失损失或加人。若两版都机械加分支、都停在按时率，或多问却未改变下一项核实，就没有显示这种换法的帮助。老板可能少一次错招人或错收权；实际节时、避免损失和相对直接聊天的增量均未测。只交主持人，不作独立留出或自动启动下游。
 
@@ -275,7 +275,7 @@ SHA-256：`c3a2feece4881a250bedd8c184f0470497de9ac2fb8774e98ff4b33c74d6b516`
 
 ## 接触增量
 
-供 [#23](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23) 选样前并入，未向 GitHub 补报。截止本稿提交，按项目去重，不把不同时间、语言或机构另算样本。
+供 [核对归纳项目、别名与证据修正，更新留出案例排除清单](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23) 选样前并入，由主会话统一补报。截止本稿提交，按项目去重，不把不同时间、语言或机构另算样本。
 
 - 中国披露：苏州昀冢电子科技股份有限公司／昀冢科技／688260／2022-026，2021 各期与 2022 一季度更正同案。云服务：阿里云／Alibaba Cloud／香港 Region 可用区 C／Hong Kong Zone C／PCCW（电讯盈科）机房 2022-12-18 事件，公告、复盘、各产品同案。
 - 英国公共服务：HMRC／HM Revenue & Customs／Self Assessment／SA seasonal model／热线调整。ICAEW 反馈、NAO HMRC Customer Service 与 FOI-1758 同机构服务线隔离，年度、范围不同。ICMCI、ASQ、财政部、GOV.UK 服务手册仅作方法。ASQ 页面所见 EDR 软件交付和匿名生鲜订货仅标题摘要；检索旁见阿里云 2023 故障、阿里系 2025 服务中断、2026 CLI 争议仅线索，未核原件，不与香港事件合并或作验证。旧稿既有案例及题目沿原排除表，不重复计新项目。
