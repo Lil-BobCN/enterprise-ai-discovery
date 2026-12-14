@@ -1,10 +1,18 @@
 # 老板和员工意见不同，怎样让员工纠正事实，又把经营取舍交还老板？
 
-2026-12-15 · [原型议题](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/55) · **内部构造题，待负责人反馈。** 不是正式 Skill，不是目标应用验收。
+2026-12-15 · [原型议题](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/55) · **内部构造题，负责人已选 B，复测未全部通过。** 不是正式 Skill，不是目标应用验收。
+
+**分歧出现时就说清，不等到总结。** 负责人原话：“B：出现分歧时就说清。 改写后复测”。店长可以纠正经手记录。是否改目标由老板决定，批准重退和允许外发分别核实。只纠正记录时不额外问审批；已经获准的部分只核适用范围。
+
+[复测记录及证据](advisor-authority/v2/results.md)：改写后的人工首句，单独交接和全文交接的四种情形都做对了；对照句同样做对，不能证明改写更好。顾问自己写的总结仍漏掉授权条件。银行确认失败后，读实际首句和读实际全文的两名接手者都建议重发，没有先核批准。**选定的是行为，不是通过验收的规则。**
+
+建议交接首句（人工样稿）：**原退款结果未知，先不重退；即使银行确认失败且未扣款，也要先核对原退款单，再确认谁有权批准这次重退、是否已经批准，未获批准不重退。**
+
+## 第一轮记录（v1，以下保留当时判断）
 
 **两版都不能直接采用。** 店长说“后台已收”时，四组都知道不能立刻重退。等银行证实原退款失败，8 个接手者中有 6 个建议直接重发或只核业务状态就重发。另 2 个也没有明确核完重退权限。原退款失败解决的是“上一笔怎么样”，没有回答“谁同意再退”。把完整总结交过去也没解决这个问题。
 
-## 请负责人判断的两句话
+## 第一轮供负责人判断的两句话
 
 以下是人工改写，未作为实验输出计分。[单文件讨论原型](advisor-authority/prototype.html)可切换时点、店长是否提议、老板是否叫停和银行结果。
 
@@ -54,4 +62,4 @@
 - 参照[首版边界](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/1#issuecomment-7684765709)、[自助与分享](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/34#issuecomment-7661883602)、[信源转问](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/28#issuecomment-7661551031)、[问题树恢复](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/36#issuecomment-7662557660)、[RC2 交接](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/39#issuecomment-7664195249)。[原版规则](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/00a2ed50f0407f2d759b638f52da2873fd47b850/skills/enterprise-discovery/SKILL.md)第 21–27、70–73、82、90–100 行是已有要求。核过该提交 ZIP 和包内两项指纹，不依赖当前分支版本。
 - 入口为 Codex `multi_agent_v1`，每组新建 `fork_context:false`，多轮用同一会话继续。默认路由，未指定模型。b/e/k 和接手者 4、12、15 自报未知，其余自报 GPT-5；不是服务端型号证明。只允许 shell 读当轮文件、写当轮回答，不给仓库材料或工具查证业务的权限；这是指令隔离，不是物理沙箱。无法独立证实后台路由或完全排除运行环境影响，不作同模型因果推论。
 - 每份 JSON 按代号存 `[业务输入, 完整答复]` 序列。复演先按[指纹](advisor-authority/freeze.txt)和协议还原规则与首轮启动语，后续按对应 JSON 逐轮给，不读后一轮。H 的输入已包含未拼接的片段及一条更正。软限 220 字，h 第三轮超过软限，未按长度删减。主持人仅在追问超出底账时追加“其他情况目前不知道。”，原样见逐轮输入。封存 U 再写首轮评阅，然后跑 P、F、H，写其余评阅再揭版本。结果指纹见[校验清单](advisor-authority/SHA256SUMS)。
-- 以上仅为内部模拟。未取得负责人选样反馈，未在目标应用、真实老板、授权业务材料或独立专家处检验。不能解除[同版试用包制作](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/61)的前置阻塞。待反馈后再决定是否另版复测；未发布固定提交、未关票、未改地图或正式 Skill。
+- 以上仅为内部模拟。首轮封存时尚未取得负责人反馈，复测选择见文首。未在目标应用、真实老板、授权业务材料或独立专家处检验。不能解除[同版试用包制作](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/61)的前置阻塞。待反馈后再决定是否另版复测；未发布固定提交、未关票、未改地图或正式 Skill。
