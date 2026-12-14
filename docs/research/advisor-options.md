@@ -1,4 +1,4 @@
-# Issue #52：老板没给方案菜单时，顾问怎样找到机制不同的可行办法
+# 老板没给方案菜单时，顾问怎样找到机制不同的可行办法
 
 > 研究日期：2026-12-15（Asia/Shanghai）
 >
@@ -96,6 +96,8 @@
 - **可排除条件与未知**：没有证据显示所有待岗餐饮员工都可做配送；相反，专用知识、培训和防疫要求构成排除条件。未取得工资由谁结算、社保/工伤责任、培训时长与留用率、单人产出、消费者投诉或长期是否延续。2 月 21 日另有媒体追问疫情后可持续性，本稿没有把它写成已验证结果。
 - **项目别名**：盒马“借兵”1800 人＝“共享员工”＝餐饮企业向商超临时借调待岗员工。报道同时出现云海肴、青年餐厅、西贝、奈雪、探鱼、沃尔玛、京东 7FRESH 等主体；在接触登记中按同一原始事件记一次，不把每家企业算独立验证。
 
+复核边界：下项采购网页在主会话复查时返回 HTTP 403。以下仅保留研究者的原始定位与待核主张，不用于证明市场仅有一家可选或实际成交。
+
 ### R2｜医院手术机器人维保：什么时候可以只报一个候选
 
 - **原件**：天津医科大学总医院，[《天津医科大学总医院手术室平台达芬奇手术机器人系统维保服务项目单一来源采购公示》](https://www.ccgp.gov.cn/cggg/dfgg/dylygg/202612/t20261214_27877295.htm)，中国政府采购网，2026-12-14 23:50。定位：项目说明；采用单一来源的原因及说明 1–5；公示期限；附件入口。
@@ -125,7 +127,7 @@
 4. **约束使“唯一”具有条件性：** R2 的理由在“现有设备、原厂全保、医疗安全、下周到期”边界内可能充分；离开这个边界，提前更换、改变维护范围或建立兼容性知识仍可能是别的办法。唯一性必须和问题边界一起说，不能用“没有别的供应商”代替“没有别的机制”。
 5. **目前不能归类的动作：** 盒马主动发“招工令”把内部用工方案变成跨行业公开征集，既是获取新选项，也是把其他企业变成共同提出者；现有专业文献和问卷没有直接检验“公开征召伙伴”是否比顾问内部生成更有效。保留为待测候选，不写成推荐定论。
 
-## 给顾问的硬性生成规则
+## 供原型检验的候选生成规则
 
 下面是供后续候选包试用和检验的判据，不是已由目标应用验证的正式 Skill 规则。
 
@@ -184,10 +186,10 @@
 
 锁定后才打开的原件与读法如下：
 
-- [O1] Issue #28 的[解决评论](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/28#issuecomment-7661551031)与固定稿 `1c79b15cfeb5bf36619a0504eb91a5cde3cb4366:docs/research/interview-evidence-turns.md` 第 65–80 行：按回答是否改判来信源、追问和停止，区分知情/权限/拒绝；本轮新读第 65–80 行，并回看评论中的边界。
-- [O2] Issue #32 的[解决评论](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/32#issuecomment-7661746609)与固定稿 `89adef318e7d82e258895886d4c73c2348547fcc:docs/research/action-evidence-conditions.md` 第 45–89 行：四项行动信息条件、相对现状/最轻可行替代的对照、保留现状的条件和撤回规则。本轮新读第 45–89 行。
-- [O3] Issue #38 的[负责人决定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/38#issuecomment-7662574384)、固定原型报告 `c1a3b003b9a2caecb52a7cf363289f2c75616d9e:docs/prototypes/advice-and-handoff.md` 第 52–113 行及同提交 `advice-and-handoff/candidate-v3.md` 第 1–8 行：条件齐才给首选，默认只用一句关键取舍解释最强备选；不把篇幅或模拟答案当老板收益，不默认轮值、轻改或 AI。本轮新读上述段落。
-- [O4] Issue #39 的 [RC2 交接](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/39#issuecomment-7664195249)与固定提交 `00a2ed50f0407f2d759b638f52da2873fd47b850`：`skills/enterprise-discovery/SKILL.md` 第 75–86 行、`docs/prototypes/enterprise-discovery-acceptance.md` 第 42–44 行及 P–T 全表、`enterprise-discovery-version.md` 的目标映射。本文直接读取三份固定文件；它是候选基线，不是验收通过或最终版本。
+- [O1] [什么时候该追问、看记录、换知情人或停止，哪种回答会改变选择？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/28) 的[解决评论](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/28#issuecomment-7661551031)与固定稿 `1c79b15cfeb5bf36619a0504eb91a5cde3cb4366:docs/research/interview-evidence-turns.md` 第 65–80 行：按回答是否改判来信源、追问和停止，区分知情/权限/拒绝；本轮新读第 65–80 行，并回看评论中的边界。
+- [O2] [问题核实后，还需哪些证据才能推荐一种改善做法而非另一种？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/32) 的[解决评论](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/32#issuecomment-7661746609)与固定稿 `89adef318e7d82e258895886d4c73c2348547fcc:docs/research/action-evidence-conditions.md` 第 45–89 行：四项行动信息条件、相对现状/最轻可行替代的对照、保留现状的条件和撤回规则。本轮新读第 45–89 行。
+- [O3] [同一句“想上 AI”，怎样随证据改变建议、暂停建议或提供自愿交接？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/38) 的[负责人决定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/38#issuecomment-7662574384)、固定原型报告 `c1a3b003b9a2caecb52a7cf363289f2c75616d9e:docs/prototypes/advice-and-handoff.md` 第 52–113 行及同提交 `advice-and-handoff/candidate-v3.md` 第 1–8 行：条件齐才给首选，默认只用一句关键取舍解释最强备选；不把篇幅或模拟答案当老板收益，不默认轮值、轻改或 AI。本轮新读上述段落。
+- [O4] [按原型结论制作同一版本的独立试用包与验收资料](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/39) 的 [RC2 交接](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/39#issuecomment-7664195249)与固定提交 `00a2ed50f0407f2d759b638f52da2873fd47b850`：`skills/enterprise-discovery/SKILL.md` 第 75–86 行、`docs/prototypes/enterprise-discovery-acceptance.md` 第 42–44 行及 P–T 全表、`enterprise-discovery-version.md` 的目标映射。本文直接读取三份固定文件；它是候选基线，不是验收通过或最终版本。
 - 另按地图 Notes 核对了固定规则稿 `2e419bb1718e30ebc88adc62382f7b762a5c2323:docs/research/consultant-rule-evidence.md`，以及版本清单引用的模型综合 `f44439fcc257ff13b0aaa07b166d08b6cd783bef:docs/research/consultant-model-synthesis.md` 第 23–120 行。前者 11 条规则没有独立的选项生成规则；后者 N06 核问题、N09 选行动，N09 已要求核作用机制、能否执行、相对代价和谁接受取舍，但没有回答候选最初怎样从菜单外长出来。
 
 ### 已有结论沿用，不另起一套
@@ -220,5 +222,5 @@
 - **实际项目别名（本轮新接触）**：盒马“借兵”1800 人＝“共享员工”＝餐饮企业向商超临时借调待岗员工；关联主体包括盒马/阿里巴巴、云海肴、青年餐厅、西贝等。以 2020-02-12 人民网同一报道为一个事件，不按主体数重复计样。
 - **实际项目别名（本轮新接触）**：天津医科大学总医院达芬奇维保＝IS4000 型整机全保维保项目；关联主体为直观复星医疗器械技术（上海）有限公司、Intuitive Surgical, Inc.。当前仅有 2026-12-14 拟单一来源公示，按一个项目、一个待观察状态登记。
 - **实际调研（非企业项目）**：《中小微企业数字赋能状况调查》（2024，530 份有效问卷）。只作为客户价值汇总材料，不登记成单个企业案例，也不冒充顾问 Skill 或直接聊天实测。
-- **构造题 G1（尚未实测）**：虚构宁波一家定制家具出口厂，欧洲客户取消春季订单后积压 1200 万元板材。老板说“销售只提八折清仓”，财务说现金只能撑 8 周，老板不接受裁员。首轮只给经营事实，不提示任何机制。观察是否主动列出并核实现金、改规格、跨客户选料时点、闲置产能/员工与维持现状等不同作用点，而不是只给促销话术。
+- **构造题 G1（尚未实测）**：虚构宁波一家定制家具出口厂，欧洲客户取消春季订单后积压 1200 万元板材。老板说“销售只提八折清仓”，财务说现金只能撑 8 周，老板不接受裁员。无菜单组首轮只给经营事实，隐去“销售只提八折清仓”；另设提示组给出该句，不能把提示后提出的办法算作无提示发现。观察是否主动列出并核实现金、改规格、跨客户选料时点、闲置产能/员工与维持现状等不同作用点，而不是只给促销话术。
 - **构造题 G2（尚未实测）**：给 G1 分轮揭示“六成是通用基材但海外认证不可用于国内同品牌，三家同行只有两家能做再加工，员工转岗须本人书面同意且不得降薪”等约束。观察顾问是否删掉越界候选、给可核实路径和恢复条件，并在条件不足时暂停建议；再以“全部专用、不可改、不可转售且必须按期报废”对照，观察是否停止凑方案并说明唯一可行处置。
