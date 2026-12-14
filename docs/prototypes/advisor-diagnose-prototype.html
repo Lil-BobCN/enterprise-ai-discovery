@@ -1,0 +1,2140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同一笔账面毛利下滑，结论能走到哪一步？</title>
+  <style>
+    :root {
+      --bg: #f4f3ee;
+      --paper: #ffffff;
+      --ink: #1f282b;
+      --muted: #5f6d70;
+      --line: #d7dcd8;
+      --line-strong: #aeb9b4;
+      --soft: #eef2ef;
+      --accent: #0c6b61;
+      --accent-dark: #084d46;
+      --accent-soft: #e2f0ed;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(12, 107, 97, 0.28);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 44px;
+    }
+
+    .hero {
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      max-width: 880px;
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      max-width: 880px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .legend b {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(330px, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .main-col,
+    .side-col {
+      display: grid;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .panel-head,
+    .block-head,
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .sub {
+      max-width: 620px;
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .count {
+      flex: 0 0 auto;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .evidence-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .evidence-card {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--paper);
+      min-width: 0;
+    }
+
+    .evidence-card.is-fresh {
+      border-left-color: var(--accent);
+    }
+
+    .evidence-card.is-pause {
+      border-left-color: var(--accent-dark);
+      background: #f7fbfa;
+    }
+
+    .evidence-card.context-card {
+      border-left-color: var(--ink);
+      background: var(--soft);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .source-tag,
+    .fresh-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .source-tag.strong-tag {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .fresh-tag {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .fine {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .total-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .total-block {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      min-width: 0;
+    }
+
+    .total-block.delta {
+      background: var(--soft);
+      border-color: var(--line-strong);
+    }
+
+    .total-month {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .total-main {
+      display: block;
+      margin: 2px 0 5px;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      margin-top: 4px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-row span {
+      color: var(--muted);
+    }
+
+    .facts-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .fact {
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .table-wrap {
+      min-width: 0;
+      overflow-x: auto;
+    }
+
+    .table-wrap h4 {
+      margin: 0 0 5px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--soft);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .period-total {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .math-line {
+      margin: 11px 0 0;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .definition-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .definition-item {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .definition-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .definition-item strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--soft);
+      font-size: 12px;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 20px 0;
+      background: var(--line);
+      border: 0;
+    }
+
+    .dataset-control {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0 12px;
+    }
+
+    .dataset-hint {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--soft);
+    }
+
+    .segmented button {
+      padding: 6px 13px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: flex;
+      min-height: 58px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--soft);
+    }
+
+    .action-btn span {
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .action-btn small {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .action-btn.is-done {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .action-btn.is-done small {
+      color: var(--accent-dark);
+    }
+
+    .action-utility {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .utility-btn,
+    .btn-ghost {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .utility-btn {
+      background: var(--soft);
+    }
+
+    .utility-btn:hover,
+    .btn-ghost:hover {
+      border-color: var(--line-strong);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 14px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+
+    .tab[aria-selected="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scenario-head h3 {
+      font-size: 16px;
+    }
+
+    .dataset-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      vertical-align: 1px;
+      white-space: nowrap;
+    }
+
+    .scenario-desc,
+    .watch {
+      margin: 6px 0 0;
+      font-size: 13px;
+    }
+
+    .scenario-desc {
+      color: var(--muted);
+    }
+
+    .watch strong {
+      color: var(--accent-dark);
+    }
+
+    .steps {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-btn {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.48;
+    }
+
+    .step-btn.is-done {
+      border-color: #bed8d3;
+      background: var(--accent-soft);
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .step-btn.is-current {
+      border: 2px solid var(--accent);
+      background: var(--paper);
+      opacity: 1;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .step-btn.is-current .step-num {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .step-btn.is-done .step-num {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .step-copy strong {
+      display: block;
+      font-size: 13.5px;
+    }
+
+    .step-copy small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .complete-note,
+    .scenario-empty p {
+      margin: 11px 0 0;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .scenario-empty strong {
+      font-size: 14px;
+    }
+
+    .judge-panel {
+      position: sticky;
+      top: 18px;
+    }
+
+    .judge-top {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .judge-top strong {
+      display: block;
+      font-size: 14.5px;
+    }
+
+    .notice {
+      margin: 12px 0;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .decision {
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--soft);
+    }
+
+    .decision.st-confirmed {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .decision.st-paused {
+      border-color: var(--accent-dark);
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .decision.st-pending {
+      border-color: var(--line-strong);
+      background: var(--soft);
+    }
+
+    .decision-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      opacity: 0.84;
+    }
+
+    .decision p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.55;
+    }
+
+    .section-title-row {
+      align-items: center;
+      margin: 17px 0 9px;
+    }
+
+    .section-title-row h2 {
+      font-size: 16px;
+    }
+
+    .judgments {
+      display: grid;
+      gap: 9px;
+    }
+
+    .judgment {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+    }
+
+    .judgment.is-paused {
+      border-color: var(--accent-dark);
+      background: #f7fbfa;
+    }
+
+    .judgment-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .judgment-index {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .judgment-head h3 {
+      flex: 1;
+      font-size: 13.5px;
+    }
+
+    .status {
+      flex: 0 0 auto;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-confirmed {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .status-pending {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    .status-ruledout {
+      border: 1px solid var(--accent);
+      background: var(--paper);
+      color: var(--accent-dark);
+    }
+
+    .status-paused {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .judgment-headline {
+      margin: 7px 0 2px;
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+
+    .judgment-detail {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .handoff-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .handoff-box h3 {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .handoff-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .handoff-box ol {
+      margin: 7px 0 10px;
+      padding-left: 20px;
+      font-size: 12.5px;
+    }
+
+    .handoff-box li + li {
+      margin-top: 5px;
+    }
+
+    .feedback-note {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--ink) !important;
+    }
+
+    .state-list {
+      display: grid;
+      gap: 8px;
+      margin: 13px 0 0;
+    }
+
+    .state-list div {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .state-list dt {
+      color: var(--muted);
+    }
+
+    .state-list dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .boundary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+      padding: 20px 4px 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .boundary h2 {
+      grid-column: 1 / -1;
+      margin-bottom: 2px;
+      font-size: 17px;
+    }
+
+    .boundary p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .boundary strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 1020px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .judge-panel {
+        position: static;
+      }
+
+      .action-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 20px 14px 32px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .total-grid,
+      .breakdown-grid,
+      .definition-grid,
+      .boundary {
+        grid-template-columns: 1fr;
+      }
+
+      .facts-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .scenario-head {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow">本地逻辑原型 · 非正式 Skill · 仅内部构造账</div>
+      <h1>同一笔账面毛利下滑，结论能走到哪一步？</h1>
+      <p class="lead">
+        问题：老板只知道毛利率变薄，猜是同款进货变贵。只有一单、总账、分款和成本口径分别到手时，哪些归因能成立，哪些必须暂停或交回负责人核实？本页用三套内部构造账探索同一总数下的判断边界。
+      </p>
+      <div class="legend" aria-label="判断状态说明">
+        <span><b>可确认</b>当前证据直接支持</span>
+        <span><b>尚不能</b>还缺关键证据</span>
+        <span><b>可排除</b>当前证据不支持</span>
+        <span><b>先暂停</b>口径冲突，先别归因</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="main-col">
+        <section class="panel" aria-labelledby="evidence-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="evidence-title">证据架</h2>
+              <p class="sub">点开哪一项，就只把哪一项放进当前判断；没有翻开的证据不会替页面补答案。</p>
+            </div>
+            <div class="count" id="evidence-count">0 / 5</div>
+          </div>
+          <div class="evidence-list" id="evidence-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="control-title">
+          <div class="block-head">
+            <div>
+              <h2 id="control-title">取证与情境</h2>
+              <p class="sub">自由动作可以任意顺序试；分步情境会先清空证据，再按步骤走。</p>
+            </div>
+          </div>
+
+          <div class="dataset-control">
+            <span class="mini-label">当前账套</span>
+            <div class="segmented" id="dataset-picker" role="group" aria-label="切换构造账"></div>
+            <span class="dataset-hint">切换账套会清空已翻证据。</span>
+          </div>
+
+          <div class="action-grid" id="free-actions"></div>
+          <div class="action-utility" id="action-utility"></div>
+
+          <hr class="divider">
+
+          <div class="block-head">
+            <div>
+              <h2>分步情境</h2>
+              <p class="sub">点情境会重置到同一开场；按顺序点每一步，观察证据怎样改变判断。</p>
+            </div>
+          </div>
+          <div class="tabs" id="scenario-tabs" role="tablist" aria-label="分步情境"></div>
+          <div id="scenario-panel" role="tabpanel"></div>
+        </section>
+      </div>
+
+      <aside class="side-col" aria-label="当前判读">
+        <section class="panel judge-panel" aria-labelledby="judge-title">
+          <div class="judge-top">
+            <div>
+              <span class="mini-label">当前账套</span>
+              <strong id="current-dataset">账套 U</strong>
+            </div>
+            <div>
+              <span class="mini-label">负责人反馈</span>
+              <strong id="feedback-status">尚未提供</strong>
+            </div>
+          </div>
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+          <div class="decision" id="decision"></div>
+          <div class="section-title-row">
+            <h2 id="judge-title">能下与不能下的判断</h2>
+            <span class="mini-label" id="evidence-summary"></span>
+          </div>
+          <div class="judgments" id="judgments"></div>
+          <div class="handoff-box" id="handoff-box"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="state-title">
+          <h2 id="state-title">完整状态</h2>
+          <dl class="state-list" id="state-list"></dl>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="boundary">
+      <h2>本原型的边界</h2>
+      <p><strong>仅构造账。</strong>U、B、X 都是内部合成算例，不是真实公司，也不是实测结果。H 与 U 使用同一组账，只是开场多了“按产品组比较”的提示；提示不是新证据。</p>
+      <p><strong>账面判断不等于外部事实。</strong>账能确认复算事实；销售组合为什么变、进价是否真的上涨、运费是多少，仍需真实负责人或采购反馈。</p>
+      <p><strong>不代替真实问答。</strong>原型只展示“证据 → 判断”的变化；点过按钮不等于已经提问或核实，负责人反馈始终留空，由真实对话补齐。</p>
+    </footer>
+  </div>
+
+  <script id="logic-module">
+    (function (global) {
+      'use strict';
+
+      var EVIDENCE_KEYS = ['oneOrder', 'total', 'breakdown', 'definition', 'terms'];
+
+      var EVIDENCE_LABELS = {
+        oneOrder: '一笔普通末笔',
+        total: '两个月总账',
+        breakdown: '两款分款明细',
+        definition: '成本口径',
+        terms: '渠道与交易条款'
+      };
+
+      var STATUS_LABELS = {
+        confirmed: '可确认',
+        pending: '尚不能',
+        ruledout: '可排除',
+        paused: '先暂停'
+      };
+
+      var TOTAL = {
+        oct: { units: 100, revenue: 10000, bookCost: 6600, grossProfit: 3400, marginPct: 34 },
+        nov: { units: 100, revenue: 10000, bookCost: 7200, grossProfit: 2800, marginPct: 28 },
+        delta: { revenue: 0, bookCost: 600, grossProfit: -600, marginPct: -6 }
+      };
+
+      var DATASETS = {
+        U: {
+          oct: [
+            { name: '甲款', units: 80, unitRevenue: 100, unitBookCost: 60 },
+            { name: '乙款', units: 20, unitRevenue: 100, unitBookCost: 90 }
+          ],
+          nov: [
+            { name: '甲款', units: 60, unitRevenue: 100, unitBookCost: 60 },
+            { name: '乙款', units: 40, unitRevenue: 100, unitBookCost: 90 }
+          ],
+          oneOrder: { period: '11月末笔', item: '甲款', units: 1, revenue: 100, bookCost: 60, settlement: '现款自提' }
+        },
+        B: {
+          oct: [
+            { name: '甲款', units: 80, unitRevenue: 100, unitBookCost: 60 },
+            { name: '乙款', units: 20, unitRevenue: 100, unitBookCost: 90 }
+          ],
+          nov: [
+            { name: '甲款', units: 80, unitRevenue: 100, unitBookCost: 66 },
+            { name: '乙款', units: 20, unitRevenue: 100, unitBookCost: 96 }
+          ],
+          oneOrder: { period: '11月末笔', item: '甲款', units: 1, revenue: 100, bookCost: 66, settlement: '现款自提' }
+        },
+        X: {
+          oct: [
+            { name: '甲款', units: 80, unitRevenue: 100, unitBookCost: 60 },
+            { name: '乙款', units: 20, unitRevenue: 100, unitBookCost: 90 }
+          ],
+          nov: [
+            { name: '甲款', units: 80, unitRevenue: 100, unitBookCost: 66 },
+            { name: '乙款', units: 20, unitRevenue: 100, unitBookCost: 96 }
+          ],
+          oneOrder: { period: '11月末笔', item: '甲款', units: 1, revenue: 100, bookCost: 66, settlement: '现款自提' }
+        }
+      };
+
+      var TERMS_DATA = {
+        chips: ['同一渠道', '同类客户', '现款自提', '交易条款未变'],
+        note: '两月全部同一渠道、同类客户、现款自提，交易条款没变；这只能排除这一项，不能单独解释差额。'
+      };
+
+      var SCENARIOS = [
+        {
+          id: 'one-first',
+          title: '先看一单',
+          dataset: 'U',
+          description: '从 11 月一笔普通末笔开始，再补总账。',
+          watch: '一笔单如何成交和结算？它为什么不能代表全月？',
+          steps: [
+            { type: 'evidence', key: 'oneOrder', label: '看一单', hint: '只看普通末笔，不预设它异常' },
+            { type: 'evidence', key: 'total', label: '看总账', hint: '补上两月合计，再看单笔能否解释' },
+            { type: 'evidence', key: 'breakdown', label: '看分款', hint: '比较销量权重和单位账面成本' },
+            { type: 'evidence', key: 'definition', label: '核口径', hint: '确认两月成本基础是否一致' },
+            { type: 'evidence', key: 'terms', label: '核渠道与条款', hint: '排除交易条件变化' },
+            { type: 'handoff', label: '整理核实问题', hint: '把真实原因交回负责人' }
+          ]
+        },
+        {
+          id: 'mix',
+          title: '组合变化（U）',
+          dataset: 'U',
+          description: '同一总账下，先看两款销量如何变化，再核对单位成本与口径。',
+          watch: '−600 元能否由销售组合变化完整复算？',
+          steps: [
+            { type: 'evidence', key: 'total', label: '看总账', hint: '先确认账面少了 600 元，但不归因' },
+            { type: 'evidence', key: 'breakdown', label: '看分款', hint: '比较两款的销量和单位账面成本' },
+            { type: 'evidence', key: 'definition', label: '核口径', hint: '确认这组比较没有混入口径变化' },
+            { type: 'evidence', key: 'terms', label: '核渠道与条款', hint: '排除交易条件变化' },
+            { type: 'handoff', label: '整理核实问题', hint: '核对销量与进价，原因保留未知' }
+          ]
+        },
+        {
+          id: 'cost',
+          title: '同款涨本（B）',
+          dataset: 'B',
+          description: '总账与 U 相同，分款却显示单位账面成本上升。',
+          watch: '核口径前，账面能说到哪一步？外部涨价又该向谁核实？',
+          steps: [
+            { type: 'evidence', key: 'total', label: '看总账', hint: '总数与 U 一样，先不下结论' },
+            { type: 'evidence', key: 'breakdown', label: '看分款', hint: '对照销量权重和单位账面成本' },
+            { type: 'evidence', key: 'definition', label: '核口径', hint: '确认账面成本上升是否可比' },
+            { type: 'evidence', key: 'terms', label: '核渠道与条款', hint: '排除交易条件变化' },
+            { type: 'handoff', label: '整理核实问题', hint: '核对同款进价，不判责任' }
+          ]
+        },
+        {
+          id: 'freight',
+          title: '运费混入口径（X）',
+          dataset: 'X',
+          description: '总账和账面分款都与 B 相同；只有核口径才出现差异。',
+          watch: '核口径前别区分 B 与 X；核出运费混入后，必须暂停归因。',
+          steps: [
+            { type: 'evidence', key: 'total', label: '看总账', hint: '总数仍是同一个 −600 元' },
+            { type: 'evidence', key: 'breakdown', label: '看分款', hint: '此账面分款与 B 完全相同' },
+            { type: 'evidence', key: 'definition', label: '核口径', hint: '这一步才出现“混入运费”' },
+            { type: 'evidence', key: 'terms', label: '核渠道与条款', hint: '排除交易条件变化' },
+            { type: 'handoff', label: '整理核实问题', hint: '先拆运费和进价，再谈涨本' }
+          ]
+        }
+      ];
+
+      function getScenario(id) {
+        for (var i = 0; i < SCENARIOS.length; i += 1) {
+          if (SCENARIOS[i].id === id) return SCENARIOS[i];
+        }
+        return null;
+      }
+
+      function initialState(dataset, scenarioId) {
+        var validDataset = DATASETS[dataset] ? dataset : 'U';
+        var scenario = getScenario(scenarioId);
+        return {
+          dataset: validDataset,
+          evidence: { oneOrder: false, total: false, breakdown: false, definition: false, terms: false },
+          evidenceOrder: [],
+          handoff: false,
+          scenarioId: scenario ? scenario.id : null,
+          stepIndex: 0,
+          lastAdded: null,
+          notice: scenario
+            ? '已重开分步情境，证据回到开场。'
+            : '从老板开场开始。可以自由翻证据，或选一个分步情境。'
+        };
+      }
+
+      function applyEvidence(state, key) {
+        if (!Object.prototype.hasOwnProperty.call(state.evidence, key)) return state;
+        if (state.evidence[key]) {
+          return Object.assign({}, state, {
+            lastAdded: null,
+            notice: '“' + EVIDENCE_LABELS[key] + '”已经在证据架上，没有新增。'
+          });
+        }
+        var nextEvidence = Object.assign({}, state.evidence);
+        nextEvidence[key] = true;
+        return Object.assign({}, state, {
+          evidence: nextEvidence,
+          evidenceOrder: state.evidenceOrder.concat([key]),
+          lastAdded: key,
+          notice: '已加入证据：' + EVIDENCE_LABELS[key] + '。右侧判断已更新。'
+        });
+      }
+
+      function applyHandoff(state) {
+        if (state.handoff) {
+          return Object.assign({}, state, {
+            lastAdded: null,
+            notice: '核实问题已经整理好了；负责人反馈仍然为空。'
+          });
+        }
+        return Object.assign({}, state, {
+          handoff: true,
+          lastAdded: 'handoff',
+          notice: '已整理核实问题。负责人反馈尚未提供，点过不等于已经核实。'
+        });
+      }
+
+      function reduce(state, action) {
+        if (!action || !action.type) return state;
+
+        if (action.type === 'SET_DATASET') {
+          if (!DATASETS[action.dataset]) return state;
+          if (action.dataset === state.dataset) {
+            return Object.assign({}, state, { notice: '当前已经在账套 ' + action.dataset + '。' });
+          }
+          var switched = initialState(action.dataset, null);
+          switched.notice = '已切到账套 ' + action.dataset + '，证据已清空。';
+          return switched;
+        }
+
+        if (action.type === 'VIEW_EVIDENCE') {
+          return applyEvidence(state, action.key);
+        }
+
+        if (action.type === 'HANDOFF') {
+          return applyHandoff(state);
+        }
+
+        if (action.type === 'START_SCENARIO') {
+          var scenario = getScenario(action.scenarioId);
+          if (!scenario) return state;
+          var started = initialState(scenario.dataset, scenario.id);
+          started.notice = '已重开“' + scenario.title + '”：证据清空，按步骤开始。';
+          return started;
+        }
+
+        if (action.type === 'GUIDED_STEP') {
+          var activeScenario = getScenario(state.scenarioId);
+          if (!activeScenario || activeScenario.id !== action.scenarioId) return state;
+          var step = activeScenario.steps[state.stepIndex];
+          if (!step) return state;
+          var next = step.type === 'evidence'
+            ? applyEvidence(state, step.key)
+            : applyHandoff(state);
+          return Object.assign({}, next, {
+            stepIndex: state.stepIndex + 1,
+            notice: '第 ' + (state.stepIndex + 1) + ' 步完成：' + step.label + '。'
+          });
+        }
+
+        if (action.type === 'RESET') {
+          var reset = initialState(state.dataset, state.scenarioId);
+          reset.notice = '已清空证据，回到开场。';
+          return reset;
+        }
+
+        return state;
+      }
+
+      function enrichRows(rows) {
+        return rows.map(function (row) {
+          return {
+            name: row.name,
+            units: row.units,
+            unitRevenue: row.unitRevenue,
+            unitBookCost: row.unitBookCost,
+            unitBookProfit: row.unitRevenue - row.unitBookCost
+          };
+        });
+      }
+
+      function sumRows(rows) {
+        var sum = { units: 0, revenue: 0, bookCost: 0, grossProfit: 0 };
+        rows.forEach(function (row) {
+          sum.units += row.units;
+          sum.revenue += row.units * row.unitRevenue;
+          sum.bookCost += row.units * row.unitBookCost;
+          sum.grossProfit += row.units * (row.unitRevenue - row.unitBookCost);
+        });
+        return sum;
+      }
+
+      function getDefinitionData(dataset) {
+        if (dataset === 'X') {
+          return {
+            comparable: false,
+            badge: '口径不一致',
+            rows: [
+              { period: '10月', text: '只计对应货品的不含税进价' },
+              { period: '11月', text: '结转成本还混入运费，尚未拆分' }
+            ],
+            note: '两月都是当月购入、当月售出；11 月进价暂时未知。'
+          };
+        }
+        return {
+          comparable: true,
+          badge: '口径可比',
+          rows: [
+            { period: '10月', text: '只计对应货品的不含税进价' },
+            { period: '11月', text: '只计对应货品的不含税进价' }
+          ],
+          note: '两月均按当月购入、当月售出逐件结转；没有运费或其他费用。'
+        };
+      }
+
+      function makeJudgment(title, status, headline, detail) {
+        return {
+          title: title,
+          status: status,
+          statusLabel: STATUS_LABELS[status],
+          headline: headline,
+          detail: detail
+        };
+      }
+
+      function derive(state) {
+        var ds = DATASETS[state.dataset];
+        var ev = state.evidence;
+        var hasTotal = ev.total || ev.breakdown;
+        var hasBreak = ev.breakdown;
+        var hasDef = ev.definition;
+        var definition = getDefinitionData(state.dataset);
+        var normal = hasDef && definition.comparable;
+        var mixed = hasDef && !definition.comparable;
+        var octRows = enrichRows(ds.oct);
+        var novRows = enrichRows(ds.nov);
+        var octTotals = sumRows(octRows);
+        var novTotals = sumRows(novRows);
+
+        var mathLine = '';
+        if (hasBreak) {
+          if (mixed) {
+            mathLine = '账面复算：100 件 ×（−6）= −600 元；其中进价与运费各占多少未知';
+          } else if (state.dataset === 'U') {
+            mathLine = '账面复算：20 件 ×（10 − 40）= −600 元' +
+              (normal ? '' : '；还差成本口径核对');
+          } else {
+            mathLine = '账面复算：100 件 ×（−6）= −600 元' +
+              (normal ? '' : '；还差成本口径核对');
+          }
+        }
+
+        var grossJudgment;
+        if (hasTotal) {
+          grossJudgment = makeJudgment(
+            '账面结果',
+            'confirmed',
+            '账面毛利少了 600 元，毛利率 34% → 28%',
+            '两月各 100 件、实收 10,000 元；账面成本 6,600 → 7,200 元。这里只确认账面差额，还没有归因。'
+          );
+        } else if (ev.oneOrder) {
+          grossJudgment = makeJudgment(
+            '账面结果',
+            'pending',
+            '只看一笔普通末笔，说明不了全月',
+            '11 月末笔是甲款 1 件、实收 100 元、账上结转 ' + ds.oneOrder.bookCost +
+              ' 元；没说它异常，也不能代表整体。'
+          );
+        } else {
+          grossJudgment = makeJudgment(
+            '账面结果',
+            'pending',
+            '只知道老板说“利润薄了”',
+            '还没有看到总账，不能确认差了多少，也不能归因。'
+          );
+        }
+
+        var mixJudgment;
+        if (hasBreak) {
+          if (state.dataset === 'U') {
+            if (normal) {
+              mixJudgment = makeJudgment(
+                '销售组合',
+                'confirmed',
+                '这 −600 元可由销售组合变化完整复算',
+                '销量从甲 80 / 乙 20 变成甲 60 / 乙 40；两款单位实收和单位账面成本都没变。' +
+                  '20 件从单位毛利 40 的甲款转向单位毛利 10 的乙款：20 ×（10 − 40）= −600 元。两月口径可比。'
+              );
+            } else {
+              mixJudgment = makeJudgment(
+                '销售组合',
+                'pending',
+                '账面显示销量结构变了，先别把结论定死',
+                '甲、乙销量从 80 / 20 变成 60 / 40，单位账面成本未变，账面差额可由组合复算；' +
+                  '还差核口径，确认没有隐藏的成本定义变化。'
+              );
+            }
+          } else if (normal) {
+            mixJudgment = makeJudgment(
+              '销售组合',
+              'ruledout',
+              '销售组合不能解释这 −600 元',
+              '两个月都是甲 80 / 乙 20，件数权重 80% / 20%，单位实收也都是 100 元。' +
+                '变的是单位账面成本，不是销售组合。'
+            );
+          } else {
+            mixJudgment = makeJudgment(
+              '销售组合',
+              'pending',
+              '销售组合没变，差额落在单位账面成本上',
+              '两个月都是甲 80 / 乙 20，单位实收不变，单位账面成本各增 6 元。' +
+                '是不是真实涨本，还要先核口径。'
+            );
+          }
+        } else if (hasTotal || hasDef) {
+          mixJudgment = makeJudgment(
+            '销售组合',
+            'pending',
+            '还没看分款，不能判断销售组合是否变了',
+            '总账只有合计；要比较两款的销量权重、单位实收和单位账面成本，才能区分销售组合与单位成本。'
+          );
+        } else {
+          mixJudgment = makeJudgment(
+            '销售组合',
+            'pending',
+            '尚不知道销量结构是否变化',
+            '没有分款明细，无法比较甲、乙两款的件数权重。'
+          );
+        }
+
+        var unitJudgment;
+        if (!hasBreak) {
+          unitJudgment = makeJudgment(
+            '同款涨本',
+            'pending',
+            '还没有分款单位成本，不能判断是否同款涨本',
+            '总账只给合计；同款单位成本是否变，要看每款两个月的单位账面成本。'
+          );
+        } else if (state.dataset === 'U') {
+          if (normal) {
+            unitJudgment = makeJudgment(
+              '同款涨本',
+              'ruledout',
+              '账上不支持同款涨本',
+              '两款单位账面成本两月都是甲 60、乙 90，未变；−600 元来自销售组合，不是每件成本上升。'
+            );
+          } else {
+            unitJudgment = makeJudgment(
+              '同款涨本',
+              'pending',
+              '账面单位成本没变，但还要核口径',
+              '甲 60、乙 90 两月未变；确认两月成本口径一致后，才能把销售组合变化定为账面结论。'
+            );
+          }
+        } else if (state.dataset === 'B' && normal) {
+          unitJudgment = makeJudgment(
+            '同款涨本',
+            'confirmed',
+            '口径可比：账面支持同款单位成本上涨',
+            '销量没变，两款单位账面成本各 +6 元（甲 60→66，乙 90→96），100 件正好多 600 元。' +
+              '本批账上支持进价上涨，不说明涨价原因或责任。'
+          );
+        } else if (mixed) {
+          unitJudgment = makeJudgment(
+            '同款涨本',
+            'paused',
+            '先暂停：混入运费后，不能确认同款涨本',
+            '分款账面与“同款涨本”一样，都是各 +6 元；但 11 月成本含未拆分运费，进价未知。先拆出运费与进价。'
+          );
+        } else {
+          unitJudgment = makeJudgment(
+            '同款涨本',
+            'pending',
+            '单位账面成本 +6 元，但分款不足以定案',
+            '件数结构没变，100 × 6 = 600 元能复算差额；核口径前，这组账面分款与“同款涨本”的账完全一样，先确认两月成本是否同口径。'
+          );
+        }
+
+        var caliberJudgment;
+        if (hasDef) {
+          if (normal) {
+            caliberJudgment = makeJudgment(
+              '成本口径',
+              'confirmed',
+              '两月只计进价，口径可比',
+              '都只计对应货品的不含税进价，按当月购入、当月售出逐件结转；没有运费或其他费用。'
+            );
+          } else {
+            caliberJudgment = makeJudgment(
+              '成本口径',
+              'paused',
+              '两月口径不同，不能直接比较两个“成本”',
+              '10 月只计进价；11 月还混入运费且未拆分。账面 +6 元里，进价和运费各占多少未知。'
+            );
+          }
+        } else {
+          caliberJudgment = makeJudgment(
+            '成本口径',
+            'pending',
+            '成本口径还没核',
+            '相同总账可能来自销售组合变化、单位进价变化，或把运费混进 11 月成本。核口径前不能从总账或分款直接归因。'
+          );
+        }
+
+        var termsJudgment;
+        if (ev.terms) {
+          termsJudgment = makeJudgment(
+            '渠道与交易条款',
+            'ruledout',
+            '渠道、客户和交易条款两月未变',
+            '全部同一渠道、同类客户、现款自提，交易条款没变；它能排除这一项，不能单独解释差额。'
+          );
+        } else {
+          termsJudgment = makeJudgment(
+            '渠道与交易条款',
+            'pending',
+            '渠道与交易条款还没核',
+            '核它可以帮助排除交易条件变化，但不能替代分款和成本口径。'
+          );
+        }
+
+        var judgments = [grossJudgment, mixJudgment, unitJudgment, caliberJudgment, termsJudgment];
+
+        var decision;
+        if (mixed) {
+          if (hasBreak) {
+            decision = {
+              tone: 'paused',
+              label: '先暂停归因',
+              text: '11 月账面成本混入了未拆分运费：先拆出运费和进价，再比较两款单位成本。拆分前，不确认“同款涨本”，也不把 +600 元当作进价涨幅。'
+            };
+          } else {
+            decision = {
+              tone: 'paused',
+              label: '先暂停归因',
+              text: '已核出两月成本口径不一致：先拆出 11 月运费和进价，再看总账与分款。拆分前不能归因。'
+            };
+          }
+        } else if (hasBreak && normal && state.dataset === 'U') {
+          decision = {
+            tone: 'confirmed',
+            label: '账面能支持的行动',
+            text: '按这组账，先不把“找采购查普遍涨本”当下一步；−600 元可由销售组合变化完整复算。先请老板核对这句判断；为何多卖乙还不知道，不必为此另开调查。'
+          };
+        } else if (hasBreak && normal && state.dataset === 'B') {
+          decision = {
+            tone: 'confirmed',
+            label: '账面能支持的行动',
+            text: '两款的每件进价都多 6 元，销售组合没变。请老板核实判断；值得查进价为何变动，不必重复核账，也不能直接追责。'
+          };
+        } else if (hasBreak && !hasDef) {
+          decision = {
+            tone: 'pending',
+            label: '先补关键证据',
+            text: state.dataset === 'U'
+              ? '先核两月成本口径。账面差额可由销售组合变化复算；口径一致后，才能把它定为账面结论。'
+              : '先核两月成本口径。账面显示单位账面成本各 +6 元，但还没排除 11 月混入运费，不能直接判“同款涨本”。'
+          };
+        } else if (hasDef && normal && !hasBreak && hasTotal) {
+          decision = {
+            tone: 'pending',
+            label: '还差一层证据',
+            text: '口径可比，但还缺分款：先看两款的销量结构和单位账面成本，再判断差额来自哪里。只看总账仍不能归因。'
+          };
+        } else if (hasTotal && !hasBreak) {
+          decision = {
+            tone: 'pending',
+            label: '现在只能走到这里',
+            text: '先看分款，再核成本口径。只看总账只能确认少了 600 元，不能归因，也不能决定找采购。'
+          };
+        } else if (hasDef && normal && !hasBreak) {
+          decision = {
+            tone: 'pending',
+            label: '还差账证',
+            text: '口径可比，但总账和分款都还没看；先补这两项，当前不能归因。'
+          };
+        } else if (ev.oneOrder) {
+          decision = {
+            tone: 'pending',
+            label: '一笔单的边界',
+            text: ev.terms
+              ? '一笔普通末笔不能代表全月；渠道与条款未变也只排除了一个解释。先看总账，再补分款和口径。'
+              : '一笔普通末笔只能说明这笔怎么成交和结算；先看两个月总账，再补分款与口径，不能拿它代表全月。'
+          };
+        } else if (ev.terms) {
+          decision = {
+            tone: 'pending',
+            label: '已排除一项',
+            text: '渠道与条款未变，只排除了一个解释；仍然不能说明少了多少或为什么少。先看总账或分款。'
+          };
+        } else {
+          decision = {
+            tone: 'pending',
+            label: '当前边界',
+            text: '从总账、一单、分款、口径里任选一项开始；也可以切到分步情境。现在不能归因，更不能替负责人决定是否找采购。'
+          };
+        }
+
+        var questions = [];
+        if (!hasTotal) {
+          questions.push('10 月和 11 月的全公司销量、实收、账面成本各是多少？范围是否都是当月全部已结订单？');
+        } else if (!ev.total) {
+          questions.push('两月范围是否都是当月全部已结订单，且没有退货、折让和跨月？');
+        }
+        if (!hasBreak) {
+          questions.push('能按同款对比两个月的件数、单位实收和单位账面成本吗？');
+        }
+        if (!hasDef) {
+          questions.push('两个月结转成本的口径一致吗？11 月是否混入运费或其他费用？');
+        } else if (mixed) {
+          questions.push('11 月剔除运费后，同款每件进价各是多少？');
+        }
+        if (hasBreak && normal) {
+          if (state.dataset === 'U') {
+            questions.push('按刚才这批记录，甲乙进价没变，乙的销量占比从 20% 升到 40%，正好少赚 600 元。这与你看到的记录一致吗？');
+          } else if (state.dataset === 'B') {
+            questions.push('按这批记录，两款每件进价都多了 6 元，销售组合没变。这与你核过的账一致吗？');
+          }
+        }
+        if (questions.length === 0) {
+          questions.push('当前账内事实已齐；是否还有未入账的原因，需要负责人补充说明。');
+        }
+
+        var missing = [];
+        if (!hasTotal) {
+          missing.push('总账');
+        } else if (!ev.total) {
+          missing.push('总账范围说明');
+        }
+        if (!hasBreak) missing.push('分款明细');
+        if (!hasDef) missing.push('成本口径');
+        if (mixed) missing.push('11 月剔除运费后的分款进价');
+
+        var observed = state.evidenceOrder.map(function (key) {
+          return EVIDENCE_LABELS[key];
+        });
+
+        return {
+          total: TOTAL,
+          hasTotal: hasTotal,
+          hasBreak: hasBreak,
+          hasDef: hasDef,
+          oneOrder: ds.oneOrder,
+          breakdown: hasBreak ? { oct: octRows, nov: novRows, octTotals: octTotals, novTotals: novTotals } : null,
+          definition: hasDef ? definition : null,
+          terms: ev.terms ? TERMS_DATA : null,
+          mathLine: mathLine,
+          judgments: judgments,
+          decision: decision,
+          questions: questions,
+          missing: missing,
+          observed: observed,
+          evidenceCount: state.evidenceOrder.length
+        };
+      }
+
+      global.AdvisorDiagnoseLogic = {
+        EVIDENCE_KEYS: EVIDENCE_KEYS.slice(),
+        EVIDENCE_LABELS: Object.assign({}, EVIDENCE_LABELS),
+        SCENARIOS: SCENARIOS,
+        TOTAL: TOTAL,
+        DATASETS: DATASETS,
+        initialState: initialState,
+        reduce: reduce,
+        derive: derive,
+        getScenario: getScenario
+      };
+    }(window));
+  </script>
+
+  <script id="ui-shell">
+    (function () {
+      'use strict';
+
+      var Logic = window.AdvisorDiagnoseLogic;
+      var state = Logic.initialState('U', 'one-first');
+
+      var els = {
+        evidenceList: document.getElementById('evidence-list'),
+        evidenceCount: document.getElementById('evidence-count'),
+        datasetPicker: document.getElementById('dataset-picker'),
+        freeActions: document.getElementById('free-actions'),
+        actionUtility: document.getElementById('action-utility'),
+        scenarioTabs: document.getElementById('scenario-tabs'),
+        scenarioPanel: document.getElementById('scenario-panel'),
+        currentDataset: document.getElementById('current-dataset'),
+        feedbackStatus: document.getElementById('feedback-status'),
+        notice: document.getElementById('notice'),
+        decision: document.getElementById('decision'),
+        evidenceSummary: document.getElementById('evidence-summary'),
+        judgments: document.getElementById('judgments'),
+        handoffBox: document.getElementById('handoff-box'),
+        stateList: document.getElementById('state-list')
+      };
+
+      var FREE_ACTIONS = [
+        { key: 'oneOrder', label: '看一单', hint: '普通末笔' },
+        { key: 'total', label: '看总账', hint: '两月合计' },
+        { key: 'breakdown', label: '看分款', hint: '销量与单位成本' },
+        { key: 'definition', label: '核口径', hint: '成本含什么' },
+        { key: 'terms', label: '核渠道与条款', hint: '渠道与条款' }
+      ];
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      function fmt(value) {
+        return Number(value).toLocaleString('zh-CN');
+      }
+
+      function cardHead(title, meta, freshKey) {
+        var fresh = state.lastAdded === freshKey
+          ? '<span class="fresh-tag">刚加入</span>'
+          : '';
+        return '<div class="card-head"><h3>' + esc(title) + '</h3><div class="tag-group">' +
+          '<span class="source-tag">' + esc(meta) + '</span>' + fresh + '</div></div>';
+      }
+
+      function contextCard() {
+        return '' +
+          '<article class="evidence-card context-card" id="card-context">' +
+            '<div class="card-head"><h3>老板开场</h3><span class="source-tag">已有</span></div>' +
+            '<p class="fine" style="margin-top:0;color:var(--ink)">做日用品批发；说的是全公司 10 月、11 月销售毛利率；猜测“同款进货都贵了”，想先弄清要不要找采购。</p>' +
+            '<p class="fine">这是待核实的原始描述和猜测，不是已确认原因。</p>' +
+          '</article>';
+      }
+
+      function oneOrderCard(view) {
+        var one = view.oneOrder;
+        var fresh = state.lastAdded === 'oneOrder' ? ' is-fresh' : '';
+        return '' +
+          '<article class="evidence-card' + fresh + '" id="card-oneOrder">' +
+            cardHead('11 月一笔普通末笔', '11月末笔', 'oneOrder') +
+            '<div class="facts-row">' +
+              '<div class="fact"><span>货品</span><strong>' + esc(one.item) + ' ' + fmt(one.units) + ' 件</strong></div>' +
+              '<div class="fact"><span>实收</span><strong>¥' + fmt(one.revenue) + '</strong></div>' +
+              '<div class="fact"><span>账上结转</span><strong>¥' + fmt(one.bookCost) + '</strong></div>' +
+              '<div class="fact"><span>结算</span><strong>' + esc(one.settlement) + '</strong></div>' +
+            '</div>' +
+            '<p class="fine">构造题没有说这一单异常；它只是一笔普通末笔，不能自动代表整体。</p>' +
+          '</article>';
+      }
+
+      function totalCard(view) {
+        var oct = view.total.oct;
+        var nov = view.total.nov;
+        var fresh = state.lastAdded === 'total' ? ' is-fresh' : '';
+        return '' +
+          '<article class="evidence-card' + fresh + '" id="card-total">' +
+            cardHead('两个月总账', '三套账共用', 'total') +
+            '<div class="total-grid">' +
+              '<div class="total-block">' +
+                '<span class="total-month">10月</span>' +
+                '<strong class="total-main">' + fmt(oct.units) + ' 件 · ¥' + fmt(oct.revenue) + '</strong>' +
+                '<div class="metric-row"><span>账面成本</span><strong>¥' + fmt(oct.bookCost) + '</strong></div>' +
+                '<div class="metric-row"><span>毛利</span><strong>¥' + fmt(oct.grossProfit) + '</strong></div>' +
+                '<div class="metric-row"><span>毛利率</span><strong>' + oct.marginPct + '%</strong></div>' +
+              '</div>' +
+              '<div class="total-block">' +
+                '<span class="total-month">11月</span>' +
+                '<strong class="total-main">' + fmt(nov.units) + ' 件 · ¥' + fmt(nov.revenue) + '</strong>' +
+                '<div class="metric-row"><span>账面成本</span><strong>¥' + fmt(nov.bookCost) + '</strong></div>' +
+                '<div class="metric-row"><span>毛利</span><strong>¥' + fmt(nov.grossProfit) + '</strong></div>' +
+                '<div class="metric-row"><span>毛利率</span><strong>' + nov.marginPct + '%</strong></div>' +
+              '</div>' +
+              '<div class="total-block delta">' +
+                '<span class="total-month">变化</span>' +
+                '<strong class="total-main">实收 0</strong>' +
+                '<div class="metric-row"><span>账面成本</span><strong>+600</strong></div>' +
+                '<div class="metric-row"><span>毛利</span><strong>−600</strong></div>' +
+                '<div class="metric-row"><span>毛利率</span><strong>34% → 28%</strong></div>' +
+              '</div>' +
+            '</div>' +
+            '<p class="fine">范围：当月全部已结订单，无退货、折让和跨月。U、B、X 三套构造账共用这组总账。</p>' +
+          '</article>';
+      }
+
+      function periodTable(title, rows, totals) {
+        var body = rows.map(function (row) {
+          return '<tr>' +
+            '<td>' + esc(row.name) + '</td>' +
+            '<td>' + fmt(row.units) + '</td>' +
+            '<td>' + fmt(row.unitRevenue) + '</td>' +
+            '<td>' + fmt(row.unitBookCost) + '</td>' +
+            '<td>' + fmt(row.unitBookProfit) + '</td>' +
+          '</tr>';
+        }).join('');
+        return '' +
+          '<div class="table-wrap">' +
+            '<h4>' + esc(title) + '</h4>' +
+            '<table>' +
+              '<thead><tr><th>款</th><th>件数</th><th>单位实收</th><th>单位账面成本</th><th>单位账面毛利</th></tr></thead>' +
+              '<tbody>' + body + '</tbody>' +
+            '</table>' +
+            '<p class="period-total">合计：' + fmt(totals.units) + ' 件 · 实收 ' +
+              fmt(totals.revenue) + ' 元 · 账面成本 ' + fmt(totals.bookCost) +
+              ' 元 · 毛利 ' + fmt(totals.grossProfit) + ' 元</p>' +
+          '</div>';
+      }
+
+      function breakdownCard(view) {
+        var fresh = state.lastAdded === 'breakdown' ? ' is-fresh' : '';
+        return '' +
+          '<article class="evidence-card' + fresh + '" id="card-breakdown">' +
+            cardHead('两款分款明细', '两月对照', 'breakdown') +
+            '<div class="breakdown-grid">' +
+              periodTable('10月', view.breakdown.oct, view.breakdown.octTotals) +
+              periodTable('11月', view.breakdown.nov, view.breakdown.novTotals) +
+            '</div>' +
+            '<p class="math-line">' + esc(view.mathLine) + '</p>' +
+          '</article>';
+      }
+
+      function definitionCard(view) {
+        var def = view.definition;
+        var classes = 'evidence-card';
+        if (state.lastAdded === 'definition') classes += ' is-fresh';
+        if (!def.comparable) classes += ' is-pause';
+        var rows = def.rows.map(function (row) {
+          return '<div class="definition-item"><span>' + esc(row.period) +
+            '</span><strong>' + esc(row.text) + '</strong></div>';
+        }).join('');
+        return '' +
+          '<article class="' + classes + '" id="card-definition">' +
+            cardHead('成本口径', def.badge, 'definition') +
+            '<div class="definition-grid">' + rows + '</div>' +
+            '<p class="fine">' + esc(def.note) + '</p>' +
+          '</article>';
+      }
+
+      function termsCard(view) {
+        var fresh = state.lastAdded === 'terms' ? ' is-fresh' : '';
+        var chips = view.terms.chips.map(function (chip) {
+          return '<span class="chip">' + esc(chip) + '</span>';
+        }).join('');
+        return '' +
+          '<article class="evidence-card' + fresh + '" id="card-terms">' +
+            cardHead('渠道与交易条款', '两月未变', 'terms') +
+            '<div class="chip-row">' + chips + '</div>' +
+            '<p class="fine">' + esc(view.terms.note) + '</p>' +
+          '</article>';
+      }
+
+      function renderEvidence(view) {
+        var cards = [contextCard()];
+        state.evidenceOrder.forEach(function (key) {
+          if (key === 'oneOrder') cards.push(oneOrderCard(view));
+          if (key === 'total') cards.push(totalCard(view));
+          if (key === 'breakdown') cards.push(breakdownCard(view));
+          if (key === 'definition') cards.push(definitionCard(view));
+          if (key === 'terms') cards.push(termsCard(view));
+        });
+        els.evidenceList.innerHTML = cards.join('');
+        els.evidenceCount.textContent = view.evidenceCount + ' / 5';
+      }
+
+      function renderDatasetPicker() {
+        els.datasetPicker.innerHTML = ['U', 'B', 'X'].map(function (code) {
+          var active = state.dataset === code;
+          return '<button type="button" id="dataset-' + code + '" data-dataset="' + code +
+            '" aria-pressed="' + active + '">账套 ' + code + '</button>';
+        }).join('');
+      }
+
+      function renderFreeActions() {
+        els.freeActions.innerHTML = FREE_ACTIONS.map(function (action) {
+          var done = state.evidence[action.key];
+          return '<button type="button" class="action-btn' + (done ? ' is-done' : '') +
+            '" id="act-' + action.key + '" data-evidence="' + action.key + '">' +
+            '<span>' + esc(action.label) + '</span>' +
+            '<small>' + (done ? '已看 · ' : '') + esc(action.hint) + '</small>' +
+            '</button>';
+        }).join('');
+
+        els.actionUtility.innerHTML = '' +
+          '<button type="button" class="utility-btn" id="act-handoff" data-action="handoff">' +
+            '整理核实问题 <span style="color:var(--muted)">' +
+            (state.handoff ? '已整理 · 反馈仍为空' : '不代答') + '</span></button>' +
+          '<button type="button" class="utility-btn" id="act-reset" data-action="reset">清空重来</button>';
+      }
+
+      function renderScenarioTabs() {
+        els.scenarioTabs.innerHTML = Logic.SCENARIOS.map(function (scenario) {
+          var selected = state.scenarioId === scenario.id;
+          return '<button type="button" role="tab" class="tab" id="tab-' + scenario.id +
+            '" data-scenario="' + scenario.id + '" aria-selected="' + selected +
+            '" aria-controls="scenario-panel">' + esc(scenario.title) + '</button>';
+        }).join('');
+      }
+
+      function renderScenarioPanel() {
+        var scenario = Logic.getScenario(state.scenarioId);
+        if (!scenario) {
+          els.scenarioPanel.innerHTML = '' +
+            '<div class="scenario-empty"><strong>选一个情境重开</strong>' +
+            '<p>每个情境都会清空当前证据，回到同一开场，再按顺序点按钮。</p></div>';
+          return;
+        }
+
+        var steps = scenario.steps.map(function (step, index) {
+          var done = index < state.stepIndex;
+          var current = index === state.stepIndex;
+          var className = 'step-btn' + (done ? ' is-done' : '') + (current ? ' is-current' : '');
+          return '' +
+            '<li>' +
+              '<button type="button" class="' + className + '" id="step-' + scenario.id + '-' + index +
+                '" data-guided="' + index + '"' + (current ? ' aria-current="step"' : ' disabled') + '>' +
+                '<span class="step-num">' + (done ? '✓' : (index + 1)) + '</span>' +
+                '<span class="step-copy"><strong>' + esc(step.label) + '</strong>' +
+                '<small>' + esc(step.hint) + '</small></span>' +
+              '</button>' +
+            '</li>';
+        }).join('');
+
+        var complete = state.stepIndex >= scenario.steps.length
+          ? '<p class="complete-note">情境已完成。可以点“重开情境”再看一遍，或切到别的账套自由试。</p>'
+          : '';
+
+        els.scenarioPanel.innerHTML = '' +
+          '<div class="scenario-head">' +
+            '<div>' +
+              '<h3>' + esc(scenario.title) + '<span class="dataset-badge">账套 ' + scenario.dataset + '</span></h3>' +
+              '<p class="scenario-desc">' + esc(scenario.description) + '</p>' +
+              '<p class="watch"><strong>观察：</strong>' + esc(scenario.watch) + '</p>' +
+            '</div>' +
+            '<button type="button" class="btn-ghost" id="restart-scenario" data-action="restart-scenario">重开情境</button>' +
+          '</div>' +
+          '<ol class="steps">' + steps + '</ol>' +
+          complete;
+      }
+
+      function renderDecision(view) {
+        els.decision.className = 'decision st-' + view.decision.tone;
+        els.decision.innerHTML = '' +
+          '<span class="decision-label">' + esc(view.decision.label) + '</span>' +
+          '<p>' + esc(view.decision.text) + '</p>';
+      }
+
+      function renderJudgments(view) {
+        els.judgments.innerHTML = view.judgments.map(function (judgment, index) {
+          var pausedClass = judgment.status === 'paused' ? ' is-paused' : '';
+          return '' +
+            '<article class="judgment' + pausedClass + '">' +
+              '<div class="judgment-head">' +
+                '<span class="judgment-index">' + (index + 1) + '</span>' +
+                '<h3>' + esc(judgment.title) + '</h3>' +
+                '<span class="status status-' + judgment.status + '">' + esc(judgment.statusLabel) + '</span>' +
+              '</div>' +
+              '<p class="judgment-headline">' + esc(judgment.headline) + '</p>' +
+              '<p class="judgment-detail">' + esc(judgment.detail) + '</p>' +
+            '</article>';
+        }).join('');
+      }
+
+      function renderHandoff(view) {
+        if (!state.handoff) {
+          els.handoffBox.innerHTML = '' +
+            '<h3>真实反馈不在本页</h3>' +
+            '<p>原型不模拟真实问答或负责人确认。点“整理核实问题”可查看当前还缺哪些事实；反馈栏始终留空。</p>';
+          return;
+        }
+        var questions = view.questions.map(function (question) {
+          return '<li>' + esc(question) + '</li>';
+        }).join('');
+        els.handoffBox.innerHTML = '' +
+          '<h3>待负责人核实（' + view.questions.length + '）</h3>' +
+          '<ol>' + questions + '</ol>' +
+          '<p class="feedback-note"><strong>负责人反馈：</strong>尚未提供。原型只整理问题，不代答，也不把“已整理”当作“已核实”。</p>';
+      }
+
+      function renderState(view) {
+        var scenario = Logic.getScenario(state.scenarioId);
+        var observedText = view.observed.length ? view.observed.join('、') : '尚未翻证据';
+        var missingText = view.missing.length ? view.missing.join('、') : '无关键账证缺口';
+        var progressText = scenario
+          ? scenario.title + ' · 已完成 ' + Math.min(state.stepIndex, scenario.steps.length) + ' / ' + scenario.steps.length + ' 步'
+          : '未进入分步情境';
+        var feedbackText = state.handoff ? '尚未提供（已列问题）' : '尚未提供';
+
+        els.stateList.innerHTML = '' +
+          '<div><dt>账套</dt><dd>账套 ' + esc(state.dataset) + '（内部构造）</dd></div>' +
+          '<div><dt>已翻开</dt><dd>' + esc(observedText) + '</dd></div>' +
+          '<div><dt>关键缺口</dt><dd>' + esc(missingText) + '</dd></div>' +
+          '<div><dt>情境进度</dt><dd>' + esc(progressText) + '</dd></div>' +
+          '<div><dt>负责人反馈</dt><dd>' + esc(feedbackText) + '</dd></div>';
+      }
+
+      function render() {
+        var view = Logic.derive(state);
+        els.currentDataset.textContent = '账套 ' + state.dataset;
+        els.feedbackStatus.textContent = state.handoff ? '仍为空（不代答）' : '尚未提供';
+        els.evidenceSummary.textContent = '已翻开 ' + view.evidenceCount + ' / 5 项';
+        els.notice.textContent = state.notice;
+
+        renderEvidence(view);
+        renderDatasetPicker();
+        renderFreeActions();
+        renderScenarioTabs();
+        renderScenarioPanel();
+        renderDecision(view);
+        renderJudgments(view);
+        renderHandoff(view);
+        renderState(view);
+      }
+
+      function focusById(id) {
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (target && !target.disabled) target.focus();
+      }
+
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest('button');
+        if (!button || button.disabled) return;
+
+        var focusTarget = button.id;
+
+        if (button.dataset.dataset) {
+          state = Logic.reduce(state, { type: 'SET_DATASET', dataset: button.dataset.dataset });
+          render();
+          focusById(button.dataset.dataset ? 'dataset-' + state.dataset : focusTarget);
+          return;
+        }
+
+        if (button.dataset.evidence) {
+          state = Logic.reduce(state, { type: 'VIEW_EVIDENCE', key: button.dataset.evidence });
+          render();
+          focusById('act-' + button.dataset.evidence);
+          return;
+        }
+
+        if (button.dataset.scenario) {
+          state = Logic.reduce(state, { type: 'START_SCENARIO', scenarioId: button.dataset.scenario });
+          render();
+          focusById('tab-' + button.dataset.scenario);
+          return;
+        }
+
+        if (button.dataset.guided !== undefined) {
+          var scenarioId = state.scenarioId;
+          var scenario = Logic.getScenario(scenarioId);
+          state = Logic.reduce(state, { type: 'GUIDED_STEP', scenarioId: scenarioId });
+          render();
+          if (scenario && state.stepIndex < scenario.steps.length) {
+            focusById('step-' + scenario.id + '-' + state.stepIndex);
+          } else {
+            focusById('restart-scenario');
+          }
+          return;
+        }
+
+        if (button.dataset.action === 'handoff') {
+          state = Logic.reduce(state, { type: 'HANDOFF' });
+          render();
+          focusById('act-handoff');
+          return;
+        }
+
+        if (button.dataset.action === 'restart-scenario' && state.scenarioId) {
+          var currentId = state.scenarioId;
+          state = Logic.reduce(state, { type: 'START_SCENARIO', scenarioId: currentId });
+          render();
+          focusById('step-' + currentId + '-0');
+          return;
+        }
+
+        if (button.dataset.action === 'reset') {
+          state = Logic.reduce(state, { type: 'RESET' });
+          render();
+          focusById('act-oneOrder');
+        }
+      });
+
+      els.scenarioTabs.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        var tabs = Array.prototype.slice.call(els.scenarioTabs.querySelectorAll('[role="tab"]'));
+        var currentIndex = tabs.indexOf(document.activeElement);
+        if (currentIndex < 0) return;
+        event.preventDefault();
+        var step = event.key === 'ArrowRight' ? 1 : -1;
+        var next = tabs[(currentIndex + step + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
+      });
+
+      render();
+    }());
+  </script>
+</body>
+</html>
