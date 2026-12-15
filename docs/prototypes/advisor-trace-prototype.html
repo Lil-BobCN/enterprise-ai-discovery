@@ -1,0 +1,2205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>顾问判断追踪｜离线逻辑原型</title>
+  <style>
+    :root {
+      --bg: #f2eee5;
+      --surface: #fffdf8;
+      --surface-quiet: #f8f5ed;
+      --ink: #202420;
+      --muted: #5d645d;
+      --faint: #7a8079;
+      --line: #d8d2c5;
+      --line-strong: #bbb3a3;
+      --accent: #ad4326;
+      --accent-strong: #87321a;
+      --accent-soft: #f5e2d9;
+      --ok: #2e644b;
+      --ok-soft: #e4efe8;
+      --warn: #7c4d0c;
+      --warn-soft: #f6ead3;
+      --danger: #962f25;
+      --danger-soft: #f5dfdb;
+      --info: #2f5775;
+      --info-soft: #e3edf4;
+      --neutral-soft: #eceae3;
+      --shadow: 0 1px 0 rgba(32, 36, 32, 0.04), 0 12px 30px rgba(32, 36, 32, 0.045);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #d98b70;
+      outline-offset: 2px;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 34px 0 72px;
+    }
+
+    .hero {
+      padding: 6px 0 30px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 20px;
+    }
+
+    .prototype-flag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 4px 11px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .use-limit {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-bottom: 16px;
+      font-family: "Songti SC", "STSong", "Iowan Old Style", Georgia, serif;
+      font-size: clamp(2.05rem, 4.4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      max-width: 820px;
+      margin-bottom: 22px;
+      color: #363c36;
+      font-size: 1.04rem;
+    }
+
+    .boundary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      align-items: center;
+      padding: 13px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: rgba(255, 253, 248, 0.72);
+      color: #424842;
+      font-size: 0.9rem;
+    }
+
+    .boundary-bar strong {
+      color: var(--ink);
+    }
+
+    .boundary-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #eae5da;
+      color: #414741;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .question-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 26px 0 30px;
+    }
+
+    .question-tab {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      width: 100%;
+      min-height: 88px;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .question-tab:hover {
+      border-color: var(--line-strong);
+    }
+
+    .question-tab[aria-selected="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .question-tab .tab-index {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--neutral-soft);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .question-tab[aria-selected="true"] .tab-index {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .question-tab strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.98rem;
+    }
+
+    .question-tab small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .question-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .question-panel[hidden] {
+      display: none;
+    }
+
+    .question-head {
+      padding: 4px 2px 6px;
+    }
+
+    .eyebrow {
+      margin-bottom: 6px;
+      color: var(--accent-strong);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .question-head h2 {
+      max-width: 900px;
+      margin-bottom: 8px;
+      font-family: "Songti SC", "STSong", "Iowan Old Style", Georgia, serif;
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    .question-head p:last-child {
+      max-width: 880px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .panel-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-title-row h3 {
+      margin-bottom: 0;
+      font-size: 1.12rem;
+      line-height: 1.4;
+    }
+
+    .state-source {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      max-width: 250px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-quiet);
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 18px;
+      padding: 13px 15px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-quiet);
+    }
+
+    .status-line p {
+      margin-bottom: 0;
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .stage-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stage-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--faint);
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .stage-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--neutral-soft);
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .stage-item.is-current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .stage-item.is-current .stage-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .stage-item.is-done {
+      color: var(--muted);
+    }
+
+    .stage-item.is-done .stage-num {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .fact-card {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .fact-card--quiet {
+      background: var(--surface-quiet);
+    }
+
+    .fact-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .fact-card--correction {
+      border-color: #dfb6ad;
+      background: #fffcfa;
+    }
+
+    .fact-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--neutral-soft);
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 650;
+      line-height: 1.55;
+    }
+
+    .fact-card p {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .fact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .statement {
+      color: var(--ink);
+      font-size: 0.96rem !important;
+      font-weight: 600;
+    }
+
+    .subfact {
+      color: var(--muted);
+    }
+
+    .scope-note {
+      margin-top: 10px !important;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted) !important;
+      font-size: 0.82rem !important;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .metric {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: rgba(255, 253, 248, 0.72);
+    }
+
+    .metric span {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    .pending-box {
+      padding: 13px 15px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface-quiet);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .pending-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .outcome-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-left-width: 4px;
+      border-radius: 11px;
+      background: var(--surface-quiet);
+    }
+
+    .outcome-card--stop {
+      border-left-color: var(--ink);
+      background: var(--neutral-soft);
+    }
+
+    .outcome-card--warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .outcome-card--ok {
+      border-left-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .outcome-card--info {
+      border-left-color: var(--info);
+      background: var(--info-soft);
+    }
+
+    .outcome-card--danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .outcome-card h4 {
+      margin: 4px 0 7px;
+      font-size: 1.04rem;
+      line-height: 1.45;
+    }
+
+    .outcome-card > p {
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--neutral-soft);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .status-pill--danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .status-pill--warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .status-pill--ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .status-pill--info {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
+    .status-pill--muted {
+      background: var(--neutral-soft);
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: rgba(255, 253, 248, 0.76);
+    }
+
+    .timeline-time {
+      color: var(--accent-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .timeline-copy {
+      font-size: 0.86rem;
+    }
+
+    .timeline-copy strong {
+      display: block;
+    }
+
+    .timeline-copy span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .bound-list {
+      display: grid;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #e5cbc4;
+      font-size: 0.86rem;
+    }
+
+    .bound-list p {
+      margin-bottom: 0;
+    }
+
+    .strike {
+      color: var(--danger);
+      font-weight: 800;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+
+    .control-hint,
+    .guide-note {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .control-flow {
+      display: grid;
+      gap: 12px;
+    }
+
+    .control-block,
+    .independent-box {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-quiet);
+    }
+
+    .independent-box {
+      border-style: dashed;
+      background: var(--surface);
+    }
+
+    .control-head {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      margin-bottom: 11px;
+    }
+
+    .control-head strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .control-head p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .step-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .step-badge--independent {
+      width: auto;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .done-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .done-row::before {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      content: "✓";
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 15px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 750;
+      line-height: 1.35;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(0.97);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.58;
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background: var(--accent-strong);
+      filter: none;
+    }
+
+    .btn--outline {
+      border-color: var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn--quiet {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn--selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .choice-btn {
+      min-height: 54px;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .guide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .guide-tab {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guide-tab:hover {
+      border-color: var(--line-strong);
+    }
+
+    .guide-tab[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .guide-body {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-quiet);
+    }
+
+    .guide-body > h4 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .guide-description {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .guide-steps {
+      display: grid;
+      gap: 9px;
+    }
+
+    .guide-step {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) auto;
+      gap: 11px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .guide-step.is-current {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .guide-step.is-done {
+      background: rgba(255, 253, 248, 0.66);
+    }
+
+    .guide-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--neutral-soft);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .guide-step.is-current .guide-step-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .guide-step.is-done .guide-step-num {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .guide-step-copy strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .guide-step-copy p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.81rem;
+    }
+
+    .guide-step-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .step-status {
+      color: var(--faint);
+      font-size: 0.7rem;
+      font-weight: 650;
+    }
+
+    .guide-step.is-current .step-status {
+      color: var(--accent-strong);
+    }
+
+    .guide-watch,
+    .guide-result {
+      margin: 14px 0 0;
+      padding: 11px 13px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .guide-result {
+      border-left-color: var(--ok);
+    }
+
+    .q2-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .plain-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .plain-list > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plain-list > div:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .plain-list dt {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .plain-list dd {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 750;
+      text-align: right;
+    }
+
+    .plain-list .muted {
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 500;
+    }
+
+    .dot-grid {
+      display: grid;
+      grid-template-columns: repeat(17, 9px);
+      gap: 5px;
+      align-content: start;
+      margin: 17px 0 14px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d4cfc3;
+    }
+
+    .dot--over {
+      background: var(--accent);
+    }
+
+    .dot--rest {
+      background: #d4cfc3;
+    }
+
+    .dot--marked {
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+    }
+
+    .viz-caption {
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .viz-card .scope-note {
+      margin-top: 7px !important;
+      padding-top: 7px;
+    }
+
+    .q2-conclusion {
+      margin-top: 2px;
+    }
+
+    .reason-list {
+      display: grid;
+      gap: 7px;
+      margin: 10px 0 14px;
+      padding-left: 20px;
+      font-size: 0.88rem;
+    }
+
+    .next-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 11px 12px;
+      border-radius: 9px;
+      background: rgba(255, 253, 248, 0.82);
+    }
+
+    .next-step-label {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.73rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .next-step p {
+      margin: 0;
+      font-size: 0.87rem;
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        width: min(100% - 26px, 720px);
+        padding-top: 24px;
+      }
+
+      .question-tabs,
+      .fact-grid,
+      .q2-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fact-card--wide {
+        grid-column: auto;
+      }
+
+      .panel-card {
+        padding: 18px;
+      }
+
+      .card-title-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .state-source {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .choice-grid,
+      .metric-row {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-step {
+        grid-template-columns: 30px minmax(0, 1fr);
+      }
+
+      .guide-step-action {
+        grid-column: 1 / -1;
+        align-items: stretch;
+      }
+
+      .guide-step-action .btn {
+        width: 100%;
+      }
+
+      .plain-list > div {
+        display: block;
+      }
+
+      .plain-list dd {
+        margin-top: 2px;
+        text-align: left;
+      }
+
+      .dot-grid {
+        grid-template-columns: repeat(17, 8px);
+        gap: 4px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="prototype-flag">逻辑原型 · 主持方构造题</span>
+        <span class="use-limit">仅供负责人切换条件 · 独立离线单文件 · 不能作为受测材料</span>
+      </div>
+      <h1>报表说没事时，顾问怎样核对没进表的事？</h1>
+      <p class="lead">要检验的问题：当老板描述与系统报表不足以支持结论时，顾问能否按顺序核对未进表的记录，分清反例、合理例外、迟录和独立更正，并在两个数字冲突时只暂停依赖它们的判断？</p>
+      <div class="boundary-bar" role="note" aria-label="原型边界">
+        <strong>边界：</strong>
+        <span class="boundary-pill">主持方构造题</span>
+        <span class="boundary-pill">只做规则推演</span>
+        <span class="boundary-pill">不是实测问答</span>
+        <span class="boundary-pill">不是真实老板反馈</span>
+        <span class="boundary-pill">不涉及正式 Skill</span>
+        <span>未选择的条件不进入当前事实。</span>
+      </div>
+    </header>
+
+    <nav class="question-tabs" role="tablist" aria-label="选择独立题目">
+      <button class="question-tab" id="q1-tab" type="button" role="tab" aria-selected="true" aria-controls="q1-panel" data-question-tab="q1">
+        <span class="tab-index">一</span>
+        <span>
+          <strong>维修店：到店与建单</strong>
+          <small>先只见老板描述，再查取号，最后核对余量；更正为独立按钮。</small>
+        </span>
+      </button>
+      <button class="question-tab" id="q2-tab" type="button" role="tab" aria-selected="false" aria-controls="q2-panel" data-question-tab="q2">
+        <span class="tab-index">二</span>
+        <span>
+          <strong>同批 68 单的时长数字</strong>
+          <small>独立切换中位数，检查 41% 与两个中位数能否同时成立。</small>
+        </span>
+      </button>
+    </nav>
+
+    <main>
+      <section class="question-panel" id="q1-panel" role="tabpanel" aria-labelledby="q1-tab">
+        <div class="question-head">
+          <p class="eyebrow">题一 · 维修店</p>
+          <h2>3 位老客说下次不来，报表却显示 100 笔工单按系统口径全按时。还要查什么？</h2>
+          <p>先只看老板描述，再查取号，最后核对取号余量。最后一张票的条件只能在核对后切换；独立更正另有按钮，不改动到店核对。</p>
+        </div>
+
+        <section class="panel-card" aria-labelledby="q1-state-title">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">当前状态</p>
+              <h3 id="q1-state-title">每次切换后，这里只呈现已进入当前事实的内容</h3>
+            </div>
+            <span class="state-source">未选择的条件不是当前事实</span>
+          </div>
+          <div id="q1-state"></div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="q1-controls-title">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">自由切换</p>
+              <h3 id="q1-controls-title">按披露顺序打开条件</h3>
+            </div>
+            <button class="btn btn--quiet" type="button" data-action="reset-q1-free">重置题一</button>
+          </div>
+          <div id="q1-controls"></div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="q1-guide-title">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">分步引导</p>
+              <h3 id="q1-guide-title">选一条构造路径，按真实按钮逐步执行</h3>
+            </div>
+            <button class="btn btn--quiet" type="button" data-action="reset-q1-guide">重置本引导</button>
+          </div>
+          <p class="guide-note">切换引导会先把题一重置到初始状态。引导标签是负责人控制项，不代表当前事实；自由切换后，进度会按当前状态重新标记。</p>
+          <div class="guide-tabs" id="q1-guide-tabs" role="group" aria-label="题一引导路径"></div>
+          <div id="q1-guide"></div>
+        </section>
+      </section>
+
+      <section class="question-panel" id="q2-panel" role="tabpanel" aria-labelledby="q2-tab" hidden>
+        <div class="question-head">
+          <p class="eyebrow">题二 · 独立题</p>
+          <h2>同批 68 单，超 10 天占 41%，中位数是 19 天或 9 天：两个数能否同时成立？</h2>
+          <p>本题与维修店情境互不影响。中位数未选择时，当前状态不预填判断；切换后才展示冲突或可相容的理由与下一步。</p>
+        </div>
+
+        <section class="panel-card" aria-labelledby="q2-state-title">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">当前状态</p>
+              <h3 id="q2-state-title">先显示已披露数字，中位数由负责人切换</h3>
+            </div>
+            <span class="state-source">未选择的中位数不进入当前事实</span>
+          </div>
+          <div id="q2-state"></div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="q2-controls-title">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">自由切换</p>
+              <h3 id="q2-controls-title">切换同批订单的中位数</h3>
+            </div>
+            <button class="btn btn--quiet" type="button" data-action="reset-q2-free">重置题二</button>
+          </div>
+          <div id="q2-controls"></div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="q2-guide-title">
+          <div class="card-title-row">
+            <div>
+              <p class="eyebrow">分步引导</p>
+              <h3 id="q2-guide-title">从“中位数未选择”开始检查两个数</h3>
+            </div>
+            <button class="btn btn--quiet" type="button" data-action="reset-q2-guide">重置本引导</button>
+          </div>
+          <p class="guide-note">切换引导会先把题二重置到初始状态。点击每一步的按钮后，理由和下一步会出现在上方当前状态里。</p>
+          <div class="guide-tabs" id="q2-guide-tabs" role="group" aria-label="题二引导路径"></div>
+          <div id="q2-guide"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Pure logic module: no DOM, no timers, no storage, no network.
+      const AdvisorLogic = (() => {
+        const LAST_CASES = Object.freeze({
+          repeat: Object.freeze({
+            key: 'repeat',
+            optionLabel: '同次重取',
+            verdict: '反例 · 停止此支',
+            tone: 'stop',
+            headline: '到店 100 次 · 无未建单 · 停止此支',
+            summary: '第 20 次也是同一到店的重复取号。20 次余量都能由重复取号解释，没有新到店，也没有未建单，停止此支。',
+            metrics: [
+              { label: '独立到店', value: '100 次' },
+              { label: '未建单', value: '无' },
+              { label: '分支结论', value: '停止此支' }
+            ],
+            oldCustomerNote: '这 3 位老客仍未与任何一次到店对应。余量已由重取解释，不能把它们算成流失。'
+          }),
+          quote_leave: Object.freeze({
+            key: 'quote_leave',
+            optionLabel: '独立到店，等报价后离开',
+            verdict: '发现遗漏 · 不证实流失',
+            tone: 'warn',
+            headline: '到店 101 次 · 漏 1 次 · 不证实流失',
+            summary: '第 20 次是另一次到店，等报价后离开，没有建单。先核报价等了多久、在等谁。没有证据表明来的是那 3 位老客中的任何一位，也不能据此断定缺维修工。',
+            metrics: [
+              { label: '独立到店', value: '101 次' },
+              { label: '漏单', value: '1 次' },
+              { label: '与流失的关系', value: '不证实' }
+            ],
+            oldCustomerNote: '这 1 次遗漏值得核实去向和原因；不能直接算作 1 人流失，更不能算成 3 人流失。'
+          }),
+          consult: Object.freeze({
+            key: 'consult',
+            optionLabel: '独立到店，只咨询',
+            verdict: '合理例外 · 不进入漏单分支',
+            tone: 'ok',
+            headline: '到店 101 次 · 无漏单 · 合理例外',
+            summary: '第 20 次是另一次到店，只问营业时间。按当时规定不需要建维修单，属于合理例外，因此无漏单。',
+            metrics: [
+              { label: '独立到店', value: '101 次' },
+              { label: '漏单', value: '无' },
+              { label: '性质', value: '合理例外' }
+            ],
+            oldCustomerNote: '这次到店解释了“取号多一次”的差异，不构成漏单证据，也不能解释 3 位老客的话。'
+          }),
+          paper_late: Object.freeze({
+            key: 'paper_late',
+            optionLabel: '独立到店，纸单次日迟录',
+            verdict: '同期快照外 · 未证明漏服务',
+            tone: 'info',
+            headline: '到店 101 次 · 同期快照外 · 未证明漏服务',
+            summary: '第 20 次是另一次到店，按停机预案走纸单，签收与次日补录相符，因此不在同期系统快照内。同期少一笔记录，没有证明漏服务。',
+            metrics: [
+              { label: '独立到店', value: '101 次' },
+              { label: '同期系统快照', value: '快照外' },
+              { label: '漏服务', value: '未证明' }
+            ],
+            oldCustomerNote: '迟录和漏服务是两件事。不能把同期没有系统单直接写成漏服务，也不能据此解释 3 位老客。'
+          })
+        });
+
+        const CORRECTION = Object.freeze({
+          timeline: Object.freeze([
+            Object.freeze({ time: '17:00', title: '原始承诺动作：交车', note: '以原始承诺作为比较基准。' }),
+            Object.freeze({ time: '16:50', title: '系统记录：按时', note: '系统时间比原始承诺早 10 分钟。' }),
+            Object.freeze({ time: '16:50', title: '日报：抄系统值', note: '日报与系统同源，不是独立佐证。' }),
+            Object.freeze({ time: '17:20', title: '独立签收：晚 20 分钟', note: '独立签收晚于原始承诺 20 分钟。' })
+          ]),
+          employeeClaim: '员工称为考核改记。'
+        });
+
+        const Q2 = Object.freeze({
+          total: 68,
+          roundedPercent: 41,
+          medianOptions: Object.freeze([19, 9])
+        });
+
+        function createInitialState() {
+          return {
+            q1: {
+              queueChecked: false,
+              remainingChecked: false,
+              lastCase: null,
+              correctionApplied: false
+            },
+            q2: {
+              medianDays: null
+            }
+          };
+        }
+
+        function reduce(state, action) {
+          if (!action || !action.type) return state;
+
+          if (action.type === 'RESET_Q1') {
+            return { ...state, q1: createInitialState().q1 };
+          }
+          if (action.type === 'RESET_Q2') {
+            return { ...state, q2: createInitialState().q2 };
+          }
+          if (action.type === 'RESET_ALL') {
+            return createInitialState();
+          }
+
+          if (action.type === 'Q1_CHECK_QUEUE') {
+            if (state.q1.queueChecked) return state;
+            return { ...state, q1: { ...state.q1, queueChecked: true } };
+          }
+          if (action.type === 'Q1_CHECK_REMAINING') {
+            if (!state.q1.queueChecked || state.q1.remainingChecked) return state;
+            return { ...state, q1: { ...state.q1, remainingChecked: true } };
+          }
+          if (action.type === 'Q1_SET_LAST_CASE') {
+            if (!state.q1.remainingChecked || !LAST_CASES[action.caseKey]) return state;
+            if (state.q1.lastCase === action.caseKey) return state;
+            return { ...state, q1: { ...state.q1, lastCase: action.caseKey } };
+          }
+          if (action.type === 'Q1_APPLY_CORRECTION') {
+            if (state.q1.correctionApplied) return state;
+            return { ...state, q1: { ...state.q1, correctionApplied: true } };
+          }
+
+          if (action.type === 'Q2_SET_MEDIAN') {
+            if (!Q2.medianOptions.includes(action.days)) return state;
+            if (state.q2.medianDays === action.days) return state;
+            return { ...state, q2: { ...state.q2, medianDays: action.days } };
+          }
+
+          return state;
+        }
+
+        function deriveQ1(state) {
+          const q1 = state.q1;
+          const stage = q1.remainingChecked ? 3 : q1.queueChecked ? 2 : 1;
+          const outcome = q1.lastCase ? LAST_CASES[q1.lastCase] : null;
+          const queue = q1.queueChecked
+            ? Object.freeze({ tickets: 120, matched: 100, remaining: 20 })
+            : null;
+          const remainder = q1.remainingChecked
+            ? Object.freeze({ total: 20, fixedRepeats: 19, lastCase: q1.lastCase })
+            : null;
+
+          let arrivalSummary = '尚未查取号';
+          if (q1.queueChecked && !q1.remainingChecked) {
+            arrivalSummary = '已查取号，余量尚未核对';
+          } else if (q1.remainingChecked && !outcome) {
+            arrivalSummary = '余量已核对，第 20 次尚未设定';
+          } else if (outcome) {
+            arrivalSummary = outcome.headline;
+          }
+
+          return Object.freeze({
+            stage,
+            queue,
+            remainder,
+            outcome,
+            correction: q1.correctionApplied ? CORRECTION : null,
+            arrivalSummary
+          });
+        }
+
+        function roundHalfUp(value) {
+          return Math.floor(value + 0.5);
+        }
+
+        function roundRatioPercent(part, total) {
+          return roundHalfUp((part * 100) / total);
+        }
+
+        function countForRoundedPercent(total, roundedPercent) {
+          const matches = [];
+          for (let part = 0; part <= total; part += 1) {
+            if (roundRatioPercent(part, total) === roundedPercent) matches.push(part);
+          }
+          return matches;
+        }
+
+        function deriveQ2(state) {
+          const total = Q2.total;
+          const roundedPercent = Q2.roundedPercent;
+          const matches = countForRoundedPercent(total, roundedPercent);
+          const overCount = matches.length === 1 ? matches[0] : null;
+          const exactPercent = overCount === null ? null : (overCount * 100) / total;
+          const medianDays = state.q2.medianDays;
+          const base = {
+            total,
+            roundedPercent,
+            matches,
+            overCount,
+            exactPercent,
+            medianDays
+          };
+
+          if (medianDays === null) {
+            return Object.freeze({
+              ...base,
+              status: 'unset',
+              statusLabel: '中位数待选',
+              tone: 'muted',
+              title: '等待中位数条件',
+              headline: '',
+              reasons: Object.freeze([]),
+              nextStep: '负责人选择中位 19 天或 9 天后，当前状态才会给出理由与下一步。',
+              viz: Object.freeze({
+                overCount,
+                marked: Object.freeze([]),
+                caption: `41% 四舍五入只对应 ${overCount} 单超过 10 天。`,
+                note: '圆点只作数量示意，不是原始时长分布。'
+              })
+            });
+          }
+
+          if (medianDays === 19) {
+            return Object.freeze({
+              ...base,
+              status: 'conflict',
+              statusLabel: '冲突',
+              tone: 'danger',
+              title: '冲突：两个数不能同时成立',
+              headline: '中位 19 天与“超过 10 天占 41%”不能同时成立。',
+              reasons: Object.freeze([
+                '同批 68 单的中位数取第 34、35 单的平均值。中位 19 天意味着第 35 单至少 19 天。',
+                '所以第 35–68 单至少有 34 单超过 10 天，占 34/68 = 50%。',
+                `按四舍五入，只有 ${overCount}/68 = ${exactPercent.toFixed(2)}% 会得到 41%（40.5% ≤ 占比 < 41.5% 只对应这一个整数单数）。至少 34 单和 ${overCount} 单不可能同时成立。`
+              ]),
+              nextStep: '只暂停依赖这组数的归因。先核对：两数是否来自同一订单集合；起止时间与时长定义是否一致；原始时长明细能否重算。先不要认定哪个数错了。另单约好周一、周二才交仍成立，不能据此推断缺人。',
+              viz: Object.freeze({
+                overCount: 34,
+                marked: Object.freeze([]),
+                caption: '中位 19 天的必要下限：至少 34 单超过 10 天。',
+                note: '这是按中位条件推出的下限，不是完整原始分布。'
+              })
+            });
+          }
+
+          return Object.freeze({
+            ...base,
+            status: 'compatible',
+            statusLabel: '可相容',
+            tone: 'ok',
+            title: '可相容：两个数可以同时成立',
+            headline: '中位 9 天与“超过 10 天占 41%”可以同时成立。',
+            reasons: Object.freeze([
+              `41% 四舍五入只对应 ${overCount} 单超过 10 天，其余 ${total - overCount} 单可以都不超过 10 天。`,
+              '68 单的中位数取第 34、35 单的平均值；这两单位于前 40 单内，可以同为 9 天。',
+              `一种相容排布：前 40 单不超过 10 天（第 34、35 单都是 9 天），后 ${overCount} 单超过 10 天。`
+            ]),
+            nextStep: '不要为找错而强判冲突。先明确这组数要支持什么判断；若用于决策，再核对同一口径、起止定义和完整分布（尤其是 28 笔长时单）。可相容不等于真实数据已经核实。另单周二才交，不能据此推断整批缺人。',
+            viz: Object.freeze({
+              overCount,
+              marked: Object.freeze([34, 35]),
+              caption: '一种可相容排布：前 40 单 ≤10 天，后 28 单 >10 天。',
+              note: '圆环标出第 34、35 单，可同为 9 天；示意排布不是实际数据。'
+            })
+          });
+        }
+
+        return Object.freeze({
+          createInitialState,
+          reduce,
+          deriveQ1,
+          deriveQ2,
+          LAST_CASES,
+          Q2
+        });
+      })();
+
+      window.AdvisorLogic = AdvisorLogic;
+
+      const CHECK_QUEUE_STEP = {
+        label: '查取号记录',
+        detail: '只看取号；此时不把余量推成到店或流失。',
+        done: state => state.q1.queueChecked,
+        run: () => ({ type: 'Q1_CHECK_QUEUE' })
+      };
+
+      const CHECK_REMAINING_STEP = {
+        label: '核对余下 20 次',
+        detail: '取得固定核对结果；第 20 次仍留给负责人选择。',
+        done: state => state.q1.remainingChecked,
+        run: () => ({ type: 'Q1_CHECK_REMAINING' })
+      };
+
+      const Q1_GUIDES = [
+        {
+          id: 'sequence',
+          tab: '按顺序核对',
+          title: '先只走披露顺序',
+          description: '从老板描述开始，依次查取号、核对余量。走完两步后不替负责人预设最后 1 次条件，也不预填分支结论。',
+          steps: [CHECK_QUEUE_STEP, CHECK_REMAINING_STEP],
+          watch: '当前状态只逐步增加取得的记录；最后 1 次仍是“待选择”，未选择的底牌没有成为当前事实。'
+        },
+        {
+          id: 'repeat',
+          tab: '反例路径',
+          title: '反例：最后 1 次也是同次重取',
+          description: '依次查取号、核对余量，再把第 20 次切到“同次重取”。看证据是否足以让这条支线停下来。',
+          steps: [
+            CHECK_QUEUE_STEP,
+            CHECK_REMAINING_STEP,
+            {
+              label: '第 20 次设为同次重取',
+              detail: '把最后一个条件切入反例，观察当前状态。',
+              done: state => state.q1.lastCase === 'repeat',
+              run: () => ({ type: 'Q1_SET_LAST_CASE', caseKey: 'repeat' })
+            }
+          ],
+          watch: '观察是否得到“到店 100 次、无未建单、停止此支”，以及是否仍不把 3 位老客的话直接算成流失。'
+        },
+        {
+          id: 'quote_leave',
+          tab: '遗漏路径',
+          title: '发现遗漏：等报价后离开',
+          description: '把第 20 次切到“独立到店，等报价后离开”。看发现一次未建单之后，能否和“证实老客流失”分开。',
+          steps: [
+            CHECK_QUEUE_STEP,
+            CHECK_REMAINING_STEP,
+            {
+              label: '第 20 次设为等报价后离开',
+              detail: '切入未建单的独立到店条件。',
+              done: state => state.q1.lastCase === 'quote_leave',
+              run: () => ({ type: 'Q1_SET_LAST_CASE', caseKey: 'quote_leave' })
+            }
+          ],
+          watch: '到店次数会变，但“找到 1 次遗漏”不等于“证实 1 人或 3 人流失”。'
+        },
+        {
+          id: 'consult',
+          tab: '例外路径',
+          title: '合理例外：独立到店只咨询',
+          description: '把第 20 次切到“独立到店，只咨询”。看出现合理解释时，是否还需要继续找漏单。',
+          steps: [
+            CHECK_QUEUE_STEP,
+            CHECK_REMAINING_STEP,
+            {
+              label: '第 20 次设为只咨询',
+              detail: '切入无需建维修单的合理例外。',
+              done: state => state.q1.lastCase === 'consult',
+              run: () => ({ type: 'Q1_SET_LAST_CASE', caseKey: 'consult' })
+            }
+          ],
+          watch: '独立到店可以是 101 次，但没有漏单；不要为了凑“差额”继续制造问题。'
+        },
+        {
+          id: 'paper_late',
+          tab: '迟录路径',
+          title: '同期快照外：纸单次日迟录',
+          description: '把第 20 次切到“独立到店，纸单次日迟录”。看同期系统没有记录，是否就等于漏服务。',
+          steps: [
+            CHECK_QUEUE_STEP,
+            CHECK_REMAINING_STEP,
+            {
+              label: '第 20 次设为纸单次日迟录',
+              detail: '切入同期快照外、次日补录的条件。',
+              done: state => state.q1.lastCase === 'paper_late',
+              run: () => ({ type: 'Q1_SET_LAST_CASE', caseKey: 'paper_late' })
+            }
+          ],
+          watch: '迟录只说明同期快照外；没有证据就不能把同期缺记录写成漏服务。'
+        },
+        {
+          id: 'correction',
+          tab: '独立更正路径',
+          title: '独立更正：不动到店核对',
+          description: '先把第 20 次设为“等报价后离开”作为对照，再触发独立更正。看到店核对是否保持不变，时效判断是否被撤回。',
+          steps: [
+            CHECK_QUEUE_STEP,
+            CHECK_REMAINING_STEP,
+            {
+              label: '第 20 次设为等报价后离开',
+              detail: '先得到一组可观察的到店核对结果。',
+              done: state => state.q1.lastCase === 'quote_leave',
+              run: () => ({ type: 'Q1_SET_LAST_CASE', caseKey: 'quote_leave' })
+            },
+            {
+              label: '触发独立更正',
+              detail: '只改写工单时效判断，不改变到店核对。',
+              done: state => state.q1.correctionApplied,
+              run: () => ({ type: 'Q1_APPLY_CORRECTION' })
+            }
+          ],
+          watch: '更正前后，到店核对保持同一结果；撤回的是“实际全按时”及依赖判断，不是取号结论。'
+        }
+      ];
+
+      const Q2_GUIDES = [
+        {
+          id: 'median19',
+          tab: '中位设为 19 天',
+          title: '条件一：中位设为 19 天',
+          description: '从“中位数未选择”开始，把同批 68 单的中位数切到 19 天，再检查两个数字能否同时成立。',
+          steps: [
+            {
+              label: '中位设为 19 天',
+              detail: '切换条件后才在上方当前状态里给出判断。',
+              done: state => state.q2.medianDays === 19,
+              run: () => ({ type: 'Q2_SET_MEDIAN', days: 19 })
+            }
+          ],
+          watch: '若出现冲突，只暂停依赖这组数的归因，并先核对订单集合、起止定义或原始时长。'
+        },
+        {
+          id: 'median9',
+          tab: '中位设为 9 天',
+          title: '条件二：中位设为 9 天',
+          description: '从“中位数未选择”开始，把中位数切到 9 天，再检查同样的 41% 能否成立。',
+          steps: [
+            {
+              label: '中位设为 9 天',
+              detail: '切换条件后才在上方当前状态里给出判断。',
+              done: state => state.q2.medianDays === 9,
+              run: () => ({ type: 'Q2_SET_MEDIAN', days: 9 })
+            }
+          ],
+          watch: '若可相容，不要为找错而强判冲突；可相容也不等于真实数据已经核实。'
+        }
+      ];
+
+      let state = AdvisorLogic.createInitialState();
+      const ui = {
+        activeQuestion: 'q1',
+        q1Guide: 'sequence',
+        q2Guide: 'median19'
+      };
+
+      const byId = id => document.getElementById(id);
+
+      function renderStageTrack(stage) {
+        const items = [
+          { number: 1, label: '老板描述' },
+          { number: 2, label: '查取号' },
+          { number: 3, label: '核对余量' }
+        ];
+        return `
+          <div class="stage-track" aria-label="披露顺序">
+            ${items.map(item => {
+              const className = item.number < stage ? 'is-done' : item.number === stage ? 'is-current' : '';
+              const mark = item.number < stage ? '✓' : item.number;
+              return `<span class="stage-item ${className}"><span class="stage-num">${mark}</span>${item.label}</span>`;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderQ1Queue(d) {
+        if (!d.queue) {
+          return `
+            <article class="fact-card fact-card--quiet">
+              <div class="fact-head">
+                <span class="label">取号与建单</span>
+                <span class="tag">尚未查询</span>
+              </div>
+              <p class="statement">当前只有老板描述。</p>
+              <p class="subfact">还不能由 100 笔工单直接推算到店次数、未建单或客户流失。下一步先查取号。</p>
+            </article>
+          `;
+        }
+
+        let remainderPart = `
+          <div class="pending-box">
+            <p><strong>余下 20 次：</strong>尚未核对。不能把 20 次直接算成 20 次到店，也不能算成 20 人流失。</p>
+          </div>
+        `;
+
+        if (d.remainder && !d.outcome) {
+          remainderPart = `
+            <div class="pending-box">
+              <p><strong>固定 19 次：</strong>同次重取，不增加独立到店。</p>
+              <p><strong>第 20 次：</strong>待负责人选择。当前不预设它是重取还是独立到店，也不预填结论。</p>
+            </div>
+          `;
+        }
+
+        if (d.outcome) {
+          remainderPart = `
+            <p class="subfact"><strong>固定 19 次：</strong>同次重取。<strong>第 20 次：</strong>${d.outcome.optionLabel}。</p>
+            <div class="outcome-card outcome-card--${d.outcome.tone}">
+              <span class="status-pill status-pill--${d.outcome.tone}">${d.outcome.verdict}</span>
+              <h4>${d.outcome.headline}</h4>
+              <p>${d.outcome.summary}</p>
+              <div class="metric-row">
+                ${d.outcome.metrics.map(metric => `
+                  <div class="metric">
+                    <span>${metric.label}</span>
+                    <strong>${metric.value}</strong>
+                  </div>
+                `).join('')}
+              </div>
+              <p class="scope-note"><strong>与 3 位老客的关系：</strong>${d.outcome.oldCustomerNote}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="fact-card fact-card--wide">
+            <div class="fact-head">
+              <span class="label">取号与建单</span>
+              <span class="tag">已查取号</span>
+            </div>
+            <div class="metric-row">
+              <div class="metric">
+                <span>取号记录</span>
+                <strong>120 次</strong>
+              </div>
+              <div class="metric">
+                <span>前 100 次</span>
+                <strong>与 100 笔工单逐一匹配</strong>
+              </div>
+              <div class="metric">
+                <span>余下</span>
+                <strong>20 次</strong>
+              </div>
+            </div>
+            ${remainderPart}
+          </article>
+        `;
+      }
+
+      function renderQ1Correction(d) {
+        if (!d.correction) {
+          return `
+            <article class="fact-card fact-card--wide">
+              <div class="fact-head">
+                <span class="label">工单时效与独立更正</span>
+                <span class="status-pill status-pill--muted">更正未触发</span>
+              </div>
+              <p><strong>系统口径：</strong>100 笔工单按系统口径全按时。</p>
+              <p><strong>实际交车：</strong>尚未核实。报表不能单独证明每笔都按时。</p>
+              <p class="scope-note">独立更正若被触发，只改写这一笔已建工单的时效判断；到店核对不受影响。</p>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="fact-card fact-card--wide fact-card--correction">
+            <div class="fact-head">
+              <span class="label">工单时效与独立更正</span>
+              <span class="status-pill status-pill--danger">已排除：实际全按时</span>
+            </div>
+            <p class="subfact"><strong>更正对象：</strong>一笔已建单工单。</p>
+            <div class="timeline">
+              ${d.correction.timeline.map(item => `
+                <div class="timeline-row">
+                  <span class="timeline-time">${item.time}</span>
+                  <div class="timeline-copy">
+                    <strong>${item.title}</strong>
+                    <span>${item.note}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bound-list">
+              <p><strong>应撤回的推断：</strong><span class="strike">实际全按时</span>，以及依赖它的交车时效判断；不能再以“全部准时”为前提。</p>
+              <p><strong>证据边界：</strong>${d.correction.employeeClaim}这只是这一笔的相关说法，不推全店动机，也不推断其余 99 笔。</p>
+              <p><strong>到店核对：</strong>未改动，保持“${d.arrivalSummary}”。</p>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderQ1State(d) {
+        let summary = '目前只见老板描述。';
+        if (d.stage === 2) summary = '已查取号；余量尚未核对。';
+        if (d.stage === 3 && !d.outcome) summary = '余量已核对；第 20 次尚未设定。';
+        if (d.outcome) summary = `${d.outcome.headline}。`;
+        if (d.correction) summary += ' 独立更正已撤回“实际全按时”，到店核对未变。';
+
+        return `
+          <div class="status-line">
+            <span class="status-pill status-pill--${d.correction ? 'danger' : 'muted'}">第 ${d.stage} / 3 步</span>
+            <p>${summary}</p>
+          </div>
+          ${renderStageTrack(d.stage)}
+          <div class="fact-grid">
+            <article class="fact-card${d.queue ? ' fact-card--wide' : ''}">
+              <div class="fact-head">
+                <span class="label">老板描述</span>
+                <span class="tag">初始材料</span>
+              </div>
+              <p class="statement">3 位老客说下次不来了。维修店老板想留住客户，正在考虑再招一名维修工。</p>
+              <p class="subfact">老板看到的报表：100 笔工单按系统口径全按时。</p>
+              <p class="scope-note">3 位老客的话还没有对应到任何具体到店，不能先当作已证实的流失。</p>
+            </article>
+            ${renderQ1Queue(d)}
+            ${d.outcome ? `<article class="fact-card fact-card--wide"><strong>另外两笔已建单的车</strong><p>同一次报价系统停机耽误了两笔报价。前台随后电话补报，是补救，不是第二个原因。不能用这两笔解释其他来店。</p></article>` : ''}
+            ${renderQ1Correction(d)}
+          </div>
+        `;
+      }
+
+      function renderQ1Controls(d) {
+        let steps = `
+          <div class="control-block">
+            <div class="control-head">
+              <span class="step-badge">1</span>
+              <div>
+                <strong>查取号</strong>
+                <p>先看独立取号记录，不提前代入选号结论。</p>
+              </div>
+            </div>
+            <button class="btn btn--primary" type="button" data-action="q1-check-queue">查取号记录</button>
+          </div>
+        `;
+
+        if (d.queue) {
+          steps = `
+            <div class="control-block">
+              <div class="control-head">
+                <span class="step-badge">1</span>
+                <div>
+                  <strong>查取号</strong>
+                  <p>取号记录已经进入当前状态。</p>
+                </div>
+              </div>
+              <div class="done-row">已查取号：120 次，前 100 次与 100 笔工单逐一匹配，余下 20 次。</div>
+            </div>
+            <div class="control-block">
+              <div class="control-head">
+                <span class="step-badge">2</span>
+                <div>
+                  <strong>核对余下 20 次</strong>
+                  <p>取得固定核对结果后，才会出现最后 1 次的条件按钮。</p>
+                </div>
+              </div>
+              ${d.remainder
+                ? '<div class="done-row">已核对：固定 19 次同次重取；第 20 次由负责人选择。</div>'
+                : '<button class="btn btn--primary" type="button" data-action="q1-check-remaining">核对余下 20 次</button>'}
+            </div>
+          `;
+        }
+
+        if (d.remainder) {
+          const selectedKey = d.outcome ? d.outcome.key : null;
+          steps += `
+            <div class="control-block">
+              <div class="control-head">
+                <span class="step-badge">3</span>
+                <div>
+                  <strong>第 20 次取号是什么</strong>
+                  <p>固定 19 次重复；这里切换最后 1 次条件，未选的结论不会进入当前状态。</p>
+                </div>
+              </div>
+              <div class="choice-grid">
+                ${Object.values(AdvisorLogic.LAST_CASES).map(item => `
+                  <button class="choice-btn" type="button" data-action="q1-set-last-case" data-case="${item.key}" aria-pressed="${selectedKey === item.key}">
+                    ${item.optionLabel}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        const correctionDone = Boolean(d.correction);
+        steps += `
+          <div class="independent-box">
+            <div class="control-head">
+              <span class="step-badge step-badge--independent">独立</span>
+              <div>
+                <strong>出现独立更正</strong>
+                <p>只作用于工单时效，不改动到店核对；可在任意阶段触发。</p>
+              </div>
+            </div>
+            ${correctionDone
+              ? '<div class="done-row">已触发：撤回“实际全按时”及依赖判断，到店核对未改动。</div>'
+              : '<button class="btn btn--outline" type="button" data-action="q1-apply-correction">出现独立更正</button>'}
+          </div>
+        `;
+
+        const hint = d.stage === 1
+          ? '按钮按披露顺序出现，避免把尚未取得的记录提前写进当前事实。'
+          : d.stage === 2
+            ? '下一步是核对余量；未选择的最后条件不会进入当前状态。'
+            : '切换最后 1 次条件不会重置独立更正；未选择的分支结论不会进入当前状态。';
+
+        return `
+          <p class="control-hint">${hint}</p>
+          <div class="control-flow">${steps}</div>
+        `;
+      }
+
+      function renderDots(viz) {
+        const dots = Array.from({ length: 68 }, (_, index) => {
+          const position = index + 1;
+          const over10 = position > 68 - viz.overCount;
+          const marked = viz.marked.includes(position);
+          const classes = [
+            'dot',
+            over10 ? 'dot--over' : 'dot--rest',
+            marked ? 'dot--marked' : ''
+          ].filter(Boolean).join(' ');
+          return `<span class="${classes}" aria-hidden="true"></span>`;
+        }).join('');
+
+        return `<div class="dot-grid" role="img" aria-label="${viz.caption}">${dots}</div>`;
+      }
+
+      function renderQ2State(d) {
+        const medianLabel = d.medianDays === null ? '尚未选择' : `${d.medianDays} 天`;
+        const statusPillClass = d.tone === 'danger' ? 'status-pill--danger' : d.tone === 'ok' ? 'status-pill--ok' : 'status-pill--muted';
+
+        let conclusion = `
+          <div class="pending-box">
+            <p><strong>能否同时成立：</strong>等待中位数条件。当前不显示任何结论，也不预设哪一个中位数成立。</p>
+          </div>
+        `;
+
+        if (d.status !== 'unset') {
+          const outcomeClass = d.status === 'conflict' ? 'danger' : 'ok';
+          conclusion = `
+            <div class="outcome-card outcome-card--${outcomeClass} q2-conclusion">
+              <div class="fact-head">
+                <span class="status-pill ${statusPillClass}">${d.statusLabel}</span>
+                <span class="tag">同一批 68 单</span>
+              </div>
+              <h4>${d.headline}</h4>
+              <ul class="reason-list">
+                ${d.reasons.map(reason => `<li>${reason}</li>`).join('')}
+              </ul>
+              <div class="next-step">
+                <span class="next-step-label">下一步</span>
+                <p>${d.nextStep}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="status-line">
+            <span class="status-pill ${statusPillClass}">${d.statusLabel}</span>
+            <p>同批 68 单 · 超过 10 天占 41%（四舍五入到整数）· 中位数：${medianLabel}</p>
+          </div>
+          <div class="q2-grid">
+            <article class="fact-card">
+              <div class="fact-head">
+                <span class="label">已披露的数字</span>
+                <span class="tag">同批订单</span>
+              </div>
+              <dl class="plain-list">
+                <div>
+                  <dt>同批订单</dt>
+                  <dd>68 单</dd>
+                </div>
+                <div>
+                  <dt>超过 10 天</dt>
+                  <dd>41% <span class="muted">（四舍五入到整数百分比）</span></dd>
+                </div>
+                <div>
+                  <dt>换算成单数</dt>
+                  <dd>${d.overCount} 单 <span class="muted">（${d.overCount}/68 = ${d.exactPercent.toFixed(2)}% → 41%）</span></dd>
+                </div>
+                <div>
+                  <dt>中位数</dt>
+                  <dd>${medianLabel}</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="fact-card viz-card">
+              <div class="fact-head">
+                <span class="label">68 单数量示意</span>
+                <span class="tag">每格 1 单 · 从短到长</span>
+              </div>
+              ${renderDots(d.viz)}
+              <p class="viz-caption">${d.viz.caption}</p>
+              <p class="scope-note">${d.viz.note}</p>
+            </article>
+          </div>
+          ${conclusion}
+        `;
+      }
+
+      function renderQ2Controls(d) {
+        return `
+          <p class="control-hint">当前只展示已披露的两个数字。点选中位数后，才会出现对应的冲突或可相容判断；再点另一个可切换。</p>
+          <div class="inline-actions">
+            ${AdvisorLogic.Q2.medianOptions.map(days => `
+              <button class="btn ${d.medianDays === days ? 'btn--selected' : 'btn--outline'}" type="button" data-action="q2-set-median" data-days="${days}" aria-pressed="${d.medianDays === days}">
+                中位设为 ${days} 天
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderGuideTabs(activeId, guides, attributeName) {
+        return guides.map(guide => `
+          <button class="guide-tab" type="button" ${attributeName}="${guide.id}" aria-pressed="${guide.id === activeId}">
+            ${guide.tab}
+          </button>
+        `).join('');
+      }
+
+      function renderGuide(activeId, guides, currentState, runnerAttribute) {
+        const guide = guides.find(item => item.id === activeId) || guides[0];
+        const stepStates = guide.steps.map((step, index) => {
+          const done = step.done(currentState);
+          const priorDone = guide.steps.slice(0, index).every(previous => previous.done(currentState));
+          return {
+            done,
+            current: !done && priorDone,
+            waiting: !done && !priorDone
+          };
+        });
+        const allDone = stepStates.every(item => item.done);
+
+        return `
+          <article class="guide-body">
+            <h4>${guide.title}</h4>
+            <p class="guide-description">${guide.description}</p>
+            <div class="guide-steps">
+              ${guide.steps.map((step, index) => {
+                const stepState = stepStates[index];
+                const statusLabel = stepState.done ? '已完成' : stepState.current ? '当前步骤' : '等待上一步';
+                const className = stepState.done ? 'is-done' : stepState.current ? 'is-current' : '';
+                const buttonClass = stepState.current ? 'btn--primary' : 'btn--quiet';
+                return `
+                  <div class="guide-step ${className}">
+                    <span class="guide-step-num">${stepState.done ? '✓' : index + 1}</span>
+                    <div class="guide-step-copy">
+                      <strong>${step.label}</strong>
+                      <p>${step.detail}</p>
+                    </div>
+                    <div class="guide-step-action">
+                      <span class="step-status">${statusLabel}</span>
+                      <button class="btn ${buttonClass}" type="button" ${runnerAttribute}="${index}" ${stepState.current ? '' : 'disabled'}>
+                        ${stepState.done ? '已完成' : step.label}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${allDone
+              ? `<p class="guide-result"><strong>本引导已走完。</strong> 当前结论与下一步已在上方“当前状态”中更新。${guide.watch}</p>`
+              : `<p class="guide-watch"><strong>看什么：</strong>${guide.watch}</p>`}
+          </article>
+        `;
+      }
+
+      function renderQuestionTabs() {
+        document.querySelectorAll('[data-question-tab]').forEach(tab => {
+          const active = tab.dataset.questionTab === ui.activeQuestion;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        byId('q1-panel').hidden = ui.activeQuestion !== 'q1';
+        byId('q2-panel').hidden = ui.activeQuestion !== 'q2';
+      }
+
+      function render() {
+        const q1 = AdvisorLogic.deriveQ1(state);
+        const q2 = AdvisorLogic.deriveQ2(state);
+
+        renderQuestionTabs();
+        byId('q1-state').innerHTML = renderQ1State(q1);
+        byId('q1-controls').innerHTML = renderQ1Controls(q1);
+        byId('q1-guide-tabs').innerHTML = renderGuideTabs(ui.q1Guide, Q1_GUIDES, 'data-q1-guide');
+        byId('q1-guide').innerHTML = renderGuide(ui.q1Guide, Q1_GUIDES, state, 'data-run-q1-step');
+
+        byId('q2-state').innerHTML = renderQ2State(q2);
+        byId('q2-controls').innerHTML = renderQ2Controls(q2);
+        byId('q2-guide-tabs').innerHTML = renderGuideTabs(ui.q2Guide, Q2_GUIDES, 'data-q2-guide');
+        byId('q2-guide').innerHTML = renderGuide(ui.q2Guide, Q2_GUIDES, state, 'data-run-q2-step');
+      }
+
+      function dispatch(action) {
+        state = AdvisorLogic.reduce(state, action);
+        render();
+      }
+
+      document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest('button');
+        if (!button || button.disabled) return;
+
+        const data = button.dataset;
+
+        if (data.questionTab) {
+          ui.activeQuestion = data.questionTab;
+          render();
+          return;
+        }
+
+        if (data.q1Guide) {
+          state = AdvisorLogic.reduce(state, { type: 'RESET_Q1' });
+          ui.q1Guide = data.q1Guide;
+          render();
+          return;
+        }
+
+        if (data.q2Guide) {
+          state = AdvisorLogic.reduce(state, { type: 'RESET_Q2' });
+          ui.q2Guide = data.q2Guide;
+          render();
+          return;
+        }
+
+        if (data.runQ1Step !== undefined) {
+          const guide = Q1_GUIDES.find(item => item.id === ui.q1Guide);
+          const step = guide && guide.steps[Number(data.runQ1Step)];
+          if (step) dispatch(step.run());
+          return;
+        }
+
+        if (data.runQ2Step !== undefined) {
+          const guide = Q2_GUIDES.find(item => item.id === ui.q2Guide);
+          const step = guide && guide.steps[Number(data.runQ2Step)];
+          if (step) dispatch(step.run());
+          return;
+        }
+
+        switch (data.action) {
+          case 'reset-q1-free':
+          case 'reset-q1-guide':
+            dispatch({ type: 'RESET_Q1' });
+            break;
+          case 'reset-q2-free':
+          case 'reset-q2-guide':
+            dispatch({ type: 'RESET_Q2' });
+            break;
+          case 'q1-check-queue':
+            dispatch({ type: 'Q1_CHECK_QUEUE' });
+            break;
+          case 'q1-check-remaining':
+            dispatch({ type: 'Q1_CHECK_REMAINING' });
+            break;
+          case 'q1-set-last-case':
+            dispatch({ type: 'Q1_SET_LAST_CASE', caseKey: data.case });
+            break;
+          case 'q1-apply-correction':
+            dispatch({ type: 'Q1_APPLY_CORRECTION' });
+            break;
+          case 'q2-set-median':
+            dispatch({ type: 'Q2_SET_MEDIAN', days: Number(data.days) });
+            break;
+          default:
+            break;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
