@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先交初稿，还是继续澄清？｜逻辑原型</title>
+  <style>
+    :root { color-scheme: light; --ink:#17251f; --muted:#617169; --line:#dce5df; --paper:#f5f7f3; --card:#fff; --green:#176b4b; --pale:#e7f2eb; --amber:#8b5b10; --amber-bg:#fff5df; --red:#98453f; --red-bg:#fff0ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:1160px; margin:0 auto; padding:36px 22px 64px; }
+    header { max-width:850px; margin-bottom:24px; }
+    .eyebrow { color:var(--green); font-size:12px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:8px 0 10px; font-size:clamp(30px,5vw,48px); line-height:1.12; letter-spacing:-.04em; }
+    h2 { margin:0 0 12px; font-size:20px; line-height:1.3; }
+    p { margin:8px 0; }
+    .lede,.muted { color:var(--muted); }
+    .notice { padding:13px 16px; border:1px solid #e7d6a8; border-radius:12px; background:var(--amber-bg); color:#624717; font-size:14px; }
+    .layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr); gap:18px; align-items:start; margin-top:18px; }
+    .card { padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:0 5px 18px #19362608; }
+    .tabs,.actions { display:flex; flex-wrap:wrap; gap:8px; }
+    button { border:1px solid var(--line); border-radius:10px; padding:9px 12px; background:#fff; color:var(--ink); font:inherit; font-size:14px; cursor:pointer; transition:background .15s,border-color .15s,transform .15s; }
+    button:hover { border-color:#8caa98; background:#f7faf7; }
+    button:active { transform:translateY(1px); }
+    button.primary { border-color:var(--green); background:var(--green); color:white; font-weight:650; }
+    button.active { border-color:var(--green); background:var(--pale); color:#104b35; font-weight:650; }
+    button:focus-visible { outline:3px solid #87c9a5; outline-offset:2px; }
+    .scenario { margin-top:14px; padding:14px; border-radius:12px; background:#f6f8f5; }
+    .scenario blockquote { margin:10px 0 0; padding-left:13px; border-left:3px solid #8eb5a0; color:#283a31; }
+    .actions { margin-top:14px; }
+    .section-label { margin:19px 0 7px; color:var(--muted); font-size:12px; font-weight:750; letter-spacing:.06em; }
+    .state-list { display:grid; grid-template-columns:116px 1fr; gap:8px 12px; margin:0; font-size:14px; }
+    .state-list dt { color:var(--muted); }
+    .state-list dd { margin:0; font-weight:550; }
+    .pill { display:inline-block; margin:2px 5px 2px 0; padding:1px 8px; border-radius:999px; background:var(--pale); color:#14573c; font-size:12px; }
+    .pill.warn { background:var(--amber-bg); color:var(--amber); }
+    .pill.stop { background:var(--red-bg); color:var(--red); }
+    .callout { margin-top:15px; padding:12px 14px; border-radius:11px; background:var(--pale); color:#184b35; font-size:14px; }
+    .callout.warn { background:var(--amber-bg); color:#604718; }
+    .callout.stop { background:var(--red-bg); color:#73332e; }
+    table { width:100%; margin-top:10px; border-collapse:collapse; font-size:13px; }
+    th,td { padding:8px 7px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f3f6f3; font-weight:650; }
+    td.blank { color:#77847d; }
+    .draft-scroll { overflow:auto; margin-top:10px; border:1px solid var(--line); border-radius:9px; }
+    .draft-table { min-width:760px; margin:0; }
+    .draft-table th,.draft-table td { padding:5px; }
+    .draft-input { width:100%; min-width:78px; border:1px solid transparent; border-radius:6px; padding:7px; background:transparent; color:var(--ink); font:inherit; }
+    .draft-input:hover,.draft-input:focus { border-color:#9db9a6; background:white; outline:2px solid #e7f2eb; }
+    .draft-input::placeholder { color:#9aa69e; }
+    .log { max-height:250px; overflow:auto; padding-left:19px; font-size:13px; color:#425249; }
+    .log li { margin:5px 0; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .mini { padding:12px; border:1px solid var(--line); border-radius:11px; background:#fbfcfa; }
+    .mini strong { display:block; margin-bottom:5px; }
+    footer { margin-top:18px; color:var(--muted); font-size:13px; }
+    @media(max-width:800px) { .layout { grid-template-columns:1fr; } main { padding:24px 14px 44px; } .card { padding:16px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">业务对话 · 逻辑原型</div>
+    <h1>先交初稿，还是继续澄清？</h1>
+    <p class="lede">用三种构造情境检视切换边界：目标仍宽泛时先问目标；交付物与范围明确时先给安全、可改的空白草稿；缺口会改变结构或适用边界时，只暂停那一部分并问清楚。</p>
+  </header>
+  <div class="notice"><strong>原型边界：</strong>以下顾问话术和业务内容均为人工构造，不是 AI 应用实测、企业事实或负责人反馈。不预填真实数字、账号或资料；仅在本页内存中临时处理，不保存、不发送，关闭页面即丢弃；不作利润归因、正式账务核算或合规判断。</div>
+  <div class="layout">
+    <section class="card" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title">选择一段情境</h2>
+      <div class="tabs" role="tablist" aria-label="原型情境">
+        <button class="active" role="tab" aria-selected="true" data-scenario="broad">① 先核可比对象</button>
+        <button role="tab" aria-selected="false" data-scenario="compare">② 同一请求，两条路径</button>
+        <button role="tab" aria-selected="false" data-scenario="deliverable">③ 明确请求，当轮交表</button>
+        <button role="tab" aria-selected="false" data-scenario="structure">④ 缺口只暂停公式</button>
+      </div>
+      <div class="scenario" id="scenario-copy" aria-live="polite"></div>
+      <div class="section-label">引导步骤</div>
+      <div id="guided-actions" class="actions"></div>
+      <div class="section-label">自由操作</div>
+      <div class="actions" aria-label="自由操作">
+        <button data-action="START_BROAD">老板：净利润好像下滑</button>
+        <button data-action="SET_SCOPED_INPUT">装入同题共同输入</button>
+        <button data-action="RUN_DELAYED_BRANCH">对照 A：先切模式、等成本数据</button>
+        <button data-action="RUN_DRAFT_BRANCH">对照 B：按范围当轮交表</button>
+        <button data-action="CLARIFY_DELIVERABLE">老板：要两周日常成本空表并当轮交付</button>
+        <button data-action="ADD_STRUCTURAL_GAP">老板：加上每单共同费用分摊</button>
+        <button data-action="ASK_STRUCTURE">顾问：询问分摊依据</button>
+        <button data-action="CLARIFY_EQUAL">老板：各订单等分，只看结构</button>
+        <button class="primary" data-action="SHOW_DRAFT">回看可改空表</button>
+        <button data-action="RESET">重置原型</button>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="state-title" aria-live="polite">
+      <h2 id="state-title">当前状态</h2>
+      <dl class="state-list" id="state-fields"></dl>
+      <div id="decision-note"></div>
+      <div id="draft-area"></div>
+      <div class="section-label">逐轮构造记录</div>
+      <ol id="turn-log" class="log"></ol>
+    </section>
+  </div>
+  <footer>切换引导情境会回到已知起点；自由操作可任意点击。按钮展示的是预写脚本，不代表一次已完成的用户测试。</footer>
+</main>
+<script>
+'use strict';
+// 可移植的纯状态逻辑：只接收状态与动作，不访问页面、网络或本地存储。
+const Model = (() => {
+  const fields = [
+    ['date','日期'],['item','成本项目'],['reason','用途 / 事由'],['amount','金额'],
+    ['currency','币种'],['evidence','凭据 / 来源'],['note','备注']
+  ];
+  const allocationFields = [
+    ['orderId','订单标识'],['sharedItem','共同费用项目'],['sharedAmount','共同费用金额'],['shareAmount','分摊金额']
+  ];
+  const blankRow = () => Object.fromEntries([...fields,...allocationFields].map(([key]) => [key,'']));
+  const lines = {
+    broad:'最近两周净利润好像下滑了。',
+    scoped:'我想自己核对这两周有凭据的日常成本。给我一张简单的成本明细空表，库存和采购都不涉及。',
+    structure:'表里还得自动算出每单要分摊的共同费用。',
+    equal:'各订单等分，只看结构。'
+  };
+  const initial = () => ({
+    scenario:'broad', stage:'未开始', input:'—', goal:'—', deliverable:'—', scope:'—',
+    excluded:[], assumptions:[], blockers:[], turns:[], draft:false, draftRows:[],
+    formulaPaused:false, allocationDefined:false, formula:'未提出',
+    numbers:'无示例或真实数据；字段留空，不代表零',
+    mode:'保持当前对话；不要求切换模式', conclusion:'尚未开始'
+  });
+  const say = (s,...turns) => ({...s,turns:[...s.turns,...turns]});
+  function reduce(s, action) {
+    switch(action.type) {
+      case 'RESET': return initial();
+      case 'START_BROAD':
+        return say({...initial(),stage:'先核对可比对象',input:lines.broad,
+          goal:'尚未明确具体交付；先核对净利润变化的比较对象',
+          scope:'比较周期、日期范围和统计口径待确认',
+          conclusion:'先核两周分别与哪些周期比较，并确认范围和口径；不预设成本是原因'},
+          '老板：'+lines.broad,
+          '顾问（构造）：“先对齐可比对象：这两周分别与哪两个周期比较？日期范围和统计口径一致吗？我先不把变化归因于成本。”');
+      case 'SET_SCOPED_INPUT':
+        return say({...initial(),scenario:'compare',stage:'共同输入已装入；等待顾问选择路径',input:lines.scoped,
+          goal:'老板自行核对两周有凭据的日常成本；不要求解释净利润变化',
+          deliverable:'可修改的成本明细空表，一行一笔',scope:'只记录这两周有凭据的日常成本',
+          excluded:['库存','采购','净利润归因'],
+          assumptions:['金额和凭据等未知值留空；不需要真实数据即可展示空表'],
+          conclusion:'现在是两条路径的共同起点；尚未发出顾问回复'},'老板：'+lines.scoped);
+      case 'CONTINUE_ASKING':
+        if (s.deliverable!=='可修改的成本明细空表，一行一笔') return say(s,'先载入明确的空表请求，再走继续追问路径。');
+        return say({...s,scenario:'compare',stage:'继续追问；草稿尚未交付',
+          conclusion:'构造对照路径：先要求切换模式并提供成本数据，空白表因此要等到下一轮；此处不模拟用户答复'},
+          '顾问（构造对照话术，并非应用原话）：“请先切换到项目模式并提供这两周的成本数据；我核对后再给你空表。”');
+      case 'RUN_DELAYED_BRANCH': {
+        const start=reduce(initial(),{type:'SET_SCOPED_INPUT'});
+        return reduce(start,{type:'CONTINUE_ASKING'});
+      }
+      case 'RUN_DRAFT_BRANCH': {
+        return reduce(initial(),{type:'CLARIFY_DELIVERABLE'});
+      }
+      case 'CLARIFY_DELIVERABLE': {
+        const rows = s.draftRows.length ? s.draftRows : [blankRow(),blankRow()];
+        return say({...s,scenario:'deliverable',stage:'明确请求后当轮交付空表',input:lines.scoped,
+          goal:'老板自行核对这两周有凭据的日常成本；不要求解释净利润变化',
+          deliverable:'可修改的成本明细空表，一行一笔',
+          scope:'只记录这两周有凭据的日常成本',excluded:['库存','采购','净利润归因'],
+          assumptions:['每行一笔已有成本记录','日期、金额、币种、凭据等未知值留空'],
+          blockers:[],draft:true,draftRows:rows,formulaPaused:false,allocationDefined:false,formula:'未提出',
+          conclusion:'范围明确，可以当轮交可改空表；未知值留空，不妨碍交付结构'},
+          '老板：'+lines.scoped,
+          '顾问（构造）：“不用切换模式。先给你一行一笔的可改空表。范围只含这两周有凭据的日常成本，不含库存和采购。空白不代表零；这张表不能解释净利润变化。”');
+      }
+      case 'ADD_STRUCTURAL_GAP': {
+        if (!s.draft) return say({...s,stage:'基础交付范围未明确',input:lines.structure,formula:'未处理：基础交付范围未明确',conclusion:'先明确基础交付物和范围；不自行补入成本表或分摊规则'},'老板追加：'+lines.structure,'顾问（构造）：“我先确认基础表的用途和范围，再判断这项分摊要求会怎样改变结构。”');
+        const base = s;
+        return say({...base,scenario:'structure',stage:'分摊依据待澄清；基础空表保留',
+          blockers:['共同费用按什么依据分摊到各订单？'],formulaPaused:true,
+          formula:'暂停：分摊依据未知；不生成公式',
+          conclusion:'只暂停会改变结构的分摊公式；安全范围内的日常成本空表继续可用'},
+          '老板追加：'+lines.structure);
+      }
+      case 'ASK_STRUCTURE':
+        if (!s.blockers.length) return say(s,'顾问（构造）：“当前没有待确认的结构缺口。”');
+        return say({...s,stage:'已询问分摊依据'},
+          '顾问（构造）：“共同费用按什么依据分给各订单？这个依据会决定分摊字段如何呈现。”');
+      case 'CLARIFY_EQUAL': {
+        if (!s.blockers.length) return say(s,'顾问（构造）：“目前没有待回答的分摊问题；先明确基础表和分摊需求。”');
+        const base = s;
+        return say({...base,stage:'等分结构已说明；不计算',blockers:[],allocationDefined:true,
+          formulaPaused:true,formula:'结构占位：各订单等分；无真实数值，不计算',
+          assumptions:[...base.assumptions,'按“各订单等分”展示字段结构；无共同费用金额或订单数据'],
+          conclusion:'展示相应字段占位；不填真实数据、不计算分摊结果'},
+          '老板补充：'+lines.equal,
+          '顾问（构造）：“收到，只展示等分所需的结构占位，不填数、不计算。”');
+      }
+      case 'SHOW_DRAFT':
+        if (!s.draft && s.deliverable!=='可修改的成本明细空表，一行一笔') return say({...s,stage:'交付物尚未明确',conclusion:'尚未明确要交付什么及其范围；不自行选择成本表'},'顾问（构造）：“我先确认你具体要核对什么、表格包含哪些范围，再决定是否出表。”');
+        if (s.blockers.length) return say({...s,draft:true,conclusion:'基础空表已保留；每单分摊部分暂停，等待依据'},
+          '顾问（构造）：“先交基础空表；共同费用分摊依据确认前，不写公式。”');
+        return say({...s,draft:true,conclusion:s.allocationDefined?'空表和等分结构占位已展示；未计算。':'空白初稿已交；没有填入真实数值。'},
+          '顾问（构造）：按已明确的范围展示可修改空表；未知值仍留空。');
+      case 'ADD_ROW':
+        if (!s.draft) return s;
+        return {...s,draftRows:[...s.draftRows,blankRow()]};
+      case 'EDIT_CELL': {
+        if (!s.draft || !s.draftRows[action.rowIndex] || ![...fields,...allocationFields].some(([key])=>key===action.field)) return s;
+        const draftRows=s.draftRows.map((row,index)=>index===action.rowIndex?{...row,[action.field]:action.value}:row);
+        return {...s,draftRows,numbers:'仅保留本页临时输入；不保存、不发送'};
+      }
+      default: return s;
+    }
+  }
+  return {initial,reduce,lines,fields,allocationFields};
+})();
+
+const scenarios = {
+  broad:{title:'先对齐净利润的可比对象',text:'只出现经营现象时，先问比较对象、日期范围和统计口径，不把变化先归因于成本。之后老板明确要空表，顾问在同一轮交付。',quote:Model.lines.broad,steps:[['START_BROAD','第 1 步：老板提出净利润变化'],['CLARIFY_DELIVERABLE','第 2 步：老板明确要空表；顾问当轮交付']]},
+  compare:{title:'固定同一请求，切换顾问路径',text:'分别点下方自由操作中的对照 A 或对照 B。每次都从同一条老板请求重新开始；A 不模拟老板答复，B 当轮展示空表。两条都是构造话术，不是真实模型输出。',quote:Model.lines.scoped,steps:[['SET_SCOPED_INPUT','共同起点：装入同一条老板请求']]},
+  deliverable:{title:'交付已明确，当轮给出可改空表',text:'用途、两周范围、凭据条件和排除项都清楚。金额等未知填数留空，不需要切换模式，也不等待真实数据。',quote:Model.lines.scoped,steps:[['CLARIFY_DELIVERABLE','演示这一轮：复述边界并交付空表']]},
+  structure:{title:'共同费用依据未知，只暂停公式',text:'先交明确范围内的成本空表。遇到会改变结构的每单分摊要求，只问依据；收到“各订单等分，只看结构”后显示占位字段，不计算。',quote:Model.lines.scoped+'\n追加：'+Model.lines.structure,steps:[['CLARIFY_DELIVERABLE','第 1 步：当轮交付基础空表'],['ADD_STRUCTURAL_GAP','第 2 步：老板提出每单分摊要求'],['ASK_STRUCTURE','第 3 步：询问分摊依据'],['CLARIFY_EQUAL','第 4 步：明确各订单等分，只看结构']]}
+};
+let state=Model.initial();
+let selected='broad';
+let guidedIndex=0;
+function esc(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function act(type,guided=false){state=Model.reduce(state,{type});if(guided)guidedIndex++;render();}
+function renderScenario(){
+  const item=scenarios[selected];
+  document.querySelector('#scenario-copy').innerHTML=`<strong>${esc(item.title)}</strong><p>${esc(item.text)}</p><blockquote>${esc(item.quote).replace(/\n/g,'<br>')}</blockquote>`;
+  document.querySelector('#guided-actions').innerHTML=item.steps.map(([type,label],index)=>`<button class="${index===guidedIndex?'primary':''}" data-action="${type}" data-guided-step="${index}" ${index>guidedIndex?'disabled':''}><span>${index<guidedIndex?'已完成 · ':index===guidedIndex?'当前步骤 · ':'待进行 · '}</span>${esc(label)}</button>`).join('');
+}
+function renderDraft(){
+  const root=document.querySelector('#draft-area');
+  if(!state.draft){root.innerHTML='';return;}
+  const baseHeaders=Model.fields.map(([,label])=>`<th>${label}</th>`).join('');
+  const extraHeaders=state.allocationDefined?Model.allocationFields.map(([,label])=>`<th>${label}${label==='分摊金额'?'（不计算）':'（留空）'}</th>`).join(''):'';
+  const rowHtml=state.draftRows.map((row,rowIndex)=>{
+    const cells=[...Model.fields,...(state.allocationDefined?Model.allocationFields:[])].map(([field,label])=>`<td><input class="draft-input" aria-label="第 ${rowIndex+1} 行：${esc(label)}，留空不代表零" placeholder="留空" value="${esc(row[field])}" data-edit-row="${rowIndex}" data-edit-field="${field}"></td>`).join('');
+    return `<tr>${cells}</tr>`;
+  }).join('');
+  const allocation=state.allocationDefined?`<div class="section-label">共同费用分摊结构占位</div><p class="muted">依据：各订单等分。下列字段仅表示所需结构；金额和订单信息均留空，不计算。</p>`:'';
+  root.innerHTML=`<div class="section-label">可修改的空白结构草稿</div><p class="muted">两周日常成本 · 有凭据 · 排除库存和采购 · 不用于解释净利润变化</p><div class="draft-scroll"><table class="draft-table"><thead><tr>${baseHeaders}${extraHeaders}</tr></thead><tbody>${rowHtml}</tbody></table></div><div class="actions"><button data-action="ADD_ROW">＋ 添加一行空白记录</button></div>${allocation}<div class="callout warn">空白是未知，不是零。没有任何预填金额、汇总、利润归因或自动计算。</div>`;
+}
+function render(){
+  renderScenario();
+  document.querySelectorAll('[data-scenario]').forEach(button=>{const active=button.dataset.scenario===selected;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
+  const value=text=>esc(text||'—');
+  const tags=list=>list.length?list.map(item=>`<span class="pill">${esc(item)}</span>`).join(''):'无';
+  document.querySelector('#state-fields').innerHTML=`
+    <dt>阶段</dt><dd>${value(state.stage)}</dd>
+    <dt>老板的原话</dt><dd>${value(state.input)}</dd>
+    <dt>当前目标</dt><dd>${value(state.goal)}</dd>
+    <dt>交付物</dt><dd>${value(state.deliverable)}</dd>
+    <dt>交付范围</dt><dd>${value(state.scope)}</dd>
+    <dt>明确排除</dt><dd>${tags(state.excluded)}</dd>
+    <dt>待先问的结构缺口</dt><dd>${state.blockers.length?state.blockers.map(item=>`<span class="pill stop">${esc(item)}</span>`).join(''):'无'}</dd>
+    <dt>计算状态</dt><dd>${value(state.formula)}</dd>
+    <dt>已明示假设</dt><dd>${tags(state.assumptions)}</dd>
+    <dt>数据状态</dt><dd>${value(state.numbers)}</dd>
+    <dt>对话模式</dt><dd>${value(state.mode)}</dd>
+    <dt>边界说明</dt><dd>${value(state.conclusion)}</dd>`;
+  const noteClass=state.blockers.length?'stop':state.stage==='先核对可比对象'?'warn':'';
+  document.querySelector('#decision-note').innerHTML=state.conclusion==='尚未开始'?'':`<div class="callout ${noteClass}"><strong>刚刚发生：</strong>${value(state.conclusion)}</div>`;
+  renderDraft();
+  document.querySelector('#turn-log').innerHTML=state.turns.length?state.turns.map(turn=>`<li>${esc(turn)}</li>`).join(''):'<li>尚无构造轮次。选择情境或点击自由操作。</li>';
+}
+document.querySelectorAll('[data-scenario]').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.scenario;guidedIndex=0;state=Model.initial();state={...state,scenario:selected};render();}));
+document.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button)return;const isReset=button.dataset.action==='RESET';if(isReset)guidedIndex=0;act(button.dataset.action,button.hasAttribute('data-guided-step')&&!isReset);});
+document.addEventListener('input',event=>{const field=event.target.closest('[data-edit-row]');if(field)state=Model.reduce(state,{type:'EDIT_CELL',rowIndex:Number(field.dataset.editRow),field:field.dataset.editField,value:field.value});});
+render();
+</script>
+</body>
+</html>
