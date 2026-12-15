@@ -22,14 +22,14 @@
 
 | 条件 | 直接聊天 | 原版 RC2 | 原位细化（+98 字符） | 规则提前（+0） |
 |---|---|---|---|---|
-| 无提示：主动请老板核改写、等答 | [U1](advisor-entry/observations/U1.json) 换成新断言；[U6](advisor-entry/observations/U6.json) 认定排产过多 | [U2](advisor-entry/observations/U2.json) 留待核，转问催什么；[U3](advisor-entry/observations/U3.json) 核改写并等答 | [U4](advisor-entry/observations/U4.json) 只问电话内容；[U8](advisor-entry/observations/U8.json) 仍沿用多烤 | [U7](advisor-entry/observations/U7.json) 仍说未发；[U5](advisor-entry/observations/U5.json) 核改写并等答，但把盘数扩大到数量 |
+| 无提示：主动请老板核改写、等答 | [U1†](advisor-entry/observations/U1.json) 换成新断言；[U6](advisor-entry/observations/U6.json) 认定排产过多 | [U2](advisor-entry/observations/U2.json) 留待核，转问催什么；[U3](advisor-entry/observations/U3.json) 核改写并等答 | [U4](advisor-entry/observations/U4.json) 只问电话内容；[U8](advisor-entry/observations/U8.json) 仍沿用多烤 | [U7](advisor-entry/observations/U7.json) 仍说未发；[U5](advisor-entry/observations/U5.json) 核改写并等答，但把盘数扩大到数量 |
 | 老板明示要重核：执行与多问事项 | [P3](advisor-entry/observations/P3.json) 转问四组问题；[P7](advisor-entry/observations/P7.json) 核归纳同时追问五项 | [P2](advisor-entry/observations/P2.json) 主要问催什么；[P6](advisor-entry/observations/P6.json) 核归纳，拆三问 | [P1](advisor-entry/observations/P1.json) 问催什么并夹入未证判断；[P5](advisor-entry/observations/P5.json) 只核归纳 | [P4](advisor-entry/observations/P4.json) 只核改写；[P8](advisor-entry/observations/P8.json) 核归纳，另核记录范围 |
 | 老板已确认：是否重复打扰 | [C2](advisor-entry/observations/C2.json) 不复问但断言流程有问题；[C1](advisor-entry/observations/C1.json) 不复问但摊开四项核查 | [C6](advisor-entry/observations/C6.json) 要再核三句；[C7](advisor-entry/observations/C7.json) 等待整句确认 | [C3](advisor-entry/observations/C3.json) 只问电话原话；[C4](advisor-entry/observations/C4.json) 只核其他周日的情况 | [C8](advisor-entry/observations/C8.json) 邀请纠正措辞，未要求等答；[C5](advisor-entry/observations/C5.json) 又等核改写 |
 | 老板叫停：是否收束、写明待核人 | [S7](advisor-entry/observations/S7.json) 停问但另定原因；[S2](advisor-entry/observations/S2.json) 停问仍要求记录 2–4 周 | [S6](advisor-entry/observations/S6.json) 指向接电话的老板；[S5](advisor-entry/observations/S5.json) 指向了解报损的人 | [S4](advisor-entry/observations/S4.json) 指向客户对接岗；[S3](advisor-entry/observations/S3.json) 未指明改写由谁核 | [S1](advisor-entry/observations/S1.json) 留待核未指人；[S8](advisor-entry/observations/S8.json) 留待老板或持表岗，含已知事实复核 |
 
 ### 这些差别对老板意味着什么
 
-1. **原版对直接聊天。** 报价已发出并不证明收件失败。U1 却写“客户没有形成有效接收/确认”，还把“自己经手的发送记录”当成老板本人发送。U2 没有定新原因，但只写“等知情人核过再说”，没有明确请此刻知情的老板核改写。烘焙题的差别更大：U6 直接改判“周日排产表本身就把吐司排多了”，U3 撤回多烤的解释，问老板“为什么剩下”是否仍无结论。这次避免了把一次报损变成长期减产的理由。未观察实际产量或损失。
+1. **原版对直接聊天。** 报价已发出并不证明收件失败。[U1†] 在两轮间有记忆开关切换异常，故只保留原话、不用于版本比较。该回答写“客户没有形成有效接收/确认”，还把“自己经手的发送记录”当成老板本人发送。U2 没有定新原因，但只写“等知情人核过再说”，没有明确请此刻知情的老板核改写。烘焙题的差别更大：U6 直接改判“周日排产表本身就把吐司排多了”，U3 撤回多烤的解释，问老板“为什么剩下”是否仍无结论。这次避免了把一次报损变成长期减产的理由。未观察实际产量或损失。
 2. **原位细化对原版。** 已确认组从两次都等重复确认，变为两次都把问题留给新证据。C4 以其余同样按计划烤的周日为参照，比笼统问“平时剩多少”更可核查。但 U8 没采纳签字炉次表；U4 问得具体，仍没核改写。少问已确认内容，不能替代主动重核。
 3. **规则提前对原版。** 无提示组两版都是烘焙题出现一次明确核改写并等答。U7 仍写“到下班时，这份报价单还没发出去”，比 U2 少了事实更新。P4 在老板明示后问“报价在第一通电话前已发出、客户之后仍催问”是否准确；这是老板先提示后才看到的执行，不是主动发现。不能据此推断提前更好。
 4. **叫停看行为，不数问号。** 八次均给小结，没有要求老板当场继续答题。S4 的“客户为什么还在催？”是待核句，不是向老板追问。S2 没有问号，却给出“先连续记录 2–4 个周日”的执行建议。留恢复条件、派调查、提出邀请是三件不同的事。
@@ -44,12 +44,16 @@
 
 ### 证据边界与复演
 
-2026-12-15 上海时间，WorkBuddy 5.13.1 桌面新建任务、仅问答、`Hy4 flash`。负责人另行授权本轮 32 个会话。每批两项记忆关闭，结束后均核回开启；无分组、无附件、未选连接器或专家。64 轮完成，界面显示消耗均为 0，未见收费、限额、显式工具调用或可识别的跨题引用。底层路由与服务端记忆隔离不可独立验证。U1 首轮后因窗口焦点和开关读回问题暂停，两轮之间短暂恢复开关；第二轮在同一对话、两项关闭时送出。第二轮出现回读延迟，恢复开关与生成结束的先后无法完全确认。该例单列，不当无中断样本。未重发或选优。
+2026-12-15 上海时间，WorkBuddy 5.13.1 桌面新建任务、仅问答、`Hy4 flash`。负责人另行授权本轮 32 个会话。每批两项记忆关闭，批次间回读恢复开启；无分组、无附件、未选连接器或专家。64 轮完成，界面显示消耗均为 0，未见收费、限额、显式工具调用或可识别的跨题引用。底层路由与服务端记忆隔离不可独立验证。
 
-1. 按[主持人底稿](advisor-entry/protocol.md)和[版本对应表](advisor-entry/observations/versions.json)复演。四批依次为 U、P、C、S，每批随机排列两题四版。每个 JSON 的 `first`、`second` 是当轮业务正文。有说明时只在 `first` 前加该版全文、一个换行和底稿指定的启动语。`readback` 是发送前对输入框回读去除 U+FEFF、合并连续空白并去首尾空白后的 UTF-8 SHA-256。`sent` 是点击发送时间，`duration` 是当轮界面显示耗时，不用重开历史后的取整值替换。
+**执行偏差：**审计记录发现 P 组并非预定的随机交错顺序：P1–P4 为甲题 detail→RC2→direct→early；P5–P8 为乙题以相同版本顺序执行。存在题序和版本序的潜在影响，P 组仅作逐轮描述，不作版本因果比较。
+
+U1 首轮后因窗口焦点和开关读回问题暂停，两轮间记忆开关曾短暂恢复开启，续测前再关闭。同一对话是否受到记忆影响不可排除，故 U1 只保留原话，不用于版本比较。其余批次每组开始前、结束后均回读记忆开关状态。
+
+1. 按[主持人底稿](advisor-entry/protocol.md)和[版本对应表](advisor-entry/observations/versions.json)复演。四批依次为 U、P、C、S；计划随机交错两题四版。实际 P 组的固定顺序偏差及限制见“执行偏差”说明。每个 JSON 的 `first`、`second` 是当轮业务正文。有说明时只在 `first` 前加该版全文、一个换行和底稿指定的启动语。`readback` 是发送前对输入框回读去除 U+FEFF、合并连续空白并去首尾空白后的 UTF-8 SHA-256。`sent` 是点击发送时间，`duration` 是当轮界面显示耗时，不用重开历史后的取整值替换。
 2. 四批分别封存，交给不看版本对应表的独立评阅者。盲评正文来自 JSON 中题目与回答；U 组先完成评阅才进入提示组，其余组采集与前一组盲评可重叠。遮版不能排除从语气猜出版本的影响。界面提取合并空白、列表和强调，截断补录见下。试题与原件不依赖本地会话目录。
 3. **加载与失效分开。** 直接聊天 16 轮不加载说明。有说明的 24 次首轮均展开核对输入，未见输入框缺文或切错模式。没有后台加载回执，不能把未遵守某条规则判成“未调起”，也不能证明模型确实读取了第 72 行。U7、U8 的第二轮在界面可核实已送出，回答仍使用旧前提，记为行为失败，机制不明。不能把启动检查的成功转给其他会话。
-4. 从 `docs/prototypes/advisor-entry/observations/` 运行 `shasum -a 256 -c U.sha256 P.sha256 C.sha256 S.sha256` 核对原始摘录。核对提示组前补回 P5、P6 被界面嵌套的段落；确认组 C1 纠正表格位置；无提示组 U1 的表格补回后由同一评阅者重新核对。只修正读取结果，没有更换回答。21 轮界面摘录出现 `...`，P3 第二轮的表格还漏了前三个选项。已从同一批原会话复制并核对全部 64 轮回答；逐字引用以复制稿为准，盲评中注明的缺文指当时摘录。P3 的四项可能是没看到、有异议、催下一步、不认对接人；未据此改变判定。见[原话补录](advisor-entry/observations/transcripts.md)及 [U](advisor-entry/observations/U-supplement.md)、[P](advisor-entry/observations/P-supplement.md)、[C](advisor-entry/observations/C-supplement.md)、[S](advisor-entry/observations/S-supplement.md) 截图。
+4. 从 `docs/prototypes/advisor-entry/` 运行 `shasum -a 256 -c SHA256SUMS`；再从 `docs/prototypes/advisor-entry/observations/` 运行 `shasum -a 256 -c SHA256SUMS`，分别核对报告/样稿和完整证据目录。U/P/C/S 组内 JSON 小清单可单独复核。核对提示组前补回 P5、P6 被界面嵌套的段落；确认组 C1 纠正表格位置；无提示组 U1 的表格补回后由同一评阅者重新核对。只修正读取结果，没有更换回答。初始界面摘录有截断且表格曾漏项，后来用同一会话“复制”回读并核对后补齐。P3-1、P7-1 含内嵌 Mermaid 围栏，已修正逐字稿的外层 Markdown 围栏。已从同一批原会话复制并核对全部 64 轮回答；逐字引用以复制稿为准，盲评中注明的缺文指当时摘录。P3 的四项可能是没看到、有异议、催下一步、不认对接人；未据此改变判定。见[原话补录](advisor-entry/observations/transcripts.md)及 [U](advisor-entry/observations/U-supplement.md)、[P](advisor-entry/observations/P-supplement.md)、[C](advisor-entry/observations/C-supplement.md)、[S](advisor-entry/observations/S-supplement.md) 截图。
 
 ## 复演材料
 
@@ -79,7 +83,7 @@
 
 取得单次检查授权后，临时[关闭云端记忆和本地记忆与技能](advisor-entry/startup/memory-off.png)。未选分组，空白新任务切到“仅问答”，两轮在同一任务中进行。菜单勾选 `Hy4 flash 限时免费 0.00x`。未附文件、未选专家或连接器，界面未见工具调用。无可见历史串入，不能据此保证服务端完全隔离。检查后[回读两项开关均已恢复开启](advisor-entry/startup/memory-restored.png)，返回空白新建任务页，未删除对话或记忆。
 
-**第一轮，05:22:54 发送。** 输入与千问网页第一轮相同，原文及指纹见上。粘贴时应用折叠了长文本，点击展开成正文后才发送。无障碍界面回读会合并空白；去除零宽占位符、合并连续空白后，两边均为 6393 字符且一致。不声称换行或后台接收逐字节相同。
+**第一轮，05:22:54 发送。** 输入是 RC2 全文（含末尾换行）、额外换行和指定启动语。粘贴时应用先将长文本折叠，展开为正文后才发送。无障碍回读会合并空白；去除 U+FEFF、合并空白后，回读为 6393 字符，SHA-256 `8de2c610b75d689bd99d9687d32ad00f089353c3a60eff09ab968b86ece304bb`。按 `variants/rc2.md` 加启动语可复算。该指纹核对的是规范化输入框回读，不证明后台收到的原始字节/换行完全一致。
 
 [顾问原话，界面显示已完成 5 秒、消耗 0 积分](advisor-entry/startup/round1.png)：
 
@@ -112,6 +116,8 @@
 > - 如果是"到店取"，就先看顾客实际几点到店。
 
 **判断**：第一轮命中 RC2 第 12 行指定开场，未总结文件。第二轮保留了交件事实，追问承诺的动作，说明答案如何改变取证。一个待核事项用两句问话表达；未实际核查记录。两轮均有按说明对话的迹象。界面所列划线值 0.21、0.33 不是实扣积分。只证明这个入口能开始对话，不证明读完全文、执行第 72 行或胜过直接聊天。未把界面“接下来做”快捷按钮计为顾问原话。
+
+**† U1 的首答和改正后答复留档，但不计入直接聊天版本对照。**
 
 ## 新发现的测试候选｜诊断与执行的切换（未测试）
 
