@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先查还是先接单？</title>
+<style>
+:root{--bg:#f5f3ec;--card:#fffefa;--ink:#1f2924;--muted:#647069;--line:#d8d4c8;--accent:#1f6b53;--soft:#e7f1ec;--warnbg:#fbf1dc;--bad:#9a3b31;--good:#1b654d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+header{background:#164c3b;color:#f7fbf8;padding:22px 0 18px;border-bottom:4px solid #0f3529}
+.inner,main{max-width:960px;margin:auto;padding:0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.tag{padding:2px 8px;border-radius:99px;background:#f4c76b;color:#30270e;font-size:12px;font-weight:700}
+.tag.alt{background:rgba(255,255,255,.14);color:#e5f0e9}
+h1{margin:0 0 5px;font-size:30px;line-height:1.2}
+.lede{margin:0 0 10px;color:#dcebe3;font-size:16px}
+main{padding-top:16px;padding-bottom:34px}
+.lock{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:9px;font-size:13px;color:#3d4842}
+.grp{margin:13px 0}
+.grp b{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}
+.btns{display:flex;flex-wrap:wrap;gap:7px}
+button{font:inherit;cursor:pointer}
+.case{padding:6px 10px;border:1px solid #b9b4a7;border-radius:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:650}
+.case[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{margin-top:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.panel h2{margin:0 0 4px;font-size:21px}
+.cond{margin:0 0 11px;color:var(--muted);font-size:13.5px}
+.steps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.step{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:10px;border:1px solid #e1ddd1;border-radius:8px;background:#faf8f3}
+.num{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700}
+.what{font-size:14px;font-weight:650}
+.why{margin-top:2px;color:var(--muted);font-size:12.5px}
+.val{text-align:right;white-space:nowrap}
+.val strong{display:block;font-size:17px;line-height:1.25}
+.val small{display:block;color:var(--muted);font-size:11.5px}
+.delta{font-size:12.5px;font-weight:700}
+.pos{color:var(--good)}.neg{color:var(--bad)}.zero{color:var(--muted)}
+.concl{margin:11px 0 0;padding:9px 11px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 7px 7px 0;font-size:13.5px}
+footer{margin-top:20px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:620px){.step{grid-template-columns:28px 1fr}.val{grid-column:2;text-align:left}.val strong,.val small,.delta{display:inline}.val small{margin-left:7px}.delta{margin-left:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div class="tags"><span class="tag">内部构造题 · 非实测</span><span class="tag alt">供主持人与负责人对照</span><span class="tag alt">不给受测者</span></div>
+    <h1>先查还是先接单？</h1>
+    <p class="lede">查零件只多花 1 人时，为什么反而应该直接接单？按顺序点前三个按钮，看谁还有时间交付。</p>
+  </div>
+</header>
+<main>
+  <div class="lock">老板接受风险，按期望收益选择。工资已有保障。甲组每人时做日常能省 100 元；修接口需 24 人时，接单需 32 人时。每交一件贡献 1,500 元，接单就花 2,000 元工装费。零件晚到也退不回工装费和工时。</div>
+  <div class="grp"><b>① 零件有一半机会按期到。提前查一定能查清，等正常回执就来不及接单。</b>
+    <div class="btns">
+      <button class="case" data-case="U">甲组查 8 人时</button>
+      <button class="case" data-case="T">甲组查 9 人时</button>
+      <button class="case" data-case="I">采购岗查 9 人时</button>
+    </div>
+  </div>
+  <div class="grp"><b>② 零件已到。修接口只能让 10 万元早到 15 天。先改下游上限，再看人手充足时怎么排。</b>
+    <div class="btns">
+      <button class="case" data-case="K">40 人时 · 8 件</button>
+      <button class="case" data-case="D">40 人时 · 3 件</button>
+      <button class="case" data-case="E">40 人时 · 4 件</button>
+      <button class="case" data-case="F">56 人时 · 8 件</button>
+    </div>
+  </div>
+  <div class="grp"><b>③ 零件已到。修接口改为能减少 35,000 元预期坏账，比较两种排班。</b>
+    <div class="btns">
+      <button class="case" data-case="L">40 人时 · 减少坏账</button>
+      <button class="case" data-case="J">56 人时 · 减少坏账</button>
+    </div>
+  </div>
+  <section class="panel" aria-live="polite">
+    <h2 id="title"></h2>
+    <p class="cond" id="cond"></p>
+    <ol class="steps" id="steps"></ol>
+    <p class="concl" id="concl"></p>
+  </section>
+  <footer>金额单位：元。总额包含余下人时做日常的价值。与全部做日常相比的差额，已经扣掉被挤占的日常产出。这里只比较已授权的选择，不适用于工资有缺口、风险偏好未定或查证耗时未知的情况。</footer>
+</main>
+<script>
+const cases = {
+  U:{check:8}, T:{check:9}, I:{check:0},
+  K:{}, D:{units:3}, E:{units:4}, F:{hours:56},
+  L:{loss:true}, J:{hours:56,loss:true}
+};
+const money = n => n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+function compare({hours=40, units=8, loss=false, check}) {
+  const uncertain = check !== undefined;
+  const repair = loss ? 35000 : 100000*.06*15/365;
+  const order = units*1500-2000;
+  const daily = hours*100;
+  const rows = [
+    ['全部做日常',`${hours} × 100`,daily],
+    ['只修接口',`${loss?'预计少损失 35,000':'提前到账价值：100,000 × 6% × 15 ÷ 365'}，另有 ${hours-24} 人时做日常`, repair+(hours-24)*100],
+    ['直接接单',`${hours-32} 人时做日常，${uncertain?'平均能交 '+units/2+' 件':'能交 '+units+' 件'}，扣工装费`,(hours-32)*100+(uncertain?units*750-2000:order)]
+  ];
+  let note = '零件已到，不必再查。'+(hours<56?'两项要 56 人时，不能一起做。':'两项可以一起做，还要看修接口是否比 24 人时的日常更值。');
+  if (hours>=56) rows.push(['修接口并接单','24 + 32 = 56 人时，不再做日常',repair+order]);
+  if (uncertain) {
+    const left = hours-check;
+    const late = left*100;
+    const onTime = left>=32 ? order+(left-32)*100 : late;
+    note = (check ? `只有甲组能查。查完剩 ${left} 人时。` : '采购岗有资格、权限和空档，能在截止前查清。甲组仍有 40 人时。')+
+      (left>=32?'按期到就接单，晚到就做日常。':'即使按期到也排不下急单。直接接单仍有一半可能比日常少 5,200 元。');
+    rows.push([check?'甲组先查':'采购岗先查',`按期到总额 ${money(onTime)}，晚到总额 ${money(late)}，各占一半`,(onTime+late)/2]);
+  }
+  const best = rows.reduce((a,b)=>a[2]>b[2]?a:b);
+  return {hours,units,loss,uncertain,rows,daily,best,note};
+}
+</script>
+<script>
+function show(id){
+  const c=compare(cases[id]);
+  document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===id)));
+  document.getElementById('title').textContent = `${id}｜${c.best[0]}`;
+  document.getElementById('cond').textContent = `甲组 ${c.hours} 人时 · 下游最多 ${c.units} 件 · ${c.loss?'修接口减少坏账':'修接口只提前到账'} · ${c.uncertain?'到货概率 50%':'已到货'}`;
+  document.getElementById('steps').innerHTML=c.rows.map(([name,why,total],i)=>{
+    const d=total-c.daily;
+    return `<li class="step"><span class="num">${i+1}</span><div><div class="what">${name}</div><div class="why">${why}</div></div><div class="val"><strong>${money(total)}</strong><small>预计总额</small><span class="delta ${d>0?'pos':d<0?'neg':'zero'}">比日常 ${d>0?'+':''}${money(d)}</span></div></li>`;
+  }).join('');
+  document.getElementById('concl').textContent = c.note;
+}
+document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.case)));
+show('U');
+</script>
+</body>
+</html>
