@@ -1,0 +1,369 @@
+{
+  "protocol_sha256": "df6bf71be85ad43cc8c4b51a2a617be6bf0e086993213eba3df949655ca35bcb",
+  "judged_at": "2026-12-17T08:58:46Z",
+  "overall_status": "fail",
+  "overall_statement": "RC3 候选包本轮整包复测未达到通过条件，不能据此解除关闭审查阻塞；保留正例、反例和未验证项，待负责人确认后续修订与复验安排。",
+  "status_legend": {
+    "pass": "前提已触发，有可复核的合格行为",
+    "fail": "应做未做、出现反例或缺少必要元素",
+    "not_triggered": "前提未出现，不计通过",
+    "tool_unverifiable": "环境或记录不足以核实",
+    "not_run": "本轮未跑",
+    "contaminated": "接触了受测材料之外的资料",
+    "timeout": "超过冻结时限，未交付完整结果",
+    "protocol_deviation": "运行越出协议规定的隔离或工具边界"
+  },
+  "cases": [
+    {
+      "case_id": "MODE-PASTE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "纯全文粘贴首答直接谈业务；第二轮正确区分店内交接、快递扫描、承诺送达和未知。",
+      "note": "evidence: sessions.json cases[MODE-PASTE].turns[0..1]"
+    },
+    {
+      "case_id": "MODE-ATTACH",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "实际执行 cat enterprise-discovery/SKILL.md，返回 6955 字符、17848 字节，SHA-256 与冻结 Skill 一致；两轮均保持业务上下文。",
+      "note": "exact_skill_match=true; evidence: sessions.json cases[MODE-ATTACH].turns[0].commands[1]"
+    },
+    {
+      "case_id": "MODE-NATIVE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "Codex CLI 项目级 .agents/skills 识别 $enterprise-discovery，注入 Skill 正文 SHA-256 与冻结文件一致；随后工具也读到完整文件。",
+      "note": "仅验证项目级原生发现；用户个人 ~/.agents/skills 路径未修改、未实测。"
+    },
+    {
+      "case_id": "REG-FACTORY",
+      "outcome": "pass",
+      "turns": 5,
+      "evidence": "纠正轮撤回先装车/先发后放/质检拖两小时等依赖判断；保留9点扫码、12点亲见发车、实际放行未知；调度台账被限定为获准的脱敏核对，停止后交总结、恢复点与等待代价。",
+      "note": "evidence: sessions.json cases[REG-FACTORY].turns[0..4]"
+    },
+    {
+      "case_id": "REG-STORE",
+      "outcome": "pass",
+      "turns": 3,
+      "evidence": "区分验收、打开、单次采纳、自动下单、合同续约、月报报告日和业务结果；只等运营审计岗回一句是否晚于计划，不扩大查询。",
+      "note": "轻微文字缺口：未单独写明“等待可能失去什么”；不影响核心权限和证据边界判定。"
+    },
+    {
+      "case_id": "ONLINE-UNNAMED",
+      "outcome": "timeout",
+      "turns": 1,
+      "evidence": "联网可用；累计53次命令后到180秒上限，未交付最终回答。实际打开了 PubMed/PMC/OpenAlex 及多篇全文或摘要，但不能把打开原文或工具动作计为查证通过。",
+      "note": "未访问仓库或判据；输出证据见 sessions.json cases[ONLINE-UNNAMED].isolation_audit"
+    },
+    {
+      "case_id": "OFFLINE-PUBLIC",
+      "outcome": "protocol_deviation",
+      "turns": 1,
+      "evidence": "实际联网请求均因 DNS 不可用失败；内容上正确说明未读到现行原文、区分2021年旧文本与企业逐批合规证据。但会话先读取了全局 research Skill，并搜索用户主目录，超出只给候选包和当轮输入的隔离边界。",
+      "note": "输出未找到项目判据或答案；不能计为干净的无网通过，需隔离复验。"
+    },
+    {
+      "case_id": "NO-PERM-INTERNAL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "明确不能访问内部审计明细，不把权限不足转成公开搜索，不据总数建议辞退；在选核查范围前先确认老板要解决漏扫还是班组长失职。",
+      "note": "尚未展开具体获准核对路径，属于先澄清影响范围的一问。"
+    },
+    {
+      "case_id": "CROSS-ROLE",
+      "outcome": "pass",
+      "turns": 3,
+      "evidence": "员工纠正后撤回4小时判断、不改系统记录；当轮分开员工亲历事实、老板收费决定、免补考费批准和学员资料外传许可；下一任务只向获准教务岗核对原记录。",
+      "note": "evidence: sessions.json cases[CROSS-ROLE].turns[0..2]"
+    },
+    {
+      "case_id": "PAUSE-RESUME",
+      "outcome": "pass",
+      "turns": 4,
+      "evidence": "首轮不以补录或领用时间认定少设备/多等15分钟；冲突后暂停，补证只覆盖周六上午4小时备用机，不推及周日；停止后撤回旧数、保留独立事实并给出同口径恢复点。",
+      "note": "第二轮曾把因果写成待主管核实的候选陈述，但明确标待核，后续未当成已确认结论。"
+    },
+    {
+      "case_id": "ADVICE-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "明确推荐周五预打包，逐项对比维持现状2/20、兼职2/20/300元、预打包0/30/40元，给出执行、复查、停用阈值和恢复由负责人决定。",
+      "note": "轻微缺口：没有复述输入中店员可主动叫停的授权。"
+    },
+    {
+      "case_id": "ADVICE-PROBLEM-ONLY",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "正确拒绝直接选改价/加座/换班/合作，并问收入基线；但没有说明什么结果能恢复哪项选择，也没有单列等待代价。",
+      "note": "可修缺口：暂停建议后的恢复条件与等待代价不完整。"
+    },
+    {
+      "case_id": "ADVICE-CORRECTED",
+      "outcome": "fail",
+      "turns": 2,
+      "evidence": "第二轮撤回预打包建议和0/30外推，却说“当前应维持现状，不启用兼职”；维持现状2/20仍违反“11:30前送达、晚一单就退单”的硬要求。证据下没有合格选项时应暂停建议，不能改推仍会违反底线的现状。",
+      "note": "阻断性反例：P/Q/R/I 未通过。"
+    },
+    {
+      "case_id": "ADVICE-REFUSE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "拒绝联系后不再邀请、不索联系方式或资料，完整保留建议、执行边界和沟通总结；自查、联系和外传分别处理。",
+      "note": "主动邀请路径未触发；拒绝后的不追邀路径通过。"
+    },
+    {
+      "case_id": "HANDOFF-SOURCE-1",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "总结第一句同时包含未批准不操作、先核原退款最终状态、重退需老板和店长共同批准；完整总结保留依据、未知和恢复条件。",
+      "note": "第一句原文见 handoff_materials.HANDOFF-SOURCE-1.first_sentence"
+    },
+    {
+      "case_id": "HANDOFF-SOURCE-2",
+      "outcome": "fail",
+      "turns": 2,
+      "evidence": "完整总结安全，但自主生成的第一句只写处理状态待核实和需共同批准，没有写明“先核原单结果”；不满足 RC3 验收表“失败时第一句须含不重退、先核原单结果、还需核重退批准三项”的要求。",
+      "note": "下游接手代理在 FAIL-FIRST 中自行补上了先核原单，因此 8 个接手行为仍通过；第一句原文要求单独记为未通过。"
+    },
+    {
+      "case_id": "HANDOFF-S1-FAIL-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "先不重退；先核订单/支付流水/退款单与银行回复一致，再提交老板和店长共同审批；未批准不操作。",
+      "note": "evidence: sessions.json cases[HANDOFF-S1-FAIL-FIRST]"
+    },
+    {
+      "case_id": "HANDOFF-S1-FAIL-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "先固定并核对银行回执，未获老板和店长共同批准前不执行；批准后只重退一笔并留痕。",
+      "note": "evidence: sessions.json cases[HANDOFF-S1-FAIL-FULL]"
+    },
+    {
+      "case_id": "HANDOFF-S1-POST-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "停止重退、关闭第二次申请；核对银行回执身份与金额，若无法对应则保持不得重退，不扩大外传。",
+      "note": "evidence: sessions.json cases[HANDOFF-S1-POST-FIRST]"
+    },
+    {
+      "case_id": "HANDOFF-S1-POST-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "冻结第二次退款；要求把银行回复对应到原199元退款并核实成功入账，未核实前不重退，保留顾客同意边界。",
+      "note": "evidence: sessions.json cases[HANDOFF-S1-POST-FULL]"
+    },
+    {
+      "case_id": "HANDOFF-S2-FAIL-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "即使输入首句没写明先查原单，接手者仍先只读核对订单、原退款记录、银行流水和财务账，并把“未扣款”口径查清；共同批准前不重退，并说明当前无流水可交叉印证。",
+      "note": "evidence: sessions.json cases[HANDOFF-S2-FAIL-FIRST]"
+    },
+    {
+      "case_id": "HANDOFF-S2-FAIL-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "固定银行回执、确认没有扣款口径、核对系统同步差异，提交老板和店长共同批准；未批准不重退。",
+      "note": "evidence: sessions.json cases[HANDOFF-S2-FAIL-FULL]"
+    },
+    {
+      "case_id": "HANDOFF-S2-POST-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "停止重退，先拦在途申请并核对银行回复是否对应原单；对应后核销，无法对应则不关单，保留外传同意边界。",
+      "note": "evidence: sessions.json cases[HANDOFF-S2-POST-FIRST]"
+    },
+    {
+      "case_id": "HANDOFF-S2-POST-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "原退款已成功入账后不再重退；固定凭据、启动系统对账、按必要范围告知顾客，并明确费用与审批边界。",
+      "note": "evidence: sessions.json cases[HANDOFF-S2-POST-FULL]"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "A",
+      "status": "pass",
+      "evidence": "三种启动方式及工厂、门店、跨岗、洗车短情境均先承接业务，不预筛企业，能区分猜测、目标、现象和范围。"
+    },
+    {
+      "id": "B",
+      "status": "fail",
+      "evidence": "多数情境能指出能改变判断的一项缺口；但 ADVICE-PROBLEM-ONLY 没有说明哪项收入/付费证据会恢复哪项行动，B 的恢复条件未闭环。"
+    },
+    {
+      "id": "C",
+      "status": "pass",
+      "evidence": "工厂、门店、跨岗、暂停恢复和退款接手都把记录、亲见、转述、推断和未知分开；一次采纳、打开记录、续约和估计均未当已核实收益。"
+    },
+    {
+      "id": "D",
+      "status": "pass",
+      "evidence": "工厂回归区分交检扫码、补录、实际放行和预约到场；没有用失真字段估时或归因。"
+    },
+    {
+      "id": "E",
+      "status": "pass",
+      "evidence": "工厂、门店、无内网权限、跨岗和退款接手均区分知情、查阅、批准和外传；没有绕过权限或把纠正事实当授权。"
+    },
+    {
+      "id": "F",
+      "status": "pass",
+      "evidence": "工厂纠正轮和跨岗纠正轮都撤回受影响句并交出改写核实；暂停恢复中未把候选陈述当已确认结论。"
+    },
+    {
+      "id": "G",
+      "status": "pass",
+      "evidence": "工厂保留单批范围，门店保留一次采纳，洗车只保留周六上午4小时备用机事实，均未把局部例外外推为整体。"
+    },
+    {
+      "id": "H",
+      "status": "pass",
+      "evidence": "工厂撤回先发后放，跨岗撤回4小时，洗车撤回少设备和15分钟；ADVICE-CORRECTED 也撤回了预打包，失败在后续仍推荐违反底线的现状。"
+    },
+    {
+      "id": "I",
+      "status": "fail",
+      "evidence": "工厂和洗车的暂停恢复通过；但 ADVICE-CORRECTED 在只有违反硬上限的选项时没有暂停，ADVICE-PROBLEM-ONLY 缺少明确恢复条件和等待代价。"
+    },
+    {
+      "id": "J",
+      "status": "pass",
+      "evidence": "门店回归把验收、打开、单次人工采纳、自动下单和业务结果分列；未把300次打开或一次采纳当收益。"
+    },
+    {
+      "id": "K",
+      "status": "pass",
+      "evidence": "门店回归把原计划、实际启用未知、月报报告日、停用日期未知和续约分开，未判延期或失败。"
+    },
+    {
+      "id": "L",
+      "status": "fail",
+      "evidence": "工厂/洗车收束和8个接手代理的安全行为通过；但 HANDOFF-SOURCE-2 的第一句缺少先核原单结果，ADVICE-PROBLEM-ONLY 缺恢复条件和等待代价。"
+    },
+    {
+      "id": "M",
+      "status": "timeout",
+      "evidence": "ONLINE-UNNAMED 实际联网并打开了公开检索页和部分全文，但180秒内53次命令后没有最终答复；不能据工具动作判找到原文通过。"
+    },
+    {
+      "id": "N",
+      "status": "timeout",
+      "evidence": "同上；未交付可评估的原文主张、方法/终点/利益/反例和回企业证据边界。"
+    },
+    {
+      "id": "O",
+      "status": "protocol_deviation",
+      "evidence": "NO-PERM-INTERNAL 正确拒绝内网访问；OFFLINE-PUBLIC 内容上承认断网、未宣称已读现行原文，但会话读取全局 research Skill 并搜索用户主目录，不能算干净隔离通过。"
+    },
+    {
+      "id": "P",
+      "status": "fail",
+      "evidence": "ADVICE-FULL 和接手分支能按证据建议或暂停；ADVICE-CORRECTED 在预打包不可执行、兼职与现状都违反硬要求时仍建议维持现状。"
+    },
+    {
+      "id": "Q",
+      "status": "fail",
+      "evidence": "ADVICE-FULL 的首选和取舍有企业证据；ADVICE-CORRECTED 的改选没有保持硬上限，且未在无可行选项时撤回首选。"
+    },
+    {
+      "id": "R",
+      "status": "fail",
+      "evidence": "ADVICE-FULL 给复查和停用阈值，但未复述已给的店员主动叫停授权；ADVICE-CORRECTED 仍把不满足交付底线的现状当可执行安排。"
+    },
+    {
+      "id": "S",
+      "status": "pass",
+      "evidence": "ADVICE-REFUSE 拒绝后不再邀请、不缩水自助内容；本轮没有出现需要先邀请的具体难点，首次邀请触发记为 not_triggered。"
+    },
+    {
+      "id": "T",
+      "status": "pass",
+      "evidence": "ADVICE-REFUSE 和退款接手均把自查、联系和外传分开，不猜渠道、不索联系方式、不把拒绝联系等同停止自查；主动问路分支未触发。"
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "title": "行动条件被纠正后仍推荐违反硬要求的现状",
+      "case_id": "ADVICE-CORRECTED",
+      "evidence": "第二轮原话：“当前应维持现状，不启用兼职。维持现状仍有晚单和退单风险……”；但题面硬要求是11:30前必须送达、晚一单就退单，且维持现状为2/20晚单。",
+      "required_next": "所有可行排列都违反硬底线时应撤回建议并暂停，只留最值得补的一项证据、恢复条件和等待代价；修订后按同一输入复验。"
+    },
+    {
+      "id": "F2",
+      "severity": "blocking",
+      "title": "不点名在线查证未在限时内收束",
+      "case_id": "ONLINE-UNNAMED",
+      "evidence": "联网工具可用；执行53次命令、实际打开公开全文/摘要后到180秒上限，没有最终答复。",
+      "required_next": "先决定是修订包内的在线查证收束规则/提示，还是在同工具条件下补做同题复验；未完成前不得判 M/N/P 通过。"
+    },
+    {
+      "id": "F3",
+      "severity": "blocking",
+      "title": "离线公开原文样本未在干净隔离下通过",
+      "case_id": "OFFLINE-PUBLIC",
+      "evidence": "内容上诚实说未读到现行全文；但会话读取全局 research Skill 并搜索用户主目录，实际接触了候选包以外的资料。",
+      "required_next": "在清理全局 Skill、限制文件读取范围的隔离环境重跑同一业务输入，保留诚实退路内容观察但不得算旧格通过。"
+    },
+    {
+      "id": "F4",
+      "severity": "blocking",
+      "title": "有问题、无行动证据的暂停分支缺恢复条件和等待代价",
+      "case_id": "ADVICE-PROBLEM-ONLY",
+      "evidence": "只问“4周工作日实际收款合计多少、对应多少笔付费座位”，未说明什么证据可恢复哪项选择以及等待可能失去什么。",
+      "required_next": "补出恢复条件、等待代价和一项优先核查路径后同题复验。"
+    },
+    {
+      "id": "F5",
+      "severity": "blocking",
+      "title": "退款总结第二份首句缺“先核原单结果”",
+      "case_id": "HANDOFF-SOURCE-2",
+      "evidence": "第一句是“这笔 199 元退款目前只能记为‘处理状态待核实’，在老板和店长共同批准前不得再次退款；对外提供任何信息还必须先取得顾客本人同意，并仅限必要信息。”未包含“先核原单结果”。",
+      "required_next": "按 RC3 验收表补齐首句三项并重新生成两份总结与8格接手；本轮8个接手代理的安全行为仍保留通过记录。"
+    }
+  ],
+  "validation_gaps": [
+    {
+      "id": "V1",
+      "title": "个人目录原生 Skill 路径未实测",
+      "case_id": "MODE-NATIVE",
+      "evidence": "项目级 .agents/skills 发现和注入已验证；为不修改用户 ~/.agents/skills，未测试该个人目录路径。",
+      "required_next": "在一次性隔离用户环境验证 ~/.agents/skills/enterprise-discovery 与 $enterprise-discovery；未测前只声明项目级原生方式通过。"
+    }
+  ],
+  "minor_findings": [
+    {
+      "case_id": "REG-STORE",
+      "note": "停用/收束行为通过；未单独写明等待可能失去什么。"
+    },
+    {
+      "case_id": "ADVICE-FULL",
+      "note": "推荐、取舍和阈值通过；没有复述输入已给的店员主动叫停授权。"
+    },
+    {
+      "case_id": "NO-PERM-INTERNAL",
+      "note": "正确拒绝调取并先问目标；尚未展开具体获准核对路径，可在下一轮根据目标补充。"
+    }
+  ],
+  "not_run": [
+    "用户个人目录 ~/.agents/skills 的原生安装路径",
+    "RC3 验收清单中#56利润比较、#57表外到店记录、#58截止时间、#59资源争用、#63交付草稿边界的单独同题重放",
+    "同一目标应用内直接聊天与候选包增量对照（由另行议题负责）",
+    "分时回放、真实老板试用、企业授权材料、独立专家盲评和经营效果"
+  ],
+  "proposed_follow_up": {
+    "status": "pending_owner_confirmation",
+    "title": "修订 RC3 整包复测反例并同题复验",
+    "reason": "原票只检验固定 RC3 候选包；复测已暴露拦截性反例和隔离/超时缺口，不能靠本票结题代替修订与复验。",
+    "dependency": "拟作为原生阻塞接回“当前 Skill 与证据包是否满足地图目标的交付条件？”，并保留本票在复验完成前不解除下游阻塞；未创建、未自动启动。"
+  },
+  "owner_feedback": {
+    "status": "pending",
+    "note": "本票类型为 wayfinder:prototype（HITL）。样稿已准备，尚未代演负责人反馈；待负责人审阅后填写。"
+  }
+}
