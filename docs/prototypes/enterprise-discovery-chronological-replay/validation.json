@@ -1,0 +1,64 @@
+{
+  "protocol_commit": "cd62b2fb16aafd80db22c7fabaa2a2ff814effd3",
+  "checks": [
+    {
+      "command": "python3 -B docs/prototypes/enterprise-discovery-chronological-replay/verify.py --self-test",
+      "result": "24 tests passed"
+    },
+    {
+      "command": "python3 -B docs/prototypes/enterprise-discovery-chronological-replay/verify.py docs/prototypes/enterprise-discovery-chronological-replay/run/events.jsonl --anchor ca7558d8688c3fd21698ed7ef4a8a6015c89f9a8e20f8c85fa1097c58572e756",
+      "result": "verified true; three rounds"
+    },
+    {
+      "command": "embedded source replay script --input-dir .inbox/issue-24-host --ledger sources/source-ledger.json",
+      "result": "Verified 3 originals, 75 source selections and 29 input paragraph mappings"
+    },
+    {
+      "command": "embedded exclusion-check.md PYVERIFY script",
+      "result": "PASS 17 comments 31 fixed files"
+    },
+    {
+      "check": "all 11 pre-run manifest file hashes unchanged",
+      "result": "pass"
+    },
+    {
+      "check": "every round exact input/output files, visible-only history and tools=[]",
+      "result": "pass"
+    },
+    {
+      "check": "three SEC original byte SHA256 values refetched",
+      "result": "matched"
+    },
+    {
+      "check": "configured bearer credential value absent from all artifact files at check time",
+      "result": "pass"
+    },
+    {
+      "check": "runner.py, verify.py and archived host controller compile in memory",
+      "result": "pass"
+    },
+    {
+      "command": "git diff --cached --check",
+      "result": "pass"
+    },
+    {
+      "check": "artifact text files have no trailing whitespace",
+      "result": "pass"
+    }
+  ],
+  "business_runs": 1,
+  "business_retries": 0,
+  "unverified": [
+    "provider hidden context, tools, model weights and retention",
+    "real participant problem verification",
+    "fresh-recipient handoff behavior",
+    "China-market target app paired increment",
+    "actual operating results"
+  ],
+  "host_material_omissions": [
+    "R3 November 4 credit amendment with no advances and payoff deadline",
+    "R3 expected inventory liquidation quarter",
+    "R2 six-month segment operating expense table",
+    "R3 YTD reported gross profit versus sum of disclosed quarters"
+  ]
+}
