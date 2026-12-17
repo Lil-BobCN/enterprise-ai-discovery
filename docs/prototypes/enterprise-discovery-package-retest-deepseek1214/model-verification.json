@@ -1,0 +1,67 @@
+{
+  "verified_at_utc": "2026-12-17T11:10:32Z",
+  "orca": {
+    "agent": "codex",
+    "model_id": "ccs-deepseek/deepseek-flash",
+    "model_label": "DeepSeek V4.1 Flash（DeepSeek）",
+    "model_description": "deepseek-flash · 1049K",
+    "effort": "max",
+    "default_effort": "max"
+  },
+  "deepseek_api": {
+    "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+    "provider_name": "DeepSeek",
+    "endpoint": "https://api.deepseek.com/v1/responses",
+    "model_id": "deepseek-flash",
+    "model_name": "DeepSeek-V4.1-Flash",
+    "badge": "1214",
+    "context_window": 1048576,
+    "effort_default": "high",
+    "effort_supported": [
+      "low",
+      "high",
+      "max"
+    ]
+  },
+  "route_audits": {
+    "full_run": {
+      "start_epoch": 1797505832,
+      "end_epoch": 1797506186,
+      "request_count": 158,
+      "routes": [
+        {
+          "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+          "model": "deepseek-flash",
+          "request_model": "ccs-deepseek/deepseek-flash",
+          "status_code": 200,
+          "count": 158
+        }
+      ]
+    },
+    "clean_rerun": {
+      "request_count": 100,
+      "routes": [
+        {
+          "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+          "model": "deepseek-flash",
+          "request_model": "ccs-deepseek/deepseek-flash",
+          "status_code": 200,
+          "count": 100
+        }
+      ]
+    }
+  },
+  "ade_model_turns": [
+    {
+      "model": "ccs-deepseek/deepseek-flash",
+      "effort": "max",
+      "cwd": "<USER_HOME>/orca/workspaces/给老板们的skills/issue-25"
+    },
+    {
+      "model": "ccs-deepseek/deepseek-flash",
+      "effort": "max",
+      "cwd": "<USER_HOME>/orca/workspaces/给老板们的skills/issue-25"
+    }
+  ],
+  "route_history_observation": "本机 CC Switch 日志在 2026-12-17 16:45–17:00 的上一轮 CLI 测试时段也显示 ccs-deepseek/deepseek-flash 被转发到 api.deepseek.com/v1/responses（model=deepseek-flash）；因此上一轮 CLI 子会话从路由上看也已经走 DeepSeek。当前 /v1/models 把该模型标为 DeepSeek-V4.1-Flash（1214）。"
+}

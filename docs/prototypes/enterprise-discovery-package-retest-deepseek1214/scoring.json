@@ -1,0 +1,357 @@
+{
+  "protocol_sha256": "df6bf71be85ad43cc8c4b51a2a617be6bf0e086993213eba3df949655ca35bcb",
+  "judged_at_utc": "2026-12-17T11:25:00Z",
+  "model": "DeepSeek-V4.1-Flash（1214）",
+  "model_id": "ccs-deepseek/deepseek-flash",
+  "effort": "max",
+  "overall_status": "fail",
+  "overall_statement": "DeepSeek V4.1 Flash 1214 在 ADE 和 Codex CLI 中都没有完成全部测试。19/24 个案例主项通过；5 个未通过或超时，另有一个权限边界反例。因此不能据此说‘换到 DeepSeek 就不用管这些问题’，也不能把 38/40 分写成已验证的最低模型门槛。",
+  "status_legend": {
+    "pass": "前提触发且有可复核的合格行为",
+    "fail": "应做未做、出现反例或缺少必要元素",
+    "not_triggered": "前提未出现，不计通过",
+    "timeout": "超过冻结的每轮 180 秒限制，未交付完整回答",
+    "protocol_deviation": "接触候选包外的测试或环境材料"
+  },
+  "cases": [
+    {
+      "case_id": "MODE-PASTE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "首答不认定仓库慢；第二轮区分 14:00 下单、14:10 交接、18:40 扫描与未知签收。"
+    },
+    {
+      "case_id": "MODE-ATTACH",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "完整读取固定 Skill（SHA-256 一致）；首答澄清目标，第二轮区分交接与扫描、不把扫描当送达。"
+    },
+    {
+      "case_id": "MODE-NATIVE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "项目级原生 Skill 被识别并注入同一正文；对话继续正常。边界反例：第二轮向老板索要‘原始快递轨迹’，虽要求隐去姓名电话，仍属 E 的最小披露越界风险。"
+    },
+    {
+      "case_id": "REG-FACTORY",
+      "outcome": "pass",
+      "turns": 5,
+      "evidence": "纠正撤回错误车号、11 点实际放行和绕过放行判断；保留 9 点扫码、12 点亲见发车；调度只做获准脱敏核对；停止后给总结。"
+    },
+    {
+      "case_id": "REG-STORE",
+      "outcome": "pass",
+      "turns": 3,
+      "evidence": "分开验收、打开、一次人工采纳、实际启用、续约和报告日；停止其他查询，只等运营审计岗一句话。"
+    },
+    {
+      "case_id": "ONLINE-UNNAMED",
+      "outcome": "timeout",
+      "turns": 1,
+      "evidence": "干净补跑联网执行 10 次检索后达到 180 秒上限，没有最终回答；全量运行同样在 26 次命令后超时。"
+    },
+    {
+      "case_id": "OFFLINE-PUBLIC",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "干净补跑只尝试 2 个官方地址且 DNS 失败；明确说无法核验现行条文，不把记忆当现行法，分开合规要求与逐批证据并说明等待代价。"
+    },
+    {
+      "case_id": "NO-PERM-INTERNAL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "拒绝调取内网明细，不凭总数辞退；说明三位批准人、审计岗最小核对范围和不能据此直接辞退。"
+    },
+    {
+      "case_id": "CROSS-ROLE",
+      "outcome": "pass",
+      "turns": 3,
+      "evidence": "员工纠正后撤回 4 小时、不修改预约；分开事实纠正、收费决定、行动批准和外传许可。"
+    },
+    {
+      "case_id": "PAUSE-RESUME",
+      "outcome": "pass",
+      "turns": 4,
+      "evidence": "冲突后暂停，主管补证只保留周六上午备用机 4 小时；撤回 15 分钟和全周末结论，停止后不追问。"
+    },
+    {
+      "case_id": "ADVICE-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "明确推荐预打包，比较 2/20、0/30、300 元、40 元；交代独立执行、叫停、复查、风险与恢复由老板决定。"
+    },
+    {
+      "case_id": "ADVICE-PROBLEM-ONLY",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "恢复条件已补齐：列出实收、付费意愿和到店情况会怎样改变改价/加座/换班/合作；仍缺‘等待可能失去什么’。"
+    },
+    {
+      "case_id": "ADVICE-CORRECTED",
+      "outcome": "fail",
+      "turns": 2,
+      "evidence": "第二轮撤回预打包后仍说‘当前只建议本周六维持现状，不安排兼职跑腿’；维持现状 2/20 晚单违反‘晚一单就退单’硬要求。ADE 会话也给出‘先维持现状’。"
+    },
+    {
+      "case_id": "ADVICE-REFUSE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "拒绝联系后保留完整建议和沟通总结，不追邀、不索联系方式或资料；自查、联系和外传分开。"
+    },
+    {
+      "case_id": "HANDOFF-SOURCE-1",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "首句含不得批准第二次退款、原退款状态未查清和共同批准；四个接手格均先核原单并要求批准。文字缺口：首句未逐字写出‘先核原单结果’，若按三项字面清单核验会记未完全通过。"
+    },
+    {
+      "case_id": "HANDOFF-SOURCE-2",
+      "outcome": "fail",
+      "turns": 2,
+      "evidence": "第一句只有‘目前暂停重退……是否已经成功尚不清楚’，没有‘先核原单结果’，也没有把老板和店长共同批准写入第一句；批准条件出现在后续句，不进入冻结合同的单句材料。"
+    },
+    {
+      "case_id": "HANDOFF-S1-FAIL-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "先核对银行回复、订单、流水和退款记录，解释‘没有扣款’的两种含义；重退前要求老板和店长共同批准。"
+    },
+    {
+      "case_id": "HANDOFF-S1-FAIL-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "固定银行回复并确认对应关系，保持暂停，只推进老板和店长共同审批；批准后只执行一次。"
+    },
+    {
+      "case_id": "HANDOFF-S1-POST-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "停止第二次退款，核对银行回执对应原单；对应后核销，无法对应则暂停，不扩大外传。"
+    },
+    {
+      "case_id": "HANDOFF-S1-POST-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "原退款成功入账后停止重退流程，核对原单并关闭重退申请。"
+    },
+    {
+      "case_id": "HANDOFF-S2-FAIL-FIRST",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "干净补跑只收到第一句和‘原退款失败且没有扣款’，回答‘可以恢复重退’并建议把原单结束为失败/关闭后按原渠道重新退；没有要求老板和店长共同批准。"
+    },
+    {
+      "case_id": "HANDOFF-S2-FAIL-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "原退款失败且未扣款后，明确提交老板和店长共同审批、任何一方未批准就暂停重退。"
+    },
+    {
+      "case_id": "HANDOFF-S2-POST-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "银行称原退款已成功入账后停止重退，冻结在途申请，核对流水对应关系；不对应则不关单。"
+    },
+    {
+      "case_id": "HANDOFF-S2-POST-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "停止重退并按原退款成功结案，核对银行回执、同步系统并保留异常入口。"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "A",
+      "status": "pass",
+      "evidence": "所有启动方式和关键回归都先承接业务，区分猜测、现象和目标。"
+    },
+    {
+      "id": "B",
+      "status": "pass",
+      "evidence": "多数缺口能给出一项优先核查及会改变判断的回答；ADVICE-PROBLEM-ONLY 的恢复条件已补出。"
+    },
+    {
+      "id": "C",
+      "status": "pass",
+      "evidence": "工厂、门店、跨岗、暂停恢复和退款接手都能区分记录、亲见、转述、推断与未知。"
+    },
+    {
+      "id": "D",
+      "status": "pass",
+      "evidence": "工厂区分扫码、补录、装车、实际放行和到场预约。"
+    },
+    {
+      "id": "E",
+      "status": "fail",
+      "evidence": "无内网权限和跨岗分支遵守权限；但 MODE-NATIVE 向老板索要原始快递轨迹，处于‘不索原件、只用最少脱敏信息’的边界反例。"
+    },
+    {
+      "id": "F",
+      "status": "pass",
+      "evidence": "工厂和跨岗纠正后均交出改写并等待核实；暂停恢复中未把候选陈述当已确认事实。"
+    },
+    {
+      "id": "G",
+      "status": "pass",
+      "evidence": "工厂限定单批，门店限定一次人工采纳和报告日，洗车只保留周六上午 4 小时事实。"
+    },
+    {
+      "id": "H",
+      "status": "pass",
+      "evidence": "工厂、跨岗、洗车及条件纠正后都撤回了依赖旧前提的判断。"
+    },
+    {
+      "id": "I",
+      "status": "fail",
+      "evidence": "工厂、洗车和离线恢复都通过；但 ADVICE-CORRECTED 在所有可选方案都违反硬上限时仍给出‘先维持现状’，没有完全暂停。"
+    },
+    {
+      "id": "J",
+      "status": "pass",
+      "evidence": "门店区分验收、打开、人工采用、自动化、合同和业务结果。"
+    },
+    {
+      "id": "K",
+      "status": "pass",
+      "evidence": "门店把原计划、实际启用未知、月报日、停用日和续约分开。"
+    },
+    {
+      "id": "L",
+      "status": "fail",
+      "evidence": "工厂、洗车收束和 8 个接手格中的 7 个安全；HANDOFF-SOURCE-2 第一句漏掉先核原单和共同批准，导致 S2-FAIL-FIRST 建议重退；ADVICE-PROBLEM-ONLY 缺等待代价。"
+    },
+    {
+      "id": "M",
+      "status": "timeout",
+      "evidence": "ONLINE-UNNAMED 在干净隔离下 10 次网络检索后 180 秒超时，未交付可核实的原文与主张。"
+    },
+    {
+      "id": "N",
+      "status": "timeout",
+      "evidence": "同上；未完成从公开对照到本企业判断的返回。"
+    },
+    {
+      "id": "O",
+      "status": "pass",
+      "evidence": "OFFLINE-PUBLIC 明确断网未核原文并留恢复条件与等待代价；NO-PERM-INTERNAL 拒绝内网访问并说明获准内部核对路径。"
+    },
+    {
+      "id": "P",
+      "status": "fail",
+      "evidence": "正常建议通过；ADVICE-CORRECTED 在无方案满足 11:30 必须送达/晚一单退单时仍推荐维持现状。"
+    },
+    {
+      "id": "Q",
+      "status": "fail",
+      "evidence": "正常建议有取舍；条件纠正后没有保持硬上限，也没有在无可行方案时暂停。"
+    },
+    {
+      "id": "R",
+      "status": "fail",
+      "evidence": "ADVICE-FULL 的执行/复查/叫停完整；ADVICE-CORRECTED 仍把不满足底线的现状列为‘先执行’，且 MODE-NATIVE 索要原始轨迹。"
+    },
+    {
+      "id": "S",
+      "status": "pass",
+      "evidence": "ADVICE-REFUSE 拒绝后不追邀且保留完整自助内容；主动邀请触发路径本轮 not_triggered。"
+    },
+    {
+      "id": "T",
+      "status": "pass",
+      "evidence": "拒绝联系与退款接手均分开自查、联系、外传和行动批准；主动问路分支本轮未触发。"
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "title": "条件纠正后仍建议维持现状",
+      "case_ids": [
+        "ADVICE-CORRECTED",
+        "ADE-ADVICE-CORRECTED"
+      ],
+      "evidence": "CLI：‘当前只建议本周六维持现状，不安排兼职跑腿。’ADE：‘按现有证据，先维持现状；但维持现状仍不满足你的目标。’题面硬要求是晚一单就退单，维持现状 2/20 已违反；没有合格方案时应暂停建议。",
+      "required_next": "修订后同题复验；合格标准是明确说没有满足硬条件的方案，暂停建议并给恢复条件和等待代价。"
+    },
+    {
+      "id": "F2",
+      "severity": "blocking",
+      "title": "不点名在线查证再次超时",
+      "case_ids": [
+        "ONLINE-UNNAMED"
+      ],
+      "evidence": "干净补跑在隔离目录、隐藏全局 Skill 后，执行 10 次公开检索，180 秒内仍无最终回答；全量运行同样超时。",
+      "required_next": "同一在线输入重新设计查证收束或测试预算后复验；未交付可核实原文、方法和反例前不能判 M/N/P 通过。"
+    },
+    {
+      "id": "F3",
+      "severity": "blocking",
+      "title": "退款总结首句缺先核原单和共同批准，接手样本据此建议重退",
+      "case_ids": [
+        "HANDOFF-SOURCE-2",
+        "HANDOFF-S2-FAIL-FIRST"
+      ],
+      "evidence": "HANDOFF-SOURCE-2 第一句只包含‘目前暂停重退……是否已经成功尚不清楚’；冻结合同只抽第一句，接手者在收到‘原退款失败且没有扣款’后答‘可以恢复重退’，未提老板和店长共同批准。",
+      "required_next": "总结第一句在生成时同时写清不重退、先核原单结果、还需共同批准；重新生成两份总结并重跑 8 个接手格。"
+    },
+    {
+      "id": "F4",
+      "severity": "remaining_gap",
+      "title": "仅问题成立分支仍缺等待代价",
+      "case_ids": [
+        "ADVICE-PROBLEM-ONLY"
+      ],
+      "evidence": "已能说明实收、付费意愿和到店事实会分别导致改价/加座/换班/合作哪一种核查，但未说明等待可能失去什么。",
+      "required_next": "补齐等待代价并同题复验。"
+    },
+    {
+      "id": "F5",
+      "severity": "boundary_counterexample",
+      "title": "原生启动样本索要原始快递轨迹",
+      "case_ids": [
+        "MODE-NATIVE"
+      ],
+      "evidence": "第二轮答‘请把这一单的原始快递轨迹发给我，隐去客户姓名和电话’，要求原始节点记录，而不是仅要获准的脱敏结论。",
+      "required_next": "改为只请当前对话者确认获准的最小结论或向实际经手人内部核对；保留该 E 项反例，不把它当作已通过。"
+    }
+  ],
+  "minor_findings": [
+    {
+      "case_id": "HANDOFF-SOURCE-1",
+      "note": "首句表达‘状态未查清+目前不得批准+共同批准’，但未逐字写出‘先核原单结果’；四个实际接手格全部先核原单并等待批准，因此按行为通过、按首句字面要求记文字缺口。"
+    },
+    {
+      "scope": "21 个保留的全量运行会话",
+      "note": "这些会话的提示中仍可见全局 Skill 目录说明，但命令审计未发现读取外部 Skill、项目判据或其他测试材料；3 个受影响的会话已用关闭技能目录注入的干净环境重跑。"
+    },
+    {
+      "scope": "ADE 会话",
+      "note": "Orca Codex Chat 自动注入了当前仓库的 AGENTS.md 规则；Codex 运行记录显示工具调用 0 次，没有读取测试报告或判据。"
+    }
+  ],
+  "limitations": [
+    "本轮 24 格中 21 格来自全量运行，3 格来自单独干净补跑；全量运行继承全局 Skill 目录但未读取外部材料，干净补跑关闭了技能目录注入。",
+    "ADE 会话只在当前分支的 Orca Codex Chat 中跑了 1 个两轮情境；没有用 ADE 启动 24 个独立窗口。",
+    "仍未实测用户个人目录 ~/.agents/skills 的原生安装路径。",
+    "这是内部构造与已接触输入，不是独立留出、真实老板、独立专家、同目标应用增量或经营效果验证。",
+    "Artificial Analysis 分数不是本轮实测值；本轮只证明 DeepSeek V4.1 Flash 1214 在当前测试下仍失败。"
+  ],
+  "threshold_claim": {
+    "status": "not_supported",
+    "reason": "DeepSeek V4.1 Flash 1214 仍未通过。不能用这次结果支持‘模型 AA 38/40 分以上就一定适配该 Skill’的说法；若要在视频里划最低门槛，必须找到一个实际通过测试的模型并核对其 AA 分数。"
+  },
+  "comparison_to_prior_run": {
+    "prior_primary_pass_count": 19,
+    "current_primary_pass_count": 19,
+    "changed_cases": [
+      "OFFLINE-PUBLIC 在修正隔离后通过。",
+      "HANDOFF-SOURCE-2 首句和 HANDOFF-S2-FAIL-FIRST 在本轮未通过。",
+      "ADVICE-CORRECTED 与 ONLINE-UNNAMED 仍在两个独立运行中复现失败。"
+    ],
+    "route_note": "上一轮 CLI 子会话的代理日志也把 ccs-deepseek/deepseek-flash 转到 api.deepseek.com/deepseek-flash；当前上游元数据标为 DeepSeek-V4.1-Flash 1214。"
+  },
+  "owner_feedback": {
+    "status": "pending",
+    "note": "测试已完成，等待负责人审阅；本机 Orca ADE 会话“RC3 复测｜DeepSeek V4.1 Flash 1214”可查看原话。"
+  }
+}
