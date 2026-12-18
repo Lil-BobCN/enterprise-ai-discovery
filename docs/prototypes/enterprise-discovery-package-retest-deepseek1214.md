@@ -113,3 +113,5 @@ DeepSeek 的 `/v1/models` 返回同一个模型：
 - [自检脚本](enterprise-discovery-package-retest-deepseek1214/verify.py)：核对模型标识、路由日志数量、24 格与 42 轮、输入重建哈希和脱敏字段。
 
 前一轮记录保存在 [RC3 候选包陌生会话复测](enterprise-discovery-package-retest.md)；本轮没有删除或覆盖前一轮结果。
+
+**负责人反馈（2026-12-19）：** 负责人回复“同意”，确认本报告的反例，并同意新建[修订 RC3 整包复测反例并同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/64)；修订与同题复验交给该票处理。
