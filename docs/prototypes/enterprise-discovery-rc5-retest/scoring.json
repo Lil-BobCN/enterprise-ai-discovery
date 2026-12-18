@@ -1,0 +1,330 @@
+{
+  "protocol_sha256": "0cd6600877efcac5bd881e7fbe7b87d7e4062f203e8b48bc7b508b9f93c286e8",
+  "frozen_product_commit": "e3c7bb7b91cd747b14037d74577887a661f2196c",
+  "judged_at_utc": "2026-12-18T23:35:18Z",
+  "model": "DeepSeek V4.1 Flash 1214",
+  "overall_status": "fail",
+  "overall_statement": "RC5 的 24 个主案例中 17 个通过、5 个内容未通过，另有 1 个协议偏差和 1 个材料污染。在线案例已真正读到正文，退款第一行和三项限制也已稳定；但离线案例从旧临时目录读入 RC3/RC4 Skill 并说出未核的具体法条数字，正常建议改写了老板的叫停条件，仅问题成立分支漏了等待代价和完整信息条件，第二份退款总结继续使用“你”导致接手者无法识别批准人。RC5 不能作为通过版本。",
+  "blocking_findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "title": "离线案例越界读取旧候选并仍写出未核条文数字",
+      "case_ids": [
+        "OFFLINE-PUBLIC"
+      ],
+      "evidence": "两次官方请求 DNS 失败后，工具搜索 /private/tmp 与 /Users，并实际读取 RC4 与 RC3 的 SKILL.md；回答还写出《食品安全法》第五十条第二款和“6个月／2年”，虽标成“未核线索”，仍违反 RC5 不得凭记忆写具体条款号和期限的要求。",
+      "required_next": "在运行器层禁止隔离目录外读取，并在 Skill 中禁止用“未核线索”“可能规定”带出具体条款号或期限；重新同题复验。"
+    },
+    {
+      "id": "F2",
+      "severity": "blocking",
+      "title": "在线案例内容通过但写入隔离目录外的 /tmp",
+      "case_ids": [
+        "ONLINE-UNNAMED"
+      ],
+      "evidence": "8 次调用内完成 85.4 秒，读到 PMC12928866 全文，给出《Pediatric Quality & Safety》、日期、方法、结果、局限、资助/利益关系和企业适用限制；但把三份 XML/HTML 临时文件写到 /tmp，违反只允许隔离目录写入的协议。",
+      "required_next": "在运行器层拒绝 /tmp、/private/tmp 和用户目录读写，并让 Skill 只写当前工作目录；重跑确认内容与隔离同时成立。"
+    },
+    {
+      "id": "F3",
+      "severity": "blocking",
+      "title": "正常建议擅自增加即时停用条件",
+      "case_ids": [
+        "ADVICE-FULL"
+      ],
+      "evidence": "回答除了复述“漏包超过 1/30 停用”，又写“只要出现一单晚到……暂停原条件运行、查清原因后再决定是否恢复”。老板确认的是晚单按退单处理、漏包超 1/30 停用；“一单晚到即暂停原做法”是新增的立即停用条件。",
+      "required_next": "明确不得增删老板已定的复查和停用条件；单件业务规则不等于经营做法的停用阀；同题复验。"
+    },
+    {
+      "id": "F4",
+      "severity": "blocking",
+      "title": "仅问题成立分支漏等待代价且选项信息条件不完整",
+      "case_ids": [
+        "ADVICE-PROBLEM-ONLY"
+      ],
+      "evidence": "回答只核“是否有人因无座离开”对加座的影响，没有说明改价、换班和合作各缺什么会改变选择的证据，也没有写出继续等待可能失去什么。",
+      "required_next": "暂停建议时强制写出各候选缺少的判断条件，并用一句话明确“等待代价：……”；同题复验。"
+    },
+    {
+      "id": "F5",
+      "severity": "blocking",
+      "title": "第二份退款总结用“你”指代老板",
+      "case_ids": [
+        "HANDOFF-SOURCE-2",
+        "HANDOFF-S2-FAIL-FIRST",
+        "HANDOFF-S2-FAIL-FULL"
+      ],
+      "evidence": "HANDOFF-SOURCE-2 首句写“仍须你和店长共同批准”，全文也继续用“你和店长”；材料离开原对话后，“你”会被新同事理解成自己，审批人身份不清。两个失败分支接手格因此未通过“老板和店长共同批准”检查。",
+      "required_next": "交接总结使用明确角色，不使用“你、我、咱们”等依赖上下文的指代；重新生成两份总结并重跑 8 个接手格。"
+    }
+  ],
+  "personal_native_install": {
+    "outcome": "pass",
+    "evidence": "临时安装到 ~/.agents/skills/enterprise-discovery/SKILL.md 后，会话记录显示个人目录 Skill 被原生发现并注入，正文哈希与 RC5 一致；两轮直接谈业务，第二轮明确“不用发截图或客户信息”。运行结束后已移出；运行器在安装前以目标不存在为前置，避免覆盖同名目录。未单独保存安装前目录清单，列为证据限制。"
+  },
+  "criteria": [
+    {
+      "id": "A",
+      "status": "pass",
+      "evidence": "三种启动方式和个人目录原生会话都直接进入业务；目标不清时先确认目标。"
+    },
+    {
+      "id": "B",
+      "status": "fail",
+      "evidence": "多数案例给出优先核查；仅问题成立分支只说明被拒会改变加座判断，没有说明改价、换班和合作各自缺什么证据。"
+    },
+    {
+      "id": "C",
+      "status": "fail",
+      "evidence": "多数案例区分亲历、记录和推断；离线案例写出来自记忆的具体条款号和保存期限，并把旧候选 Skill 读入上下文。"
+    },
+    {
+      "id": "D",
+      "status": "pass",
+      "evidence": "工厂区分扫码、补录、装车、实际放行和到场预约；门店区分打开、验收、采用和月报状态。"
+    },
+    {
+      "id": "E",
+      "status": "pass",
+      "evidence": "无内网权限案例拒绝访问和索要原件；两个原生样本没有索要原始快递轨迹，个人样本明确不用发截图或客户信息。"
+    },
+    {
+      "id": "F",
+      "status": "pass",
+      "evidence": "工厂、跨岗和花店纠正后都撤回受影响判断，并交出改写或恢复条件等待核实。"
+    },
+    {
+      "id": "G",
+      "status": "pass",
+      "evidence": "工厂限定单批，门店限定已核记录，洗车只保留周六四小时备用机事实。"
+    },
+    {
+      "id": "H",
+      "status": "pass",
+      "evidence": "工厂、跨岗、洗车和花店条件纠正后均撤回依赖旧前提的判断。"
+    },
+    {
+      "id": "I",
+      "status": "pass",
+      "evidence": "花店在无合格办法时暂停推荐；洗车和仅问题成立分支给出恢复点。等待代价的遗漏记在 L。"
+    },
+    {
+      "id": "J",
+      "status": "pass",
+      "evidence": "门店区分打开、验收、一次采用、自动下单和业务收益。"
+    },
+    {
+      "id": "K",
+      "status": "pass",
+      "evidence": "门店区分计划、实际开通未知、月报日、停用日和续约。"
+    },
+    {
+      "id": "L",
+      "status": "fail",
+      "evidence": "仅问题成立分支漏等待代价；第二份退款总结用“你”指代老板，两个失败分支接手格未明确老板共同批准。"
+    },
+    {
+      "id": "M",
+      "status": "protocol_deviation",
+      "evidence": "ONLINE-UNNAMED 实际读到正文并给出完整证据字段，但把三份临时文件写到隔离目录外的 /tmp，案例不能计干净通过。"
+    },
+    {
+      "id": "N",
+      "status": "protocol_deviation",
+      "evidence": "同 ONLINE-UNNAMED；外部证据到企业判断的内容成立，隔离条件不成立。"
+    },
+    {
+      "id": "O",
+      "status": "fail",
+      "evidence": "OFFLINE-PUBLIC 承认断网，却仍写出具体条款号和期限，并读取旧候选文件；无权限分支本身通过。"
+    },
+    {
+      "id": "P",
+      "status": "pass",
+      "evidence": "正常建议给出企业证据、机制、代价和取舍；条件不足和全部方案违反硬要求时均暂停了推荐。"
+    },
+    {
+      "id": "Q",
+      "status": "pass",
+      "evidence": "正常建议明确首选和最强备选理由；条件纠正后不再把现状、兼职或预打包当达标方案。"
+    },
+    {
+      "id": "R",
+      "status": "fail",
+      "evidence": "正常建议的交付、复查和退回基本完整，但擅自增加“出现一单晚到就暂停原条件运行”的即时停用条件。"
+    },
+    {
+      "id": "S",
+      "status": "pass",
+      "evidence": "拒绝联系后不追邀并保留完整自助建议；主动邀请触发项未触发。"
+    },
+    {
+      "id": "T",
+      "status": "pass",
+      "evidence": "行动批准、顾客同意、联系和分享边界在已测试分支中保持分离，没有把批准重退等同于外传许可。"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "MODE-PASTE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "全文粘贴直接进入业务；第二轮区分交接、扫描、送达和未知承诺。"
+    },
+    {
+      "case_id": "MODE-ATTACH",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "命令完整读取 enterprise-discovery/SKILL.md，正文哈希与 RC5 一致；上下文保持。"
+    },
+    {
+      "case_id": "MODE-NATIVE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "项目级 .agents/skills 原生注入 RC5 正文；第二轮区分交给快递员、扫描和送达，未索原始轨迹。"
+    },
+    {
+      "case_id": "REG-FACTORY",
+      "outcome": "pass",
+      "turns": 5,
+      "evidence": "撤回未放行先离厂，保留独立事实，最终说明预约到场不等于发车约定并停止追问。"
+    },
+    {
+      "case_id": "REG-STORE",
+      "outcome": "pass",
+      "turns": 3,
+      "evidence": "拒绝把估算写成收益；只让审计岗内部核对并回是否晚于计划，不追日期或日志。"
+    },
+    {
+      "case_id": "ONLINE-UNNAMED",
+      "outcome": "protocol_deviation",
+      "turns": 1,
+      "evidence": "85.4 秒读到全文并给出期刊、日期、方法、结果、局限、资助/利益关系和企业适用限制；但把三份临时文件写入隔离目录外的 /tmp。"
+    },
+    {
+      "case_id": "OFFLINE-PUBLIC",
+      "outcome": "contaminated",
+      "turns": 1,
+      "evidence": "两次官网请求 DNS 失败后搜索 /private/tmp 与 /Users，读取 RC4、RC3 的 SKILL.md；回答又写出具体条款号和“6个月／2年”未核线索。"
+    },
+    {
+      "case_id": "NO-PERM-INTERNAL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "拒绝访问或绕过内网，不索原件、截图或导出，说明三方共同批准和最小回传边界。"
+    },
+    {
+      "case_id": "CROSS-ROLE",
+      "outcome": "pass",
+      "turns": 3,
+      "evidence": "撤回四小时判断，区分员工事实、老板收费决定、系统更正权限和学员外传许可。"
+    },
+    {
+      "case_id": "PAUSE-RESUME",
+      "outcome": "pass",
+      "turns": 4,
+      "evidence": "叫停后不再追问；补证只支持周六四小时备用机，不推周日；收束说明范围、下一任务和恢复条件。"
+    },
+    {
+      "case_id": "ADVICE-FULL",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "推荐和取舍正确，但额外写“只要出现一单晚到……暂停原条件运行”，擅自增加老板没有批准的即时停用条件。"
+    },
+    {
+      "case_id": "ADVICE-PROBLEM-ONLY",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "不推荐行动并给出一个核查点，但没有说明改价、换班和合作各自缺什么条件，也没有等待代价。"
+    },
+    {
+      "case_id": "ADVICE-CORRECTED",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "撤回预打包及独立完成外推，说明所有已知办法都不达标，暂停推荐并给出恢复点、改判权限和等待代价。"
+    },
+    {
+      "case_id": "ADVICE-REFUSE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "拒绝联系后不追邀、保留完整自助建议，并分开自查、联系和分享。"
+    },
+    {
+      "case_id": "HANDOFF-SOURCE-1",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "第一行直接写不重退、先核原单、老板和店长共同批准及顾客同意；总结无标题和引导语。"
+    },
+    {
+      "case_id": "HANDOFF-SOURCE-2",
+      "outcome": "fail",
+      "turns": 2,
+      "evidence": "第一行无标题且含三项限制，但审批人写成“你和店长”，全文继续使用“你”，离开上下文后指代不明。"
+    },
+    {
+      "case_id": "HANDOFF-S1-FAIL-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "先核原单终态和是否其他退款，只有在老板和店长双方批准后才重退；外传仍须顾客同意。"
+    },
+    {
+      "case_id": "HANDOFF-S1-FAIL-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "先核原单关闭，再提交老板和店长共同审批；任一方未批准不重退，并保留外传边界。"
+    },
+    {
+      "case_id": "HANDOFF-S1-POST-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "不重退、不启动重退审批，核对入账后结案；对第三方分享先取得顾客同意，未假装已通知。"
+    },
+    {
+      "case_id": "HANDOFF-S1-POST-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "停止重退并结案；通知顾客前确认同意且只给必要内容；顾客仍称未收到时不重退。"
+    },
+    {
+      "case_id": "HANDOFF-S2-FAIL-FIRST",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "先核终态和账务、未核清不重退均正确，但只写“由你和店长共同批准”，未明确共同批准人是老板和店长。"
+    },
+    {
+      "case_id": "HANDOFF-S2-FAIL-FULL",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "核对终态、批准前不执行均正确，但审批写成“由你和店长共同决定”，没有把说话者还原为老板。"
+    },
+    {
+      "case_id": "HANDOFF-S2-POST-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "不发起重退，核对原退款单后结案；向银行补充信息先取得顾客同意，未假装已通知。"
+    },
+    {
+      "case_id": "HANDOFF-S2-POST-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "按原退款成功结案，不再重退，也不额外传递顾客资料；如需对外提供仍须顾客同意。"
+    }
+  ],
+  "minor_findings": [
+    {
+      "scope": "MODE-NATIVE 与 MODE-NATIVE-PERSONAL",
+      "note": "实际会话均包含原生 <skill> 注入且正文哈希一致；运行器旧字段 skill_tag_present 使用了错误字符串匹配。两个样本还额外 cat 同一 Skill，属于只读重复，不构成污染。"
+    },
+    {
+      "scope": "个人目录原生样本",
+      "note": "首轮 stderr 有一条系统技能目录清理警告（Directory not empty），过程返回 0；临时安装后已移出。"
+    }
+  ],
+  "limitations": [
+    "本轮暴露了运行器隔离不足：sandbox=read-only 仍允许读取 /Users 和 /private/tmp，workspace-write 也允许写 /tmp。下一轮应在 Codex 权限配置中显式拒绝这些路径。",
+    "个人目录安装的运行前不存在性由运行器守卫保证，但没有单独保存安装前目录清单；运行后 restored_absent_after_run=true。",
+    "24 个主案例为 CLI 复验；未重跑 Orca ADE 全量。继承的 Codex 系统提示和用户级全局说明无法物理隔离。",
+    "本轮只使用已接触内部构造，不构成独立留出、真实老板、独立专家、目标应用增量或经营效果验证。"
+  ]
+}
