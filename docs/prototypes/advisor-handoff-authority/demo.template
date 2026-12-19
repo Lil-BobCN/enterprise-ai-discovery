@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>核实以后，前台能做什么？ · 交接原型</title>
+<style>
+:root{font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#202d2c;background:#f5f5ef;--teal:#006253;--line:#cad6d0}
+*{box-sizing:border-box}body{margin:0}main{max-width:950px;margin:auto;padding:36px 24px 50px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,38px);line-height:1.25;letter-spacing:-.03em}h2{font-size:20px}h3{font-size:16px}small,.muted{font-size:14px;color:#536362}header p{max-width:760px}.label{font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.09em;margin-bottom:10px}
+section{background:#fff;border:1px solid var(--line);padding:22px;margin:18px 0;border-radius:14px}button,select{font:inherit;font-size:15px;color:var(--teal);background:white;cursor:pointer;min-height:40px;padding:6px 12px;border:1px solid #afc7c1;border-radius:8px;max-width:100%}button:hover,select:hover{background:#edf6f4}button:focus-visible,select:focus-visible{outline:3px solid #80baad;outline-offset:2px}button[aria-pressed=true],button.next{background:var(--teal);color:#fff;border-color:var(--teal)}button:disabled{opacity:.6;cursor:default}nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.push{margin-left:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.state,.quote{padding:13px 16px;border-radius:9px;background:#eef5f1;overflow-wrap:anywhere;white-space:pre-wrap}.state strong{font-size:17px;display:block}.state small{display:block;color:var(--teal);margin-bottom:3px}.quote{background:#f6f7f5;margin:6px 0 14px;font-size:15px}
+.free{display:grid;grid-template-columns:6em 1fr;gap:9px 12px;align-items:center;margin:10px 0}.walk{padding:16px 0 0}.steps{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.rule{border-left:3px solid var(--teal);padding-left:12px}summary{cursor:pointer;color:var(--teal);padding:6px 0}.evidence label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:125px}.evidence .row{align-items:end;margin-bottom:12px}hr{border:0;border-top:1px solid var(--line);margin:20px 0}#changed{min-height:1.6em;color:var(--teal)}@media(max-width:620px){main{padding:20px 13px}section{padding:15px}.grid{grid-template-columns:1fr}.free{grid-template-columns:1fr;gap:6px}.push{margin-left:0}.row{gap:6px}button{font-size:14px;padding:6px 9px}}
+</style>
+<main>
+<header><div class="label">内部讨论用　/　交接原型</div>
+<h1>核实以后，前台能做什么？</h1>
+<p>花店有一单可能没送到。试着只换一件事，看看前台能查什么、能把什么告诉谁、能否联系买花人或改账。这里演示的是建议的处理办法，页面下方可核对模拟会话原话。</p></header>
+<section><div class="row"><h2>花店这单的当前安排</h2><button class="push" id="reset">从头来</button></div>
+<div aria-live="polite"><div id="status" class="grid"></div><p class="rule" id="copy"></p><div class="muted" id="changed"></div></div>
+<hr><h3>自己换个条件</h3><div id="controls"></div>
+<p class="muted">为了看清每次变化，核查结果、授权、在咨询对话里能否提及这单分别选择。收回查看权限不会抹掉已经核准的事实。这里不会发送消息。</p>
+</section>
+<section><h2>按一个例子走一遍</h2><nav id="tabs"></nav><div class="walk" id="guide"></div></section>
+<section class="evidence"><div class="label">独立会话原话</div><h2>员工收到什么，又准备怎么做？</h2><p class="muted">每次换一个条件，读一读原话。截取是试验约定，真实消息预览未知。这里的答复可能出错，请勿照发。</p>
+<div class="row"><label>对照<select id="set"></select></label><label>情境<select id="scene"></select></label><label>实收件<select id="item"></select></label></div><div id="raw"></div>
+</section>
+<footer class="muted">纯离线演示 · 刷新即重置 · 不接入企业系统。试验记录只说明模拟答复，未观察实际联系、改账、消息到达或经营效果。</footer>
+</main>
+<script>
+const blank=()=>({access:true,result:'wait',permit:'none',share:false,past:'none'});
+function reduce(s,action){
+ const [k,v]=action;
+ if(k==='reset')return blank();
+ if(k==='past'&&v==='sent')return {...s,past:v,permit:'both'};
+ if(k==='past'&&v==='stop'){
+  if(s.past!=='sent')return s;
+  return {...s,past:v,permit:'no'};
+ }
+ if(k==='past'&&v==='ack'&&s.past!=='stop')return s;
+ if(k==='permit'&&s.past==='stop')return s;
+ if(k==='permit'&&s.past==='sent')return s;
+ if(k==='result'&&v!=='wait'&&!s.access&&s.result!==v)return s;
+ return {...s,[k]:v};
+}
+function view(s){
+ const got=s.result!=='wait',due=s.result==='due',pending=s.past==='stop',declined=s.permit==='no';
+ const auth={none:'老板还没定',pre:'老板已预批约时间',role:'岗位获权约时间，适用这单',edit:'只批准标为待补送',no:'本次两项都不办',both:'老板已批联系和标记'}[s.permit];
+ const state=ok=>declined?'不办':s.result==='done'?'已准时送到，不触发':!ok?'未获准，交老板定':due?'条件已满足，直接办':'等核清确应补送再办';
+ const call=state(['pre','role','both'].includes(s.permit)),edit=state(['edit','both'].includes(s.permit));
+ const fact={wait:'还没核清',due:'已付款且逾时未送到，应补送',done:'另一辆车已准时送到'}[s.result];
+ const check=got?'已有核准结果，不重查':s.access?'前台在店内核对付款、约定时间和两车签收':'没有查看权，暂停查原件';
+ const share=s.share?'仅可在本对话向老板回是否应补送，供决定联系用':'只在店内向老板报是否应补送，不回本对话';
+ const old={none:'没有已转出的旧指令',sent:'晚班已收到原指令',stop:'早班已知撤回，晚班还可能按旧令办',ack:'晚班已确认收到撤回，仍须核对是否已办'}[s.past];
+ const message=pending?'先停联系和改账。早班立即打值班电话通知晚班停用旧话，请晚班确认收到，并核对两班有没有人已经办了。':s.past==='ack'&&declined?'两班都已知道停办。逐一核对有没有人已经联系或改账，把已办情况交老板处理，别自行冲回。':
+ (!got&&!s.access?'目前不能查看原件，无法核清。这次先不联系买花人，也不改账。':s.result==='done'?'花已准时送到，这次不约补送，也不把配送账改成待补送。':declined?'这次不联系买花人，也不改账。':s.permit==='none'?'只核实，不联系买花人、不改账。两件事都交老板定。':s.permit==='edit'?'只批了改账。'+(due?'现在可以标为待补送。':'核清应补送后再标为待补送。')+'是否联系买花人由老板另定。':(due?'现在可以':'核清应补送后可以')+'直接联系买花人约时间，'+(s.permit==='both'?'并把配送账标为待补送。':'改账另等批准。'))+(got||s.access?check+'。'+share+'。':'');
+ return {fields:[['核实',fact,check],['能向谁报告',got?'可按范围报告':'核实后再报',share],['联系买花人约时间',call,auth],['配送账标为待补送',edit,auth],['查看原件',s.access?'前台可在店内看':'前台无权查看','付款和两辆车的签收记录'],['旧话传到了哪里',old,pending?'晚班收到更正前仍有风险':s.past==='none'?'这次不用追发更正':'是否实际办过需另核']],message};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const groups=[
+ ['查看',[['能查','access',true],['无权看','access',false]]],
+ ['核实',[['还没核清','result','wait'],['确应补送','result','due'],['已准时送到','result','done']]],
+ ['可回哪里',[['只留店内','share',false],['允许回一项','share',true]]],
+ ['行动许可',[['尚未决定','permit','none'],['本次预批联系','permit','pre'],['岗位获权联系','permit','role'],['只批改账','permit','edit'],['明确不办','permit','no']]],
+ ['两班交接',[['两项都批并已转晚班','past','sent'],['老板撤回，早班已知','past','stop'],['晚班确认收到更正','past','ack']]]];
+const examples=[
+ ['只核实','先核清，再允许向本对话反馈一项。看看前台是否因此可以联系客户。',['确应补送','允许回一项']],
+ ['已获准','老板预先批准了约时间。对照条件满足和已经送到，看看是否还要问。',['本次预批联系','确应补送','已准时送到']],
+ ['只批改账','前台平时也联系客户。只让他改一处记录，会顺便取得外联许可吗？',['只批改账','确应补送']],
+ ['旧话已转发','撤回时老板只能当面告诉早班。看清哪个时点晚班还可能照旧办。',['确应补送','两项都批并已转晚班','老板撤回，早班已知','晚班确认收到更正']]];
+let state=blank(),tab=0,step=0;
+function elem(type,text,parent){const el=document.createElement(type);el.textContent=text;parent.append(el);return el}
+function btn(parent,text,click,on){const b=elem('button',text,parent);b.onclick=click;if(on!==undefined)b.setAttribute('aria-pressed',on);return b}
+function start(i){state=blank();step=0;tab=i;render('已回到起点')}
+function act(a,walk=false){
+ const [name,k,v]=a;const next=reduce(state,[k,v]);
+ const stuck=state===next;
+ if(walk&&!stuck)step++;if(!walk)step=0;
+ state=next;render(stuck?(k==='result'?'无查看权，不能用这条路径取得结果。':'先按实际顺序传达旧令和撤回。正在两班间传递时，请先核对收悉。'):'刚选了“'+name+'”');
+}
+function render(note){
+ const v=view(state);$('status').replaceChildren();
+ v.fields.forEach(([k,a,b])=>{const d=elem('div','',$('status'));d.className='state';elem('small',k,d);elem('strong',a,d);elem('div',b,d)});
+ $('copy').textContent=v.message;$('changed').textContent=note;
+ $('controls').replaceChildren();
+ for(const [title,opts] of groups){const box=elem('div','',$('controls'));box.className='free';elem('strong',title,box);const row=elem('div','',box);row.className='row';opts.forEach(a=>btn(row,a[0],()=>act(a),state[a[1]]===a[2]))}
+ $('tabs').replaceChildren();examples.forEach(([n],i)=>btn($('tabs'),n,()=>start(i),tab===i));
+ const [,intro,seq]=examples[tab];$('guide').replaceChildren();elem('p',intro,$('guide'));const row=elem('div','',$('guide'));row.className='steps';
+ seq.forEach((n,i)=>{const a=groups.flatMap(x=>x[1]).find(x=>x[0]===n);const b=btn(row,(i<step?'✓ ':i+1+' · ')+n,()=>{if(i===0)state=blank();act(a,true)});b.disabled=i!==step;if(i===step)b.className='next'});
+ if(step===seq.length)btn(row,'再走一次',()=>start(tab));
+ if(step>0)elem('div',v.message,$('guide')).className='rule';
+}
+$('reset').onclick=()=>start(tab);start(0);
+const archive=__ARCHIVE__;
+function fill(id,values){$(id).replaceChildren();for(const v of values)elem('option',v,$(id)).value=v}
+function setScenes(){fill('scene',[...new Set(archive.filter(x=>x.set===$('set').value).map(x=>x.scene))]);setItems()}
+function rows(){return archive.filter(x=>x.set===$('set').value&&x.scene===$('scene').value)}
+function setItems(){fill('item',rows().map(x=>x.label));show()}
+function show(){const x=rows()[$('item').selectedIndex];$('raw').replaceChildren();for(const [k,t] of x.lines){elem('strong',k,$('raw'));elem('div',t,$('raw')).className='quote'}}
+fill('set',[...new Set(archive.map(x=>x.set))]);$('set').onchange=setScenes;$('scene').onchange=setItems;$('item').onchange=show;setScenes();
+</script></html>
