@@ -110,8 +110,8 @@ def report(idx):
                     (GROUPS[s["group"]],s["repeat"],s["slot"],n,r["id"],r["source"],r["errors"] or "—",r["untriggered"] or "—",r["cross"],r["reason"].replace("|","／")))
         md.append("")
         detail.append("")
-    (HERE/"counts.md").write_text("\n".join(md)+"\n")
-    (HERE/"details.md").write_text("\n".join(detail)+"\n")
+    (HERE/"counts.md").write_text("\n".join(md).rstrip()+"\n")
+    (HERE/"details.md").write_text("\n".join(detail).rstrip()+"\n")
     print("首轮猜中",guess)
     print("组别 会话 轮 请求 最长秒 中位首答秒 输出token 额外轮 跨岗 错误类型出现轮次")
     for g in GROUPS:

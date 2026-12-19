@@ -24,7 +24,7 @@ def pairs():
                 if set(cells)=={"— —"}:continue
                 lines.append(f"| {n} · {NAMES[k]} | "+" | ".join(cells)+" |")
         headings+=(lines or ["| 全部触发项 | — — | — — | — — | — — | — — |"])+[""]
-    (HERE/"pairs.md").write_text("\n".join(headings)+"\n")
+    (HERE/"pairs.md").write_text("\n".join(headings).rstrip()+"\n")
 
 def tech():
     data=read("loads.json")
