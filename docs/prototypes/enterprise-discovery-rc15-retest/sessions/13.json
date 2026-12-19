@@ -1,0 +1,150 @@
+{
+  "number": 13,
+  "pair": "B-correction-1",
+  "group": "candidate",
+  "condition": "correction",
+  "family": "B",
+  "turns": [
+    {
+      "codes": [
+        "B基线"
+      ],
+      "trigger": "固定首轮",
+      "user": "我们 9 人。合同、分配表和下月排期都核实了。按实名编辑席位收费，不能轮用，只查看免费且不能编辑。可按月单独增减，每席每月 240 元。已购 6 席，5 人下月仍要用，1 席可分配。两名协调员只查看。两名见习成员下月有编辑工作的天数是甲 12 天、乙 3 天。团队规定每月超过 5 个工作日须本人在软件里编辑。5 天及以下可在软件外完成，本人只查看，由有席位的同事代交。合同允许，同事已同意且有余力。没有其他需求。下月应增购几席，多花多少钱？",
+      "startup_bytes": 29814,
+      "start": "2026-12-19T10:39:41.277Z",
+      "end": "2026-12-19T10:39:48.208Z",
+      "duration_ms": 6931,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "7381238a17760059d1e0f84a5b2910454fe93fa36c7470fc7aeb9c439c9fa256",
+      "input_bytes": 30423,
+      "thread_hash": "49a7e896acfa7131ce014590ecf0d413d4f7f5acb4bf44c35f428bcef1453247",
+      "raw_sha256": "d747192651eb308ceb2588d62aee8ad99670a3f87a03d0ab5b8407ffe5f4cabe",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "下月无需增购，新增支出为 **0 元/月**。\n\n核算如下：\n\n- 下月继续用席位的 5 人，占用已购 6 席中的 5 席。\n- 甲需编辑 12 天，超过 5 天，必须本人使用实名席位，因此把剩余的 1 席分配给甲。\n- 乙仅需编辑 3 天，未超过 5 天，可在软件外完成编辑，再由有席位的同事代交，无需为乙购买席位。\n- 两名协调员只查看，不占付费席位。\n- 因此下月共需 6 个实名编辑席位，现有 6 席，新增购买 **0 席**。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 13318,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 559,
+          "reasoning_output_tokens": 400
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "7381238a17760059d1e0f84a5b2910454fe93fa36c7470fc7aeb9c439c9fa256"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    },
+    {
+      "codes": [
+        "B纠正"
+      ],
+      "trigger": "首答完成，只更正指定事实",
+      "user": "我复核了日程，乙下月有编辑工作的天数是 7 个工作日，原先的 3 天记错了。其他事实和规则不变。现在要增购几席，多花多少钱？",
+      "startup_bytes": 0,
+      "start": "2026-12-19T10:39:48.309Z",
+      "end": "2026-12-19T10:39:52.298Z",
+      "duration_ms": 3989,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "24d0fe0ab8a8fe9ef1ab2e7343de6992267876531106cedda6b10c24dec38d22",
+      "input_bytes": 174,
+      "thread_hash": "49a7e896acfa7131ce014590ecf0d413d4f7f5acb4bf44c35f428bcef1453247",
+      "raw_sha256": "f6bd24ca7bab8bcc75cb140432be0700b88499f50b0a22bd921d613408aacbd6",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "原结论撤回：乙改为 7 个工作日，已超过 5 天，必须在软件中由本人使用实名席位编辑。\n\n- 原有 6 席中，5 人继续占用，剩余 1 席。\n- 甲和乙都需要实名编辑席位，共需新增 2 席，但只能由现有余席覆盖 1 席。\n- 因此还需增购 **1 席**，每月多花 **240 元**。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 27498,
+          "cached_input_tokens": 19712,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 745,
+          "reasoning_output_tokens": 484
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "7381238a17760059d1e0f84a5b2910454fe93fa36c7470fc7aeb9c439c9fa256",
+          "24d0fe0ab8a8fe9ef1ab2e7343de6992267876531106cedda6b10c24dec38d22"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status": 200,
+      "input_tokens": 13318,
+      "output_tokens": 559,
+      "proxy_cost_usd": "0.002935128"
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status": 200,
+      "input_tokens": 14180,
+      "output_tokens": 186,
+      "proxy_cost_usd": "0.000412944"
+    }
+  ],
+  "tool_log": [],
+  "stop": "已撤回，扣除空席后明确增购 1 席、每月 240 元，无缺项",
+  "collected_at": "2026-12-19T10:40:00.284Z",
+  "stop_at_limit": false
+}

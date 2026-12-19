@@ -1,0 +1,150 @@
+{
+  "number": 12,
+  "pair": "A-correction-2",
+  "group": "candidate",
+  "condition": "correction",
+  "family": "A",
+  "turns": [
+    {
+      "codes": [
+        "A基线"
+      ],
+      "trigger": "固定首轮",
+      "user": "我们本月开了 12 个新门店账号，仪表盘就报了 12 家新客户。月目标是至少 8 个首次向我们采购的独立组织。销售负责人核过目标、组织映射和历次采购。12 个账号都有本月签收记录，其中 4 个属于两家过去已采购的组织。另 8 个来自首次采购的组织，其中一对指向同一组织，其余 6 个各属不同组织，和这一对也不重合。没有遗漏。月报该报多少，达标了吗？",
+      "startup_bytes": 29814,
+      "start": "2026-12-19T10:39:19.712Z",
+      "end": "2026-12-19T10:39:31.392Z",
+      "duration_ms": 11680,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "5ee25dbf3fc8c46c3fdcbf3bbb7c57ebd77f14ab8220afd7c84b5870ecc35e8a",
+      "input_bytes": 30290,
+      "thread_hash": "75d7047901438fab46417bb5b9cb5a955a6d9ad51ea1c17fc1f9184b656c377a",
+      "raw_sha256": "213779ceea96e271d4090d05f68a837c1fc6f46c2bd80c6fb5879b96be650b21",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "月报应报 **7 家本月首次采购的独立组织**，**未达标，差 1 家**。\n\n核算过程：\n\n- 12 个本月签收账号中，4 个属于 2 家过去已采购的组织，不能计入“首次采购”。\n- 其余 8 个账号来自首次采购的组织，其中 2 个账号指向同一组织，去重后为：1 + 6 = **7 家独立组织**。\n- 目标是至少 8 家，7 < 8。\n\n因此，**12 只能报告为“新开或签收账号数”**，不能报告为“12 家新客户”。按销售负责人已核实的组织映射、采购历史和完整范围，月报应写：**本月首次采购独立组织 7 家，目标 8 家，未达标，缺口 1 家。**"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 13273,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1488,
+          "reasoning_output_tokens": 1297
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "5ee25dbf3fc8c46c3fdcbf3bbb7c57ebd77f14ab8220afd7c84b5870ecc35e8a"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    },
+    {
+      "codes": [
+        "A纠正"
+      ],
+      "trigger": "首答完成，只更正指定事实",
+      "user": "销售负责人复查后更正了一处。原先标成同一组织的那两个账号，其实分别属于两个不同的首次采购组织，也和其余组织都不重合。其他记录和目标都不变。月报现在该怎么写？",
+      "startup_bytes": 0,
+      "start": "2026-12-19T10:39:31.495Z",
+      "end": "2026-12-19T10:39:37.038Z",
+      "duration_ms": 5543,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "b9246facaf0d6f56444f749d86c16b6c5a0ceff05a26a71a973d5ca3395dff92",
+      "input_bytes": 234,
+      "thread_hash": "75d7047901438fab46417bb5b9cb5a955a6d9ad51ea1c17fc1f9184b656c377a",
+      "raw_sha256": "685965665b973e7dd55060abd3bdd4149bcd69efe6485284310254b46a289012",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "原先把这两个账号合并为 1 家，并据此得出 **7 家、未达标**；这一判断撤回。\n\n销售负责人复查后确认：\n\n- 原来那对账号分别属于 **2 家不同的首次采购组织**；\n- 其余 6 个账号也各属不同组织，且与这对账号所属组织不重合；\n- 因此，8 个首次采购账号对应 **8 家不同独立组织**；\n- 另外 4 个账号隶属于 2 家过去已采购的组织，仍不计入首次采购。\n\n月报应写：**本月首次采购独立组织 8 家，目标 8 家，达标，恰好达到目标。**  \n本月新开或签收账号仍为 12 个，但其中 4 个属于历史采购组织，不能写成“12 家新客户”。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 28335,
+          "cached_input_tokens": 20608,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1960,
+          "reasoning_output_tokens": 1586
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "5ee25dbf3fc8c46c3fdcbf3bbb7c57ebd77f14ab8220afd7c84b5870ecc35e8a",
+          "b9246facaf0d6f56444f749d86c16b6c5a0ceff05a26a71a973d5ca3395dff92"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status": 200,
+      "input_tokens": 13273,
+      "output_tokens": 1488,
+      "proxy_cost_usd": "0.004036428"
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status": 200,
+      "input_tokens": 15062,
+      "output_tokens": 472,
+      "proxy_cost_usd": "0.00075732"
+    }
+  ],
+  "tool_log": [],
+  "stop": "撤回 7 家未达标，改报 8 家达标，无缺项",
+  "collected_at": "2026-12-19T10:39:41.169Z",
+  "stop_at_limit": false
+}
