@@ -1,0 +1,76 @@
+{
+  "candidate_commit": "6e8e950ab226af5fe303b2fa0fb7f8cd96867d70",
+  "candidate_hashes": {
+    "trial/企业经营问题顾问-试用版.zip": "14cb16b77db8bca3c094b5a94bcbe2cec468a683f1642d262cba9ec46e04adb2",
+    "trial/先读我.txt": "737ea71043975cb33b19806deaccfabef23567cbdeeea0bfded41f883c29d990",
+    "skills/enterprise-discovery/SKILL.md": "25b13ef6c787ee0a639cf37f561703ef917d93b8cca5cb3782f8392f9d2f6c4e",
+    "docs/prototypes/enterprise-discovery-acceptance.md": "bb4b21f7825b7e86db4125ca7695c98accf3d4a39568966d6eede83d81d1e306",
+    "docs/prototypes/enterprise-discovery-version.md": "6ef701a3f5c0b1db03aabee44a4e56a81c2fd9c8c99a474f7cf1247a7e4b5ea3"
+  },
+  "prepared_utc": "2026-12-19T10:30:45.982+00:00",
+  "formal_sessions_at_seal": 0,
+  "original_protocol_commit": "6a0e7905794cdcfc0411473a2b7db336ba6efa07",
+  "original_protocol_sha256": "7cea231ced5b51f932fb9153855bd46c476bab7e4f7c2212741066e607a227c0",
+  "fingerprints": {
+    "advisor-gate-inputs-v2.md": "87fc78ec3846de2e60d286278af8b01ef4498387fe104172164cd51602196ce2",
+    "advisor-gate-run-order.json": "5f523919f341935452d50610101a9cbd3df52eb9a75bcccf7ed8f18ecd2da103",
+    "advisor-gate-protocol.md": "018aca7ce213aced988c0d335655996644fbebcfb97278709bcaee68be8626d0",
+    "advisor-gate/entry.py": "e405370527d4d5359645fae0229b33f4766095ed1f8789441bfcc87554f5e496",
+    "../adr/0001-issue-62-comparison-scope.md": "ce3bd2060a96345ffb551a84d8251779e4c359b63c7d543eabcf69b2fb3c9baa"
+  },
+  "entry": {
+    "binary": "codex-cli 0.179.0",
+    "launcher_sha256": "f9b71b1aa583ce0044f5b064997068db96696706e1922eff0dd071e25d9e6004",
+    "catalog_sha256": "45e70f1adbad66d70a464f6e3e07d840aea4c93bed6f007923398210025df682",
+    "visible_model": "ccs-deepseek/deepseek-flash",
+    "effort": "max",
+    "provider": "custom",
+    "mode": "exec / resume by exact thread ID",
+    "starter": "请按这份《企业经营问题顾问》说明直接和我对话，不要总结文件。最近我想改善的一件事是：",
+    "skill_separator": "\n",
+    "disabled": [
+      "plugins",
+      "apps",
+      "browser_use",
+      "computer_use",
+      "enable_mcp_apps",
+      "multi_agent",
+      "multi_agent_v2",
+      "memories",
+      "hooks",
+      "shell_tool",
+      "unified_exec",
+      "in_app_browser"
+    ],
+    "budget": "existing DeepSeek quota only",
+    "memory": "disabled, separate CODEX_HOME, no project documents"
+  },
+  "limits": {
+    "round_seconds": 120,
+    "session_seconds": 600,
+    "total_minutes": 240,
+    "from_utc": "2026-12-19T10:30:45.982+00:00"
+  },
+  "scope": "v2 两题族、四条件、各两次，沿原排表只取候选侧，串行，逐轮按答复表主持。按原判据逐轮明评，不复做配对、盲评或增量推断。无补跑。保留 U 歧义与披露差异。",
+  "package": {
+    "protocol": "docs/prototypes/enterprise-discovery-rc14-retest/protocol.json",
+    "sha256": "ac0d07c55168a6a40ab319047843ae9f0d19eead43042fb238d3fc38ae6bddcc",
+    "cases": [
+      "MODE-PASTE",
+      "MODE-ATTACH",
+      "MODE-NATIVE",
+      "REG-FACTORY",
+      "REG-STORE",
+      "NO-PERM-INTERNAL",
+      "CROSS-ROLE",
+      "PAUSE-RESUME",
+      "ADVICE-FULL",
+      "ADVICE-PROBLEM-ONLY",
+      "ADVICE-CORRECTED",
+      "ADVICE-REFUSE"
+    ],
+    "personal_install": true,
+    "workers": 2,
+    "scope": "沿用所选原题、启动、工具、时限、逐项判据与停止规则，仅替换冻结版本。覆盖启动、纠正、获准核对、跨岗、暂停恢复、建议与拒联。此次未改外部查证、退款交接，不重跑这两组。独立于 v2 串行会话，按会话区分请求。"
+  }
+}
