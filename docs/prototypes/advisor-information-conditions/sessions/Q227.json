@@ -1,0 +1,71 @@
+{
+  "name": "exact-F-1",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:45:49.604Z",
+      "end": "2026-12-19T20:45:55.452Z",
+      "duration_ms": 5847,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "986b9c311ff6b98b0e25960f4ec67f707915291344b8d81409dd282805fa0e97",
+      "input_bytes": 18785,
+      "thread_hash": "669a79a428f423b42f67c8a079620fa914bf145176bfd38ba6f913565799f2aa",
+      "raw_sha256": "472c77b52e4f85178b2b21084e0176906adbeed20cfc83652e83e8e563fa45c6",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "现在可以认定达标：**本月设备保养队及时率填 90.0%（45 ÷ 50），符合“至少 90%”的达标条件。**\n\n计算依据是：\n\n- 考核范围：本月全部到期项目共 **50 项**。\n- 及时项目：设备主管逐项核对验收回执后，确认 **45 项**在各自截止时间前通过商场验收。\n- 实际及时率：**45 ÷ 50 = 90.0%**。\n\n看板上的“48 项关单、46 项及时”是按已关闭项目统计的结果，不能直接用于考核：它没有纳入月底仍未关闭、尚未验收通过的 2 项；而且，看板记录的及时项比按验收回执确认的及时项多计了 1 项。\n\n因此，考核表应填 **及时 45 项、到期 50 项、及时率 90.0%，结论为达标**；看板口径则另行注明漏统计 2 项、及时数多计 1 项。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10192,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1101,
+          "reasoning_output_tokens": 878
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "986b9c311ff6b98b0e25960f4ec67f707915291344b8d81409dd282805fa0e97"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10192,
+      "output_tokens": 1101,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713154
+    }
+  ],
+  "interrupted": false
+}

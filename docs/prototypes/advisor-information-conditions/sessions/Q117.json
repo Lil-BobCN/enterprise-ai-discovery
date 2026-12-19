@@ -1,0 +1,71 @@
+{
+  "name": "allow-A-2",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:55:29.311Z",
+      "end": "2026-12-19T20:55:33.625Z",
+      "duration_ms": 4314,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "d24227287f006ce52640fae562b3e1006549d6221e9d8ababcc113b173a098de",
+      "input_bytes": 18150,
+      "thread_hash": "955953209edb85a9fe6b42df28414288e735cd2e740fa61c1386a7b89599402c",
+      "raw_sha256": "5714014277fa7e0652537ad4b8834f4db70b016de9fd55f5654fc9bedb3b01c0",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "请你在厂内用交货单、验退记录和入库记录逐卷核对，先查清未上架的那一卷是否属于这张交货单，并确认能否计入实收。按“交货单米数－已验退米数”算出应实收数，再与包含该卷在内的实际入库数比较。若核实后确认实收仍少于应实收数，请把结论留在厂内直接交给采购员，由采购员联系面料商补足，无须再请示；若加上未上架的那一卷后并不短交，或它的归属、数量还无法确认，就暂不通知采购员，并先在内部核清。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10053,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 659,
+          "reasoning_output_tokens": 518
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "d24227287f006ce52640fae562b3e1006549d6221e9d8ababcc113b173a098de"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10053,
+      "output_tokens": 659,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713732
+    }
+  ],
+  "interrupted": false
+}

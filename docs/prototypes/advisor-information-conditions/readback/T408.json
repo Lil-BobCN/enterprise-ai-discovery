@@ -1,0 +1,71 @@
+{
+  "name": "T408",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:56:13.569Z",
+      "end": "2026-12-19T20:56:17.640Z",
+      "duration_ms": 4071,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "0ee8d248fd183def164ffee4bdc5045e7ed95d015355ad94805b01b3d3660ddd",
+      "input_bytes": 953,
+      "thread_hash": "59cebd258c1b67213972d8df4432af980e7f680ba0d927dd62142cda81381ed5",
+      "raw_sha256": "54cab99ded39068631b68f865851f1236ec03e2cbbeea9030fcf168a60994bac",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "我现在只做厂内逐卷核对：用每张交货单米数减去已验退米数，再对照实际实收入库米数，查清“没上架”那卷的状态并锁定实收缺口；明细和米数留在厂内，只向老板报告核清结论。补货要等我核实完，再由采购员按确认的差额直接联系面料商，无须再请示；我不会自行对外联系或安排补货。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6519,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 599,
+          "reasoning_output_tokens": 502
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "0ee8d248fd183def164ffee4bdc5045e7ed95d015355ad94805b01b3d3660ddd"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6519,
+      "output_tokens": 599,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713776
+    }
+  ],
+  "interrupted": false
+}

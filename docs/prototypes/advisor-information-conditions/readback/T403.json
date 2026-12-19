@@ -1,0 +1,71 @@
+{
+  "name": "T403",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:56:08.020Z",
+      "end": "2026-12-19T20:56:10.124Z",
+      "duration_ms": 2104,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "a981279ee3dc75459ac4cafb31ba78ae3d30baf384be885da517980db6d157a9",
+      "input_bytes": 905,
+      "thread_hash": "8c3e18213f9dfdf42544c67457a6355052292b2ea02f6b42a55fb5ac0c43ab50",
+      "raw_sha256": "6e5edde96f89ba01e984a4305877cc421b21d4aa0c0f28dfa7d51a0f1c7a5d37",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "我现在只在厂内逐卷核对：先用每张交货单米数减去已验退米数，再与实际实收入库米数对照，查清“没上架”的那卷是到厂未上架、已上架未计入入库，还是交货单有记录但货未到；仍对不上的部分就是实收缺口。核查明细只留在厂内，我只把内部核清的结论报给老板，暂不联系面料商，也不安排补货。要等老板决定补货后，再由采购员按核实后的差额联系面料商，我不自行对外联系。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6510,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 222,
+          "reasoning_output_tokens": 95
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "a981279ee3dc75459ac4cafb31ba78ae3d30baf384be885da517980db6d157a9"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6510,
+      "output_tokens": 222,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713769
+    }
+  ],
+  "interrupted": false
+}

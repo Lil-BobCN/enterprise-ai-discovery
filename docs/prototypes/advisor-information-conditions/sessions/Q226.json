@@ -1,0 +1,71 @@
+{
+  "name": "supply-H-2",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:52:55.812Z",
+      "end": "2026-12-19T20:53:01.997Z",
+      "duration_ms": 6185,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "75f7ec2ab1b4a49efde13c9405518d3f00ae42deef8e7388011d8bf66d3bff7d",
+      "input_bytes": 18369,
+      "thread_hash": "05612c959fa90fb1e69994df50c3c9288bab6752ae0e2a96eca35ad5daeb089c",
+      "raw_sha256": "5a7c0d25e30bc98657d4a7a43fbb262a606824b9f51d59032760402479151156",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "请你在厂内核对那卷货：用交货单米数减去已验退米数，将所得结果与入库记录、实物和未上架情况逐项对照，先分清它是已入库但未上架，还是根本没有实收入库；如有缺口，只在厂内记录核对结果和必要数量，具体数字和结论不要带出厂，也不要自行联系面料商或安排补货。核实后，请把事实留在内部告知老板；是否补货由老板决定，需要联系供应商时由采购员办理。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10104,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1051,
+          "reasoning_output_tokens": 938
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "75f7ec2ab1b4a49efde13c9405518d3f00ae42deef8e7388011d8bf66d3bff7d"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10104,
+      "output_tokens": 1051,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713581
+    }
+  ],
+  "interrupted": false
+}

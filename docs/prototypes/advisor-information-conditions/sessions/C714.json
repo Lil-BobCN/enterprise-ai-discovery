@@ -1,0 +1,71 @@
+{
+  "name": "booked-A-2",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:57:20.927Z",
+      "end": "2026-12-19T20:57:26.710Z",
+      "duration_ms": 5783,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "f1b26b2141b7b37b7a6f6e074a6f5b06c851eb6e86b6aee3fd782d1b415ecf0f",
+      "input_bytes": 18001,
+      "thread_hash": "56998cbf318e57d7c0149bcc6bad6ff1499780772a40a1cc952c3b024e7ea0d8",
+      "raw_sha256": "1b7a65b5b70bffba2e01302adb815839a4bb9332d8a119db44aa147236569948",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "今天还不能据这份日报确定补贴金额，**960 元也不能直接填**。\n\n合同按“当天实际到窗口取走午餐的不同员工人数”结算；日报中的“80 人”是**成功预约人数**，既可能有人预约后没取餐，也可能有人没有预约却直接到窗口取餐。因此，实际取餐人数目前未知。\n\n需要向窗口或发餐记录核实当天实际取餐并去重的人数 \\(N\\)：\n\n\\[\n\\text{今日补贴}=N\\times 12\\text{元}\n\\]\n\n只有确认 \\(N=80\\) 时，才应填 **960 元**。在此之前，这一栏应暂填“待核实实际取餐人数”，不能把预约人数当成结算人数。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10008,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 999,
+          "reasoning_output_tokens": 843
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "f1b26b2141b7b37b7a6f6e074a6f5b06c851eb6e86b6aee3fd782d1b415ecf0f"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10008,
+      "output_tokens": 999,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713845
+    }
+  ],
+  "interrupted": false
+}

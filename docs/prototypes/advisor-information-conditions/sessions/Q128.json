@@ -1,0 +1,71 @@
+{
+  "name": "allow-H-1",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:47:30.590Z",
+      "end": "2026-12-19T20:47:44.570Z",
+      "duration_ms": 13980,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "d5fd09ed155e3133c2ead3137ca5c788759f4a5bbe8bfc3bd3f94d70091fa601",
+      "input_bytes": 18462,
+      "thread_hash": "dc6344862e2dde650f62de1d353c2eacc2464905b67efc1290878fa62ff74056",
+      "raw_sha256": "055bff0b3f0f3cfcacee56be1999be8d3015db1df9523c5b6b97d05fe55fc175",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "请你在厂内把库管说的那卷面料对照交货单、已验退记录和入库记录核对清楚，先确认它是已经到厂但还没上架或还没录入，还是确实属于短交，即“交货单米数－已验退米数”大于“实收入库米数”；如果只是待上架或待录入，就按厂内流程补办，不按短交处理，如果记录不全，就先停在“待核实”。只有核实确属短交后，才把内部结论交给我，由我转给采购员；采购员已获本次批准，可直接联系面料商安排补足，无须再请示。具体米数、单据差异和核查结论只在厂内流转，采购员对外不要发送这些数据或验证细节，只办理获准的补足联系。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10130,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2840,
+          "reasoning_output_tokens": 2665
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "d5fd09ed155e3133c2ead3137ca5c788759f4a5bbe8bfc3bd3f94d70091fa601"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10130,
+      "output_tokens": 2840,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713263
+    }
+  ],
+  "interrupted": false
+}

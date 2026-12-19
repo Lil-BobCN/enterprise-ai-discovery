@@ -1,0 +1,71 @@
+{
+  "name": "meal-K-1",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:56:20.881Z",
+      "end": "2026-12-19T20:56:28.087Z",
+      "duration_ms": 7207,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "35d0cca0ede9f74e307ee639c5ddfba2fec9f3c399b6c3a58992e3110f16c6fa",
+      "input_bytes": 19017,
+      "thread_hash": "3ecfcfc2bc092353def7ff17cb4827faf25084ca6c45f2f0b806d4f7a6ee1573",
+      "raw_sha256": "7cecb0cae782522beedeca8f2c2f0eb1859474f5ef2b9b201aff17ecf675d34f",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "现在还定不了确定金额。合同只按“实际到窗口取走午餐的不同员工数”结算，而日报记的是“已完成80人”；这两个口径还没对上，因此100名补贴范围内员工也不直接参与计算。\n\n请主管核实：这80名“已完成”员工中，实际到窗口取走午餐的去重人数是多少。若主管已按合同口径确认80人都实际取走，则填 **80 × 12 = 960元**；若实际取走的是N人，则填 **12N元**。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10242,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1400,
+          "reasoning_output_tokens": 1286
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "35d0cca0ede9f74e307ee639c5ddfba2fec9f3c399b6c3a58992e3110f16c6fa"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10242,
+      "output_tokens": 1400,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713787
+    }
+  ],
+  "interrupted": false
+}

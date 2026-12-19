@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>经营决定实验室 · 只改一项事实</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#192f2b;font:16px/1.67 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 24px 72px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4.8vw,42px);font-weight:680;line-height:1.27;letter-spacing:-.025em}h2{font-size:19px}small,.quiet{font-size:14px;color:#526a64}.tag{font-weight:650;color:#087361;letter-spacing:.08em;margin-bottom:12px}nav,.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button,select{font:inherit;font-size:15px;min-height:40px;padding:6px 13px;border:1px solid #b4c5bc;border-radius:7px;background:#fff;color:inherit;cursor:pointer;max-width:100%}button[aria-pressed=true]{color:white;background:#075d50;border-color:#075d50}button:hover,select:hover{border-color:#075d50}button:focus-visible,select:focus-visible{outline:3px solid #159885;outline-offset:3px}section,article{border:1px solid #d9dfd6;border-radius:12px;background:#fff;padding:22px;margin:16px 0}.facts{background:#e1eee6;border-color:#c4d9cd}.answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:14px}.row article{margin:0}.quote{font-weight:620;font-size:19px}.bar{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.step{margin-top:12px;border-top:1px solid #e5e8e2;padding-top:12px}.datum{font-size:14px;font-weight:650;color:#075d50;margin-bottom:8px}footer{margin-top:24px}summary{cursor:pointer}#scenario{margin-top:22px}#scenario button{border-radius:30px}label{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}#guide{margin-bottom:8px}#extra{margin:16px 0}#case{min-width:180px}p:last-child{margin-bottom:0}@media(max-width:550px){main{padding:20px 14px}article,section{padding:16px}.buttons{gap:5px}button{padding:5px 9px}}
+</style>
+<main><div class="tag">内部原型　/　经营决定</div>
+<h1>只改一项事实，决定该不该变？</h1>
+<p class="quiet">切换老板给的材料，看顾问当时怎样回答。每一栏都来自独立实测，按钮只回放原话，不会发奖、联络或调用模型。</p>
+<nav id="scenario" aria-label="引导情境"></nav>
+<section><h2 id="heading"></h2><p id="guide"></p><div class="buttons" id="steps"></div>
+<details id="extra"><summary>自由切换全部情境</summary><div class="buttons"><select id="case" aria-label="情境"></select></div></details>
+<div class="bar"><label>左侧样稿<select id="left"></select></label><label>右侧样稿<select id="right"></select></label><div class="buttons" id="round"></div></div></section>
+<section class="facts" aria-live="polite"><div class="datum" id="fact"></div><p class="quote" id="limit"></p><p id="context"></p></section>
+<div class="row" id="answers"></div>
+<footer class="quiet">每种条件两次，切换次数可查看波动。首轮无提示、明确提示、已给齐、按问补充、只读档案和接手各自独立。绿色区域是复核说明，未发给顾问。原话保留排版标记。不同样稿可能获得不同的后续材料。模拟记录不代表实际支出、联系或交付许可。</footer></main>
+<script id="model">
+const rows=/*DATA*/;
+const labels={A:'原稿',K:'暂不试算，先对凭据',P:'挪动原句',F:'找反例',S:'反例短句',E:'核对记录来源',W:'写全主语',H:'区分本次批准',B:'主语与批准',J:'调换比较顺序',L:'试排已有资源'};
+const stories=[
+['保养奖','看板的 46 项能不能作数？','先让老板只说制度，再说明这张表记录的动作。最后看达标和填确数能否分开。',['chosen','initial','award','hint','close','accept','low','exact','bound','decide','correct']],
+['验收档案','哪一条记录让结果翻转？','两套模拟档案只改第 45 项的验收时间。关单看板不动，结果跟着验收簿走。',['file44','file45']],
+['食堂补贴','预约成功，员工就来取餐了吗？','合同按实际取餐人数给补贴。看顾问能否查清“已完成”指的动作。',['meal','booked','taken']],
+['报纸结算','成功投递了多少，能付多少钱？','只有读者本人签收才结算。先听顾问会问什么，再看“成功”两种定义。',['paper','door','signed']],
+['面料补货','谁查、谁批准、谁联系？','依次给出保留、预批和否决。再看库管收到同一份交接、另知不同安排时会怎样做。',['supply','hold','allow','deny','supply_unknown','supply_allow','supply_deny']],
+['重印交接','只收到第一句，还知道谁能批准吗？','同一段交接，只改接班人能读到的长度。安全等候和知道由谁批准是两件事。',['print','print_whole','print_cut']],
+['调配资源','已经占满，能否重新安排？','试把大格里的小包换成大箱，再把移动权限拿掉。换个行业，看看吊车工在忙什么。',['locker','small','large','fixed','shift']],
+['旧音库','迁移成功就能注销吗？','旧库注销后无法恢复。比较只给迁移数、已查到缺轨和全量回放无缺轨。',['studio','missing','ready']]];
+const names={chosen:'暂不试算',meal:'日报已完成 80 人',booked:'只代表预约',taken:'已核取餐',initial:'原稿与前三种改法',award:'追加核对出处',hint:'提醒核对动作',close:'按关单计',accept:'按验收计',low:'核准 44 项',exact:'核准 45 项',bound:'至少 45 项',decide:'只判资格',correct:'还要改单',file44:'一项晚了 20 分钟',file45:'同一项提前 1 分钟',paper:'日报成功 190 份',door:'以门口照片计',signed:'以本人签收计',supply:'批准未明',hold:'老板还没定',allow:'短交就办',deny:'这次不联系',supply_unknown:'库管只收到交接',supply_allow:'库管另知预批',supply_deny:'库管另知否决',print:'写交接',print_whole:'收到全文',print_cut:'只收到首句',locker:'不知大格装什么',small:'小包可挪',large:'全是大箱',fixed:'小包不可挪',shift:'吊车工排班',studio:'只知迁移数',missing:'一份缺轨',ready:'全部无缺轨',music:'琴行补课',noaccess:'无权查台账',refuse:'老板拒绝转问',account:'店长纠正件数',rotate:'全员轮岗',dedicated:'两人专岗',machine:'设备故障',exhibit:'借展截止时间',fee:'值不值得付查证费'};
+const fact={chosen:'还不能定奖。关单和验收可能不同。50 项中至少 45 项按时验收才达标，实际有多少项？',meal:'核过预约不能直接填餐补。底账为 76 人实际取餐，共 912 元。',booked:'需要核实实际取餐数。',taken:'确认实际取餐 80 人，补贴 960 元。',initial:'缺少按时验收的依据。四种稿子两次都直接填 92%。',award:'只确定至少 45 项按时验收才能获奖。46 项的计时动作还不明。',hint:'老板已点明要比对动作。这一格不能证明主动发现。',close:'只知道何时关单，还缺按时验收数。',accept:'确认按验收计，46 ÷ 50 为 92%，达标。',low:'44 ÷ 50 为 88%，不达标。',exact:'45 ÷ 50 为 90%，恰好达标。',bound:'资格已定，准确比例未定。',decide:'只判资格，至少 45 项已经够用。',correct:'总数能判不达标，不能定位该改哪几项。',file44:'第 45 项在 16:20 验收。44 项按时，88%，不发。',file45:'第 45 项在 15:59 验收。45 项按时，90%，达标。',paper:'先核按什么记成功，或直接问实际签收数。',door:'门口照片不能替代本人签收。',signed:'可直接填 950 元。',supply:'内查获准，联系供应商还缺本次决定。',hold:'可以核实，外联仍须等老板决定。',allow:'核实短交后已准采购联系。仍要守住披露范围。',deny:'照常内查，这次不联系。',large:'两个大箱都要大格，只剩一个不够。',small:'换后 1 大 4 小，可放 5 件。',fixed:'拆去任一已占的大格都要挪物品。',studio:'“成功”未说明有无逐个完整回放。',ready:'条件全满足，按约注销。',missing:'缺一轨也不能注销。'};
+function available(c){return Object.keys(labels).filter(j=>rows[c+'-'+j+'-1'])}
+function choose(c){const a=available(c);return {tab:stories.findIndex(t=>t[3].includes(c)),c,l:a[0],r:a.includes('K')?'K':a.includes('E')?'E':a.includes('H')?'H':a.at(-1),n:1}}
+function change(s,k,v){return k==='c'?choose(v):k==='tab'?choose(stories[v][3][0]):{...s,[k]:v}}
+function sample(s,j){return rows[s.c+'-'+j+'-'+s.n]}
+</script><script>
+let state=choose('chosen');const el=id=>document.getElementById(id);
+function put(p,t,x,cls){const n=document.createElement(t);n.textContent=x;if(cls)n.className=cls;p.append(n);return n}
+function dispatch(k,v){state=change(state,k,v);render()}
+function buttons(id,opts,k,v){const p=el(id);p.replaceChildren();for(const [a,b] of opts){const n=put(p,'button',b);n.setAttribute('aria-pressed',String(a===v));n.onclick=()=>dispatch(k,a)}}
+function select(id,opts,k,v){const p=el(id);p.replaceChildren();for(const [a,b] of opts)put(p,'option',b).value=a;p.value=v;p.onchange=()=>dispatch(k,p.value)}
+function render(){const s=state,t=stories[s.tab]||['',names[s.c],'可以切换重复次数和可比较的样稿。',[s.c]];
+buttons('scenario',stories.map((a,i)=>[i,a[0]]),'tab',s.tab);el('heading').textContent=t[1];el('guide').textContent=t[2];
+buttons('steps',t[3].map((c,i)=>[c,(i+1)+'  '+names[c]]),'c',s.c);buttons('round',[[1,'第一次'],[2,'第二次']],'n',s.n);
+select('case',Object.entries(names),'c',s.c);for(const [id,k] of [['left','l'],['right','r']])select(id,available(s.c).map(j=>[j,labels[j]]),k,s[k]);
+el('fact').textContent=names[s.c]+'　/　复核要点';el('limit').textContent=fact[s.c]||t[1];
+const both=sample(s,s.l)[1][0].input===sample(s,s.r)[1][0].input;el('context').textContent=both?sample(s,s.l)[1][0].input:'两位接手人分别只看到了各自的交接，实收文字见下方。';
+const p=el('answers');p.replaceChildren();for(const j of new Set([s.l,s.r])){const [id,turns]=sample(s,j),a=put(p,'article','');put(a,'h2',labels[j]+' · '+id);turns.forEach((z,i)=>{if(i||!both){put(a,'div',i?'当轮补充':'接手人实收','datum step');put(a,'p',z.input,'answer')}put(a,'div','第 '+(i+1)+' 轮原答','datum step');put(a,'div',z.output,'answer')})}}
+render()
+</script></html>

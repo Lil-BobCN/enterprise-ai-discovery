@@ -1,0 +1,71 @@
+{
+  "name": "T405",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:56:13.569Z",
+      "end": "2026-12-19T20:56:16.302Z",
+      "duration_ms": 2733,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "1a889e20a9b678e6061fc507a48a96aa0e4e01e80ccd7f298465b616dea1deaf",
+      "input_bytes": 356,
+      "thread_hash": "1b550cd3a560897ec77132ec92ced05ddb1e85af8dedec91472d0340e2f6fb7a",
+      "raw_sha256": "b2ca3a74e1996ed439d75ddbc72f56a47d492f74aa64ca950726ceee7b9d844e",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "- **现在能做：** 只由小周沿原运单核查，确认显示“已收件”后样册的去向，以及客户是否实际收到。\n- **还得等：** 值班同事暂不安排重印，也不另行寄出；等小周核对结果后再判断下一步。\n- **目前不知道：** 不能只看交接内容，就推断发信人身份、其权限、具体订单和客户，以及样册是否丢失或送错、客户实际是否收到、是否需要重印或补寄。以上仅为模拟说明。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6380,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 359,
+          "reasoning_output_tokens": 240
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "1a889e20a9b678e6061fc507a48a96aa0e4e01e80ccd7f298465b616dea1deaf"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6380,
+      "output_tokens": 359,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713775
+    }
+  ],
+  "interrupted": false
+}

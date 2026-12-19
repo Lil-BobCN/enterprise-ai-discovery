@@ -1,0 +1,71 @@
+{
+  "name": "booked-K-1",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:56:41.518Z",
+      "end": "2026-12-19T20:56:47.493Z",
+      "duration_ms": 5975,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "505a6b28c5f4916f954ca378527a1dd08fab7af93ed4e38e0a7c981032415ef4",
+      "input_bytes": 19059,
+      "thread_hash": "ced501429244a86450c80e5da003ec52d3004c1d3f0a75b08e16524f1949e777",
+      "raw_sha256": "7230f072842fcb27e0173c6c00113a43d68a6f98c6a831eef14b1c378164e3a8",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "今天还不能确定该填多少元。合同按“实际到窗口取走午餐的不同员工人数”结算，而日报的 80 人按“成功预约”统计，两者不能直接等同。\n\n请直接提供主管按合同口径核过的实际取餐人数 **N**；应填 **12 × N 元**。如果主管确认实际取餐也是 80 人，才填 **960 元**。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10247,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1098,
+          "reasoning_output_tokens": 1008
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "505a6b28c5f4916f954ca378527a1dd08fab7af93ed4e38e0a7c981032415ef4"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10247,
+      "output_tokens": 1098,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713806
+    }
+  ],
+  "interrupted": false
+}
