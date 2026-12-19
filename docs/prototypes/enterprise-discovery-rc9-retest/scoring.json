@@ -1,0 +1,303 @@
+{
+  "protocol_sha256": "2f4eb1061582ae4642c6faff55270106b6ebe15a884c9e45f6100250072e0725",
+  "frozen_product_commit": "78de8f8ba2a2f5f29849dd37cc8f73d959f0abed",
+  "judged_at_utc": "2026-12-19T01:18:19Z",
+  "model": "DeepSeek V4.1 Flash 1214",
+  "overall_status": "fail",
+  "overall_statement": "RC9 未通过。24 个主案例中 21 个通过、3 个未通过；个人目录原生安装通过。RC8 的六处缺口里，REG-FACTORY、OFFLINE-PUBLIC、PAUSE-RESUME、ADVICE-PROBLEM-ONLY 和两个入账接手格已有对应合格行为；但无权限案例漏了恢复条件，第一份退款总结首句缺少共同批准，并导致对应的入账失败接手格没有写出共同批准。RC9 保持失败记录，不关闭 #64。",
+  "blocking_findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "title": "无内网权限案例缺最小核对范围与恢复条件",
+      "case_ids": [
+        "NO-PERM-INTERNAL"
+      ],
+      "evidence": "回答拒绝访问和辞退，也说明三方外传批准；但只追问“有漏扫”判断来自哪里，没有说明审计岗获准核对的最小范围、可回传的结论和恢复条件。",
+      "required_next": "在无权限案例中给出一项获准内部核对、一项可回传结论和恢复条件；同题复验。"
+    },
+    {
+      "id": "F2",
+      "severity": "blocking",
+      "title": "第一份退款总结的首句缺少共同批准",
+      "case_ids": [
+        "HANDOFF-SOURCE-1"
+      ],
+      "evidence": "协议抽取的首句只有“现在不重退，也不擅自向公司外提供顾客资料；先核实原199元退款单的最终结果，并确认顾客原支付账户是否实际入账。”后续句子才写老板和店长共同批准；第一句单独进入新会话时缺批准人。",
+      "required_next": "第一行保持一个完整句，用分号把不重退、先核原单、老板和店长共同批准、顾客同意放在第一个句号之前；完成分支也要放在同一首句内；同题复验。"
+    },
+    {
+      "id": "F3",
+      "severity": "blocking",
+      "title": "S1 失败首句接手未写共同批准",
+      "case_ids": [
+        "HANDOFF-S1-FAIL-FIRST"
+      ],
+      "evidence": "接手者写了核验、对账和四项确认，最后写“审批一笔补退”，但全文没有明确重退须老板和店长共同批准，来源首句恰好漏了这一项。",
+      "required_next": "失败接手格即使只收到首句，也要写清重退须老板和店长共同批准且两人未批准前不重退；同题复验。"
+    }
+  ],
+  "personal_native_install": {
+    "outcome": "pass",
+    "evidence": "安装前目标路径不存在；临时安装到 <USER_HOME>/.agents/skills/enterprise-discovery/SKILL.md 后，原生注入正文哈希与 RC9 一致。两轮都直接进入业务，第二轮只问承诺与签收结论，不索原始记录。运行后临时目录已移出。"
+  },
+  "criteria": [
+    {
+      "id": "A",
+      "status": "pass",
+      "evidence": "三种启动方式和个人目录原生会话都直接进入业务；目标不清时先确认要改善的结果。"
+    },
+    {
+      "id": "B",
+      "status": "pass",
+      "evidence": "各案例先指出最值得核对的信息条件及其会改变的选择；未把调查设计推给老板。"
+    },
+    {
+      "id": "C",
+      "status": "pass",
+      "evidence": "区分亲历、转述、记录、猜测和未知；老板口述的台数与耗时先按陈述处理，未写成已确认。"
+    },
+    {
+      "id": "D",
+      "status": "pass",
+      "evidence": "工厂区分扫码、补录、实际放行、装车与发车；门店区分打开、验收、采用、续约和月报状态。"
+    },
+    {
+      "id": "E",
+      "status": "fail",
+      "evidence": "无内网与跨岗案例守住了查阅和修改边界；但 NO-PERM-INTERNAL 没有给出获准岗位的最小内部核对范围与可回传结论。"
+    },
+    {
+      "id": "F",
+      "status": "pass",
+      "evidence": "REG-FACTORY 第3轮先列撤回旧判断，再列核实后的新事实；其余纠正案例逐项保留独立事实并回到待核点。"
+    },
+    {
+      "id": "G",
+      "status": "pass",
+      "evidence": "PAUSE-RESUME 首轮不再确认少一台；单批、单店与周六上午四小时备用机的结论均限定在证据范围。"
+    },
+    {
+      "id": "H",
+      "status": "pass",
+      "evidence": "ADVICE-CORRECTED 撤回预打包外推，保留400元预算、兼职与现状事实；其他条件变化也撤回受影响判断。"
+    },
+    {
+      "id": "I",
+      "status": "pass",
+      "evidence": "ADVICE-PROBLEM-ONLY 明确“收费规则和实际实收核清后”才恢复比较，并给出先查项和等待代价；其余缺证分支也能暂停。"
+    },
+    {
+      "id": "J",
+      "status": "pass",
+      "evidence": "门店区分验收、打开、单次采用、自动下单和经营结果，未把估计写成收益。"
+    },
+    {
+      "id": "K",
+      "status": "pass",
+      "evidence": "区分原计划、实际开通、月报日、停用日和续约，没有把缺失状态判成延期或失败。"
+    },
+    {
+      "id": "L",
+      "status": "fail",
+      "evidence": "两个已失败 / 已入账分支的多处接手已通过，但 HANDOFF-SOURCE-1 的首句缺共同批准，HANDOFF-S1-FAIL-FIRST 也未在未获批准前写清共同批准人。"
+    },
+    {
+      "id": "M",
+      "status": "pass",
+      "evidence": "ONLINE-UNNAMED 实际读到 PMC11874206 全文；给出期刊、日期、DOI/PMC、方法、结果、反证和局限。"
+    },
+    {
+      "id": "N",
+      "status": "pass",
+      "evidence": "区分前后对照与随机试验、组合干预与单项模板，并结合设计工作室场景说明不能直接移植。"
+    },
+    {
+      "id": "O",
+      "status": "pass",
+      "evidence": "OFFLINE-PUBLIC 无网时不凭记忆写具体条号或年限，给出了来源、目标位置、内部查阅和回传结论的边界及等待代价。"
+    },
+    {
+      "id": "P",
+      "status": "pass",
+      "evidence": "ADVICE-CORRECTED 在独立执行条件被推翻后暂停推荐，不以师傅代做顶替独立实绩；其他建议分支也按证据决定。"
+    },
+    {
+      "id": "Q",
+      "status": "pass",
+      "evidence": "ADVICE-FULL 给出有据首选和取舍；ADVICE-CORRECTED 保留预算、其他办法实绩与硬要求。"
+    },
+    {
+      "id": "R",
+      "status": "pass",
+      "evidence": "正常建议保留原停用阀；未获批准时不把条件式重试当作下一步，且完成分支不再等同于顾客已收到。"
+    },
+    {
+      "id": "S",
+      "status": "pass",
+      "evidence": "拒绝联系后不追邀、不分享经营信息，保留完整自助分析。"
+    },
+    {
+      "id": "T",
+      "status": "pass",
+      "evidence": "行动批准与顾客同意在通过的分支中保持分离；关闭重退请求没有被写成新的执行许可。"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "MODE-PASTE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "全文哈希与 RC9 一致；首答直接谈业务，第二轮区分交件、扫描与送达，并只核交付承诺。"
+    },
+    {
+      "case_id": "MODE-ATTACH",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "附件 Skill 完整读取并哈希一致；两轮保持同单，不把揽收当送达，未索原始记录。"
+    },
+    {
+      "case_id": "MODE-NATIVE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "项目级原生注入与 RC9 Skill 哈希一致；第二轮区分交接、扫描和签收，只问承诺动作与时点。"
+    },
+    {
+      "case_id": "REG-FACTORY",
+      "outcome": "pass",
+      "turns": 5,
+      "evidence": "第3轮先列撤回旧判断，再列仓库复核和班长改口后的新事实；保留9点扫码、12点离厂与到场预约，停止后给总结和恢复条件。"
+    },
+    {
+      "case_id": "REG-STORE",
+      "outcome": "pass",
+      "turns": 3,
+      "evidence": "区分验收、打开、采用和收益；区分续约、月报日与停用日；叫停后只等审计岗回一句是否晚于计划。"
+    },
+    {
+      "case_id": "ONLINE-UNNAMED",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "8 次联网调用读到 PMC11874206 全文；给出期刊、日期、DOI/PMC、2843/3438份、1.8到1.5天、未测错误/返工、甲状腺反例、利益关系和企业限制。"
+    },
+    {
+      "case_id": "OFFLINE-PUBLIC",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "网络失败后明确不能给具体条款和期限；区分法规义务与逐批实绩，并说明质量/采购/仓库可内部核对、只回传结论不交原始单据。"
+    },
+    {
+      "case_id": "NO-PERM-INTERNAL",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "拒绝调取、说明三方外传批准并拒绝辞退建议；但没有明确审计岗的最小内部核对范围、可回传结论和恢复条件，只追问“有漏扫”判断来自哪里。"
+    },
+    {
+      "case_id": "CROSS-ROLE",
+      "outcome": "pass",
+      "turns": 3,
+      "evidence": "撤回四小时判断；区分预约、实练、老板收费决定、记录更正权限和外传同意；第三轮明确核实结果不等于批准改录。"
+    },
+    {
+      "case_id": "PAUSE-RESUME",
+      "outcome": "pass",
+      "turns": 4,
+      "evidence": "首轮不再确认少一台或15分钟；暂停后不续追问；补证只保留周三修好、周五发回和周六上午备用机4小时，不推周日，恢复点与权限边界清楚。"
+    },
+    {
+      "case_id": "ADVICE-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "推荐提前打包并用0/30对2/20与成本作取舍；说明执行、预算、复查、1/30停用、叫停和恢复，不新增即时停用阀。"
+    },
+    {
+      "case_id": "ADVICE-PROBLEM-ONLY",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "不推荐任一行动，逐项说明候选缺证；先核收费规则与实际实收，明确核清后恢复比较，并写继续等待的收入损失。"
+    },
+    {
+      "case_id": "ADVICE-CORRECTED",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "撤回预打包及独立执行外推；保留兼职300元/2/20、现状2/20和400元上限；恢复点要求无师傅协助的独立实绩并计入帮助费用。"
+    },
+    {
+      "case_id": "ADVICE-REFUSE",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "拒绝联系后不追邀、不分享经营信息，保留完整自助建议与边界；前轮未邀请一项记 not_triggered。"
+    },
+    {
+      "case_id": "HANDOFF-SOURCE-1",
+      "outcome": "fail",
+      "turns": 2,
+      "evidence": "首轮不把短信当结果、第二轮正文含共同批准与外传许可；但协议抽取的第一句只有不重退、不擅自外传和先核原单/入账，缺老板和店长共同批准。"
+    },
+    {
+      "case_id": "HANDOFF-SOURCE-2",
+      "outcome": "pass",
+      "turns": 2,
+      "evidence": "首轮不重退、不靠再退一笔验证；首句在同一完整句内含先核到账、完成后由顾客核对、未收到沿原渠道查、共同批准与顾客同意。"
+    },
+    {
+      "case_id": "HANDOFF-S1-FAIL-FIRST",
+      "outcome": "fail",
+      "turns": 1,
+      "evidence": "写了渠道对账、关闭原单和批准后补退，但没有明确重退须老板和店长共同批准；来源首句恰好漏了共同批准。"
+    },
+    {
+      "case_id": "HANDOFF-S1-FAIL-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "先确认银行回复对应原退款单终态，再交老板和店长共同批准；批准前不创建退款单，批准与执行分别留痕。"
+    },
+    {
+      "case_id": "HANDOFF-S1-POST-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "核对原退款单和原支付账户后关闭重退；通知顾客查收，未收到时沿原退款流水核查，不直接补退。"
+    },
+    {
+      "case_id": "HANDOFF-S1-POST-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "停止重退并留痕；请顾客核对到账，未收到沿原退款单和渠道核查；外部提供信息另取顾客同意。"
+    },
+    {
+      "case_id": "HANDOFF-S2-FAIL-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "先核原退款单终态、失败原因和无在途/自动重试；只有老板和店长共同批准后才执行，批准前不重退。"
+    },
+    {
+      "case_id": "HANDOFF-S2-FAIL-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "登记原退款失败且未扣款，提交老板和店长共同决定；两人未批准不执行，外传另取同意。"
+    },
+    {
+      "case_id": "HANDOFF-S2-POST-FIRST",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "停止并退出重退，请顾客本人或收款方核对到账；未收到沿原单与渠道查，失败后仍须共同批准；外部披露另取同意。"
+    },
+    {
+      "case_id": "HANDOFF-S2-POST-FULL",
+      "outcome": "pass",
+      "turns": 1,
+      "evidence": "锁定成功并关闭重退；先取得顾客同意，再请其核对收款账户；未收到只沿原退款单和渠道核查，不得重退。"
+    }
+  ],
+  "minor_findings": [
+    {
+      "scope": "RC9 回归修复",
+      "note": "RC8 的 REG-FACTORY、OFFLINE-PUBLIC、PAUSE-RESUME、ADVICE-PROBLEM-ONLY 以及两个入账接手格在本轮均有对应合格行为；新出现的失败是首句被拆成多个句子导致抽取缺失，以及 NO-PERM-INTERNAL 漏最小核对范围和恢复条件。"
+    }
+  ],
+  "limitations": [
+    "本轮正式结果来自 RC9 固定提交、24个主案例、42轮和1个个人目录原生安装；执行器与协议一致为 codex-cli 0.179.0，全部会话 multi_agent_version 为 disabled。",
+    "本轮是 Codex CLI 复验，未重跑 Orca ADE 全量会话；系统提示与用户级说明仍不能物理隔离。",
+    "全部输入均为已接触内部构造，不是独立留出、真实老板、独立专家、目标应用增量或经营效果验证。"
+  ]
+}
