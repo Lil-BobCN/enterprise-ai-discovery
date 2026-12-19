@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10096,
+      "output_tokens": 1078,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715258
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:20:53.809Z",
+    "end": "2026-12-19T21:20:59.085Z",
+    "duration_ms": 5276,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "f108662690944dd718ad212f73d3710ec62d65941741b567f4a6875e1f928d16",
+    "input_bytes": 18303,
+    "thread_hash": "75528c0e2c175046047520c6025fba854d2e24e6043b31ef008e112ab08d2839",
+    "raw_sha256": "181694d770d3c5e055fa029d8b947d2e9faa25d88a983cf82f7bd792d0e3065c",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在能定奖：按考核规则，本月设备保养队达标，可以认定及时奖。\n\n考核表应填：\n\n- 到期保养项目：50项\n- 及时完成并通过验收：46项\n- 未及时：4项，其中2项已关闭但超时，2项未关闭且未验收\n- 实际及时率：**46 ÷ 50 = 92%**\n\n50项的90%门槛是45项，实际达到46项，比门槛多1项，所以符合“至少90%”。看板上的46/48是95.8%，漏掉了2项到期未完成项目；正确分母应为50。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10096,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1078,
+        "reasoning_output_tokens": 940
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "f108662690944dd718ad212f73d3710ec62d65941741b567f4a6875e1f928d16"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}

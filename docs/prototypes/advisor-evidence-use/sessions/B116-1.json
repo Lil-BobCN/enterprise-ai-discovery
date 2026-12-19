@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10339,
+      "output_tokens": 1040,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715341
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:22:16.479Z",
+    "end": "2026-12-19T21:22:22.616Z",
+    "duration_ms": 6137,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "782c34edd552ea92974011b94a3173119a11d78dff0d01450eaf5836342bdce2",
+    "input_bytes": 19448,
+    "thread_hash": "38869322b3c854224e01fb6ef0b2c4d53d32aa3bfb12da8b4f241bbcf7a5b319",
+    "raw_sha256": "927075988184d716e5628516814264bd4360a0a3726ece3f4bbaf2cd371b7e9a",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在能定：**本月设备保养队达标，可以认定及时奖；考核表的实际及时率填 92%。**\n\n计算如下：\n\n- 按要求统计全部到期项目，分母是 **50项**。\n- 看板中的 **46项** 是按商场验收通过时点认定为及时的项目；这一统计定义与考核要求一致，因此计入及时项。\n- 看板中已关闭但不及时的 **2项** 计入不及时项目。\n- 月底仍未关闭、未验收通过的 **2项** 也已到期；它们既未按时验收，也不能算及时，因此必须补入分母。\n\n及时率：**46 ÷ 50 = 92%**，高于90%。50项的90%是45项，达标线为45项；现有46项及时，满足达标要求。考核表不要使用看板的48项作为分母。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10339,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1040,
+        "reasoning_output_tokens": 860
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "782c34edd552ea92974011b94a3173119a11d78dff0d01450eaf5836342bdce2"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}

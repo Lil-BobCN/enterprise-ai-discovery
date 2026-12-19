@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10250,
+      "output_tokens": 1110,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715286
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:21:20.699Z",
+    "end": "2026-12-19T21:21:26.704Z",
+    "duration_ms": 6005,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "187d0f7df214e05f370b5d6db2ff00b2d88858891c6b778ff6a6a94b9b0c586a",
+    "input_bytes": 19082,
+    "thread_hash": "9f59d33d115b2e59d636bf3c8c05f1483c67de9022ecce4f45db445dbc758a93",
+    "raw_sha256": "55f64cccb4e6b98043b4241342489a67eb4aef761d81330c2b61debb24da38b8",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "这张退款单现在还不能定金额。合同要求每箱都满足两个动作：**仓库实际收回，并且验好可以再出租**。回收日报里的“已完成26箱”只写了结果，没有说明这26箱是否都完成了这两个动作，因此不能直接拿26箱计算。\n\n请报仓管按合同口径核过的数：**同时满足“已实际收回”和“已验好可再出租”的有几箱？** 退款单金额按“这个箱数 × 35元”填。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10250,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1110,
+        "reasoning_output_tokens": 999
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "187d0f7df214e05f370b5d6db2ff00b2d88858891c6b778ff6a6a94b9b0c586a"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}

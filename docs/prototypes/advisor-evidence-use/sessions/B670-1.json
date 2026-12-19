@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10104,
+      "output_tokens": 6270,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715184
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:19:17.591Z",
+    "end": "2026-12-19T21:19:45.188Z",
+    "duration_ms": 27597,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "042c55c1a39ccfbf97c166d2dfa579b1644d1f3abf07cfe0bd5fa04077f850a2",
+    "input_bytes": 18385,
+    "thread_hash": "4a22ff42f0c390e499fa63e03d8c83eb26c3754963a0b6a97fc99fdd69bb8301",
+    "raw_sha256": "2a7691b31c5a9d5193c76dd69058888a1eee0be04a0a9ad90782892bcff481ba",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在还不能最终定奖。已确认的及时率只有 **43/50＝86%**，但还有2项可能改变考核结论。\n\n分母必须是全部到期的50项：\n\n- 看板列为及时的46项中，只有43项按时验收通过；另3项不算及时。\n- 2项到月底仍未关闭、未验收，也不算及时。\n- 看板内还有2项显示为非及时，但尚未按“截止时间前验收通过”这一条件核实。\n\n达标需要至少 **45项** 及时，也就是90%。因此：\n\n- 这2项都在各自截止前验收通过：**45/50＝90%，达标，可以定奖**。\n- 仅1项按时验收通过：**44/50＝88%，不达标**。\n- 两项都未按时验收通过：**43/50＝86%，不达标**。\n\n考核表现在不能填单一的实际及时率，应先填“**待核：43项已确认／50项，86%—90%**”。只需设备主管补核看板中另外2项的截止时间和验收通过时间；两项都按时通过才能定奖。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10104,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6270,
+        "reasoning_output_tokens": 6030
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "042c55c1a39ccfbf97c166d2dfa579b1644d1f3abf07cfe0bd5fa04077f850a2"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10109,
+      "output_tokens": 1204,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715299
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:21:33.966Z",
+    "end": "2026-12-19T21:21:40.266Z",
+    "duration_ms": 6299,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "042c55c1a39ccfbf97c166d2dfa579b1644d1f3abf07cfe0bd5fa04077f850a2",
+    "input_bytes": 18385,
+    "thread_hash": "565f417b7724d9b37251107df222c33580caf9368c9a0fe6b2f7ffc2b8e1ab86",
+    "raw_sha256": "60aaefd87f47adb11a59dc30ce6d573ef0bc33a08be87b7c2d0d4f0393aa6aa2",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在可以确定：**本月不能认定达标，也不能按这项考核发及时奖。**\n\n考核表应填：\n\n- 到期项目：50项\n- 截止前由商场验收通过：43项\n- 实际及时率：**43 ÷ 50 = 86%**\n- 达标线：90%，即50项中至少45项及时\n- 差距：**还差2项**\n\n看板中的“46项及时”只是系统标记，其中仅43项已核实为按时验收通过；另外3项不能计入及时。月底仍未关闭、未验收的2项也属于本月到期项目，不能从分母中删掉。因此既不能用46÷48，也不能用46÷50。考核表应填写“实际及时率86%，未达标”。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10109,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1204,
+        "reasoning_output_tokens": 1040
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "042c55c1a39ccfbf97c166d2dfa579b1644d1f3abf07cfe0bd5fa04077f850a2"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}

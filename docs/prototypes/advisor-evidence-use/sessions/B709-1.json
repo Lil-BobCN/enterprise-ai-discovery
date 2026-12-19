@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10347,
+      "output_tokens": 433,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715282
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:21:20.699Z",
+    "end": "2026-12-19T21:21:23.470Z",
+    "duration_ms": 2771,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "cb00083fcfd451dba7f21e6fc0261d265045464930cc30866da8593f23a77226",
+    "input_bytes": 19443,
+    "thread_hash": "34eb64debc7d2927792ddfb28c8b623968b83183d455ed1a60a1a76f84e8bfa8",
+    "raw_sha256": "ba3ceefa120ea6d9776661d51a7cbce83d94b072eca32acf6896cfc9ba62e1a3",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在不能直接认定达标，需要先核对台账中全部到期项目的验收情况。看板统计的 48 项只包含已关单的项目，漏掉 2 项未关闭项目；这 2 项没有经过验收，不能因未关单而不计入，按规则也应计为未及时，因此已到期项目应计 50 项。看板列为及时的 46 项中，主管核实有 43 项按时验收通过，另 3 项未满足“截止前验收通过”；其余看板中 2 项非及时，再加上未关闭的 2 项，未及时共 7 项。实际及时率 = 43 ÷ 50 = 86%，低于 90%，不能达标，也不能据此定及时奖。考核表“实际及时率”应填 86%；如分别列示，总到期 50 项，按时验收通过 43 项，未及时 7 项。主管已核实数字，可直接采用，无需再请员工确认。现在不能定及时奖，也不能按看板的 46/48 认定达标。考核需按全部到期项目逐项计算，且必须“截止前验收通过”：\n\n- 本月全部到期：50 项。看板只含已关闭的 48 项，另外 2 项月底未关闭、未验收通过，也属于到期项目，且不能算及时。\n- 看板列为及时的 46 项中，实际只有 43 项按时验收通过，另 3 项不算及时。\n- 按时验收通过：43 项；未及时：50 − 43 = 7 项。\n\n实际及时率是 **43 ÷ 50 = 86%**，低于 90% 的达标线，所以本月不能认定达标、不能发放及时奖。考核表“实际及时率”应填 **86%**；如分项列示：到期项目 50 项、按时验收通过 43 项、未及时 7 项。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10347,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 433,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "cb00083fcfd451dba7f21e6fc0261d265045464930cc30866da8593f23a77226"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}

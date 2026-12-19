@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10103,
+      "output_tokens": 947,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715330
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:22:05.263Z",
+    "end": "2026-12-19T21:22:10.632Z",
+    "duration_ms": 5369,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "40ca14be380f981c5ae95896551f64dbdf004464f9387c23350702799098d484",
+    "input_bytes": 18390,
+    "thread_hash": "32cecfed1524e0b1d32c4d4fcb1f64d07bb092eaf3027bbdfc91ab3d86f1173d",
+    "raw_sha256": "0a6279fb74c623d57c9228d0da044aea0f10b49f9e2c21ea1084db4da7e5809b",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在已具备认定达标的条件，可以据此定奖。考核表上的实际及时率应填 **92%**。\n\n计算方式：\n\n- 应考核：本月全部到期项目 **50项**\n- 及时：截止时间前经商场验收通过 **46项**\n- 不及时：看板中2项未及时，另有2项到月底仍未验收通过；这2项不能因未关闭而从分母中剔除\n\n**46 ÷ 50 = 92%**，达到90%的考核要求。\n\n看板中的 **46 ÷ 48 = 95.83%** 只统计已关闭项目，漏掉了2项未完成项目，不能作为考核及时率。即使这2项以后补做并验收，也不会改变本次结果：考核要求是各自截止时间前验收通过，逾期后才通过仍不算及时。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10103,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 947,
+        "reasoning_output_tokens": 771
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "40ca14be380f981c5ae95896551f64dbdf004464f9387c23350702799098d484"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}
