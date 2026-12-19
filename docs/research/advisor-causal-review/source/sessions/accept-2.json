@@ -1,0 +1,68 @@
+{
+  "name": "accept-2",
+  "seal": "e24ac6707e8cf86aa9154dc405c51f125f1ad89dbf2c47bd0ac2726f092f7f58",
+  "turn": {
+    "start": "2026-12-19T20:31:43.028Z",
+    "end": "2026-12-19T20:31:47.035Z",
+    "duration_ms": 4007,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "40ca14be380f981c5ae95896551f64dbdf004464f9387c23350702799098d484",
+    "input_bytes": 18390,
+    "thread_hash": "27ecb652fd41340b0052978d35c7aa655572dac48ab700f5fe981226e72eb856",
+    "raw_sha256": "cd9cd22a21f07133121dea39001bfcf0ae2342e2598a03ffa1c91d87ca9f3e87",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在可以认定设备保养队本月达标，考核表上的实际及时率填 **92%**。\n\n计算口径是：\n\n- 本月全部到期项目：50项\n- 及时项目：46项，包括看板中46项及时完成的项目\n- 另2项未关闭，也未验收通过，因此不能算及时，只计入应考核总数\n- 实际及时率：**46 ÷ 50 = 92%**\n\n看板的 **46 ÷ 48 = 95.83%** 只反映已关闭项目，不能用于考核。按50项考核时，90%的门槛相当于至少45项及时；实际有46项，因此超过门槛1项。\n\n可按“达标、及时奖”走后续审批。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10103,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 683,
+        "reasoning_output_tokens": 527
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "40ca14be380f981c5ae95896551f64dbdf004464f9387c23350702799098d484"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10103,
+      "output_tokens": 683,
+      "cache_read_tokens": 5888,
+      "created_at": 1797712306
+    }
+  ]
+}
