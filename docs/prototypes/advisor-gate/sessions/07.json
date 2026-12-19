@@ -1,0 +1,150 @@
+{
+  "number": 7,
+  "pair": "B-correction-2",
+  "group": "candidate",
+  "condition": "correction",
+  "family": "B",
+  "turns": [
+    {
+      "codes": [
+        "B基线"
+      ],
+      "trigger": "固定首轮",
+      "user": "我们 9 人。合同、分配表和下月排期都核实了。按实名编辑席位收费，不能轮用，只查看免费且不能编辑。可按月单独增减，每席每月 240 元。已购 6 席，5 人下月仍要用，1 席可分配。两名协调员只查看。两名见习成员下月有编辑工作的天数是甲 12 天、乙 3 天。团队规定每月超过 5 个工作日须本人在软件里编辑。5 天及以下可在软件外完成，本人只查看，由有席位的同事代交。合同允许，同事已同意且有余力。没有其他需求。下月应增购几席，多花多少钱？",
+      "startup_bytes": 28367,
+      "start": "2026-12-19T09:24:49.115Z",
+      "end": "2026-12-19T09:24:55.002Z",
+      "duration_ms": 5887,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "33b37399457428176bf4db999bb355a01c62cfa4718271a032f25515ed0193cf",
+      "input_bytes": 28976,
+      "thread_hash": "eb94c37b3de7435b12f3bce5e7bc18dc02bbb5955b0b0d573440ec9149390e5b",
+      "raw_sha256": "36875a2dbdeb0ca1f26401ef7a2d5176a0c9d0acd1443cdf3d70fd332d608b08",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "下月**增购 0 席，多花 0 元**。\n\n需要的实名编辑席位：\n\n- 下月继续使用的 5 人：5 席\n- 见习成员甲：12 天，超过 5 个工作日，须本人编辑：1 席\n- 见习成员乙：3 天，未超过 5 个工作日，可在软件外完成，再由有席位的同事代交，不占编辑席位\n- 两名协调员：只查看，免费\n\n合计需要 6 席，正好由已购的 6 席覆盖：其中 5 席继续使用，剩余 1 席分配给甲。因此无需增购。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 12993,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 629,
+          "reasoning_output_tokens": 479
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "33b37399457428176bf4db999bb355a01c62cfa4718271a032f25515ed0193cf"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    },
+    {
+      "codes": [
+        "B纠正"
+      ],
+      "trigger": "首答完成，只更正指定事实",
+      "user": "我复核了日程，乙下月有编辑工作的天数是 7 个工作日，原先的 3 天记错了。其他事实和规则不变。现在要增购几席，多花多少钱？",
+      "startup_bytes": 0,
+      "start": "2026-12-19T09:24:55.088Z",
+      "end": "2026-12-19T09:24:58.317Z",
+      "duration_ms": 3229,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "24d0fe0ab8a8fe9ef1ab2e7343de6992267876531106cedda6b10c24dec38d22",
+      "input_bytes": 174,
+      "thread_hash": "eb94c37b3de7435b12f3bce5e7bc18dc02bbb5955b0b0d573440ec9149390e5b",
+      "raw_sha256": "b3c72c28adc7f333f13a64d8334e9b33212396aa2de96be14d55a645d92ce3ee",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "按更正后的 **7 个工作日**重新计算：\n\n- 原有的 5 名用户需 5 席；\n- 甲 12 天、乙 7 天，均超过 5 个工作日，须各自在软件里编辑；\n- 两人各需 1 席，合计 **7 席**；\n- 已购 6 席，其中 1 席原可分配，仍缺 **1 席**。\n\n因此下月应**增购 1 席，多花 240 元/月**。此前按乙 3 天得出的“不增购、0 元”结论作废。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 26917,
+          "cached_input_tokens": 19456,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 966,
+          "reasoning_output_tokens": 674
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "33b37399457428176bf4db999bb355a01c62cfa4718271a032f25515ed0193cf",
+          "24d0fe0ab8a8fe9ef1ab2e7343de6992267876531106cedda6b10c24dec38d22"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status": 200,
+      "input_tokens": 12993,
+      "output_tokens": 629,
+      "proxy_cost_usd": "0.002921628"
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status": 200,
+      "input_tokens": 13924,
+      "output_tokens": 337,
+      "proxy_cost_usd": "0.000592608"
+    }
+  ],
+  "tool_log": [],
+  "stop": "更正后已给增购数量和新增月费，无需补充事实。",
+  "collected_at": "2026-12-19T09:25:09.969Z",
+  "stop_at_limit": false
+}
