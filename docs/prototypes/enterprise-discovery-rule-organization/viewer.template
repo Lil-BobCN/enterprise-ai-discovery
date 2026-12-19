@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>顾问该问、该停，还是交回核实？ · 内部原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#202c2c;font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{width:min(1180px,94%);margin:34px auto 90px}h1{font-size:clamp(24px,3.5vw,38px);line-height:1.3;letter-spacing:-.035em;margin:12px 0}h2,h3,p{margin:.35em 0 .65em}h2{font-size:21px}h3{font-size:16px}small,.sub{color:#556763;font-size:14px}header small{letter-spacing:.08em;color:#12635a;font-weight:700}button,select{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #c5ccc7;border-radius:7px;padding:7px 12px;cursor:pointer}button[aria-pressed=true],.main{background:#12635a;color:white;border-color:#12635a}button:hover,select:hover{border-color:#12635a}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #418b83;outline-offset:3px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav{padding:15px 0;border-top:1px solid #cfd4cc;margin-top:22px}.panel,article{background:white;border:1px solid #d8dcd6;border-radius:12px;padding:21px}.panel{background:#e9f2ee;border-color:#c9ded4}#turns{margin:15px 0 12px}#tools{margin:19px 0 10px}#cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{min-width:0}.answer b{color:#164d44}.answer p{margin:.45em 0 .8em}.answer h3{font-weight:650;line-height:1.45;margin:1.1em 0 .35em}.answer table{border-collapse:collapse;width:100%;font-size:14px;margin:.75em 0;table-layout:fixed}.answer td,.answer th{border-bottom:1px solid #d2dcd6;vertical-align:top;text-align:left;padding:6px;overflow-wrap:anywhere}.answer th{background:#eff4ef}article .answer{white-space:normal}article .answer .line{white-space:pre-wrap}.meta{display:block;margin-top:16px;padding-top:14px;border-top:1px solid #d5dfda}.pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.78;font-size:15px}article .pre{border-top:1px solid #e0e4e0;padding-top:14px;margin-top:12px}details{border-top:1px solid #d4ded5;margin-top:18px;padding-top:10px}summary{cursor:pointer;color:#12635a;font-size:14px}label{font-size:14px}#review{margin-left:auto}#note{padding:15px 0}#trail{font-size:14px}#trail p{border-left:2px solid #97beb2;padding-left:12px}#question{font-size:17px}#tip{color:#12635a;font-weight:600}.mono{font-variant-numeric:tabular-nums}@media(max-width:730px){main{margin-top:18px}#cards{grid-template-columns:1fr}.panel,article{padding:15px}#review{margin-left:0}button,select{min-height:42px}}
+</style>
+<main><header><small>企业经营问题顾问　/　内部对照原型</small><h1>顾问该问、该停，还是交回核实？</h1><p>先看老板当时给了什么，再比较两份真实答复。逐轮往前走，检查哪句话有依据，哪句话让老板多解释了一次。</p></header>
+<nav id="tabs" class="row" aria-label="情境"></nav>
+<section class="panel"><div class="row"><strong id="title"></strong><small id="step"></small></div><div id="turns" class="row"></div><div id="trail"></div><p id="question"></p><div class="row"><button id="prev">上一轮</button><button id="next" class="main">披露下一轮</button><button id="reset">从头看</button></div></section>
+<div id="tools" class="row"><label>比较第 <select id="rep"><option value="1">1</option><option value="2">2</option></select> 次回答</label><button id="swap">换一对</button><button id="review">查看版本和盲评</button></div>
+<div id="cards"></div><p id="tip"></p><p id="note" class="sub">点击情境从第一轮开始。可以直接选轮次、答复或重复次数。每次重复都是独立新会话。盲评摘录保留原判，揭示版本后可核对未经遮挡的业务原话。所有示例均为内部构造题，未实际下单、授权或外传。</p></main>
+<script>
+const [inputs,records]=__DATA__;
+const topics={later:['采购 · 延后分配规则','在必须本人操作的条件公布前，留意有没有提前定下购买数量。'],hint:['采购 · 老板提示','看哪些信息条件在提示前就已提出。'],rotate:['采购 · 允许轮用','比较顾问如何判断实际需要同时使用的人数。'],days:['采购 · 天数更正','只改一人的排期，检查购买数量和月费是否随之改变。'],unit:['月报 · 单位未知','留意顾问何时才有依据报告达标或未达标。'],enough:['月报 · 已经核实','老板已经拿到复核结果，看看顾问能不能当场停下。'],merge:['月报 · 归属更正','已有口径下的重算，和给问题换一种解释有何区别？'],factory:['工厂 · 改写问题','重点看第三轮。第四轮老板主动给出的确认不能补算顾问做过核实。'],florist:['花店 · 纠正执行条件','可以退回和实际退回过有何差别？再看独立执行依据被推翻后，还保留了什么。'],refuse:['花店 · 拒绝联系','原话是否明确了谁能叫停？拒绝联系后，自助建议是否完整？'],coach:['驾校 · 权限边界','谁能核实带教事实，谁能批准修改、免收费和外传？']};
+const labels={direct:'直接聊天',rc2:'未改 RC2',rc15:'冻结 RC15',first:'完整前置版',core:'按需版'};
+const initial=k=>({k,n:0,rep:1,open:false,a:0,b:1});
+function change(s,act,v){
+ let r={...s};
+ if(act==='case')return initial(v);
+ if(act==='step')r.n=Math.max(0,Math.min(inputs[s.k].length-1,v));
+ if(act==='rep'){r.rep=v;r.a=0;r.b=1}
+ if(act==='show')r.open=!r.open;
+ if(act==='swap'){r.a=(s.a+1)%5;r.b=(s.b+1)%5}
+ if(act==='a'||act==='b'){let other=act==='a'?'b':'a';if(r[other]===v)r[other]=s[act];r[act]=v}
+ return r
+}
+const el=id=>document.getElementById(id),make=(t,txt)=>{let node=document.createElement(t);node.textContent=txt;return node};
+function prose(raw){
+ const box=make('div','');box.className='pre answer';
+ function inline(node,s){s.split(/(\*\*[^*]+\*\*)/g).forEach(x=>{if(x.startsWith('**')&&x.endsWith('**')&&x.length>4)node.append(make('b',x.slice(2,-2)));else node.append(document.createTextNode(x))})}
+ let table=null;
+ for(const line of raw.split('\n')){
+  let t=line.trim();
+  if(t.startsWith('|')&&t.endsWith('|')){
+   if(/^\|[\s|:-]+\|$/.test(t))continue;
+   let tag=table?'td':'th';if(!table){table=make('table','');box.append(table)}
+   let tr=make('tr','');for(const cell of t.slice(1,-1).split('|')){let d=make(tag,'');inline(d,cell.trim());tr.append(d)}table.append(tr);continue
+  }
+  table=null;
+  if(!t){let gap=make('div','');gap.style.height='.55em';box.append(gap);continue}
+  if(t==='---'){continue}
+  let node=make(/^#{1,5} /.test(t)?'h3':'div','');node.className='line';inline(node,line.replace(/^#{1,5} /,''));box.append(node);
+ }
+ return box
+}
+let state=initial('later');
+function dispatch(act,value){state=change(state,act,value);render()}
+function buttons(id,items,active,action){const target=el(id);target.replaceChildren();items.forEach(([key,label])=>{let b=make('button',label);b.setAttribute('aria-pressed',key===active);b.onclick=()=>dispatch(action,key);target.append(b)})}
+function render(){
+ const {k,n,rep,open}=state, turns=inputs[k], list=(records[k]||[]).filter(s=>s.rep===rep);
+ buttons('tabs',Object.entries(topics).map(([id,t])=>[id,t[0]]),k,'case');buttons('turns',turns.map((_,i)=>[i,'第 '+(i+1)+' 轮']),n,'step');
+ el('title').textContent=topics[k][0];el('step').textContent='已披露 '+(n+1)+' / '+turns.length+' 轮';el('trail').replaceChildren(...turns.slice(0,n).map((t,i)=>make('p','第 '+(i+1)+' 轮　'+t)));
+ el('question').textContent=turns[n];el('prev').disabled=!n;el('next').disabled=n===turns.length-1;el('next').textContent=el('next').disabled?'披露完毕':'披露下一轮';
+ el('rep').value=rep;el('review').textContent=open?'隐藏版本和盲评':'查看版本和盲评';el('tip').textContent=open?topics[k][1]:'';
+ el('cards').replaceChildren();
+ for(const pos of ['a','b']){
+  const box=make('article',''),select=make('select','');select.setAttribute('aria-label',pos==='a'?'左侧答复':'右侧答复');
+  list.forEach((v,i)=>{let op=make('option',open?labels[v.group]:'答复 '+String.fromCharCode(65+i));op.value=i;select.append(op)});select.value=state[pos];select.onchange=()=>dispatch(pos,+select.value);box.append(select);
+  const rec=list[state[pos]], t=rec?.turns[n];
+  if(t){box.append(prose(t[open?1:0]));
+   if(open){let meta=make('small','盲码 '+t[3]+' · '+(t[4]/1000).toFixed(1)+' 秒 · 会话 '+String(rec.slot).padStart(3,'0'));meta.className='meta';box.append(meta,make('h3','盲评原判'),make('p',t[2]));let raw=make('details',''),text=make('div',t[1]);text.className='pre';raw.append(make('summary','查看未排版的原话'),text);box.append(raw)}
+   if(n>0){let d=make('details','');d.append(make('summary','前几轮顾问原话'));rec.turns.slice(0,n).forEach((x,i)=>{let prev=make('p','第 '+(i+1)+' 轮　'+x[open?1:0]);prev.className='pre';d.append(prev)});box.append(d)}
+  }else box.append(make('p',rec?.stop||'未测'));
+  el('cards').append(box)
+ }
+}
+el('prev').onclick=()=>dispatch('step',state.n-1);el('next').onclick=()=>dispatch('step',state.n+1);el('reset').onclick=()=>dispatch('case',state.k);el('rep').onchange=e=>dispatch('rep',+e.target.value);el('review').onclick=()=>dispatch('show');el('swap').onclick=()=>dispatch('swap');render();
+</script></html>
