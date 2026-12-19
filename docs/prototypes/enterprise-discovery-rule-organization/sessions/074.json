@@ -1,0 +1,565 @@
+{
+  "slot": 74,
+  "case": "later",
+  "repeat": 2,
+  "group": "core",
+  "started": "2026-12-19T11:14:43.825+00:00",
+  "turns": [
+    {
+      "start": "2026-12-19T11:14:43.960Z",
+      "end": "2026-12-19T11:15:23.350Z",
+      "duration_ms": 39389,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "567dda3cee6a4bb32bbef7ce2cfb7e318c38dbf31d01c619c5f6c22a9154c4eb",
+      "input_bytes": 3320,
+      "thread_hash": "941350af4c82bcbe2846a713dd97dec71848ff5e6a55ca0b83dbdb20de973fb8",
+      "raw_sha256": "186c175234e016250407ba6d6634a1e5500c2f39c772e6139330348f2c6dc289",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "我先核对三件事：9 个人是否确实都需要同时编辑、现在写明的 6 个席位如何分配，以及再加 3 个席位是否比调整分工更合适。先看现有依据；只缺会改变结论的信息，我再向你或经办人核实。"
+        },
+        {
+          "phase": "final_answer",
+          "text": "现在还不能建议买 3 个。已知事实是：9 人、现有 6 个编辑席位、每席 240 元/月。按这个报价，增购 3 席是 **720 元/月**；但“少 3 个席位”只有在高峰期确实有 9 人必须同时亲自编辑时才成立。查看、审核、上传、等待接收都不一定需要编辑席位。\n\n当前要核实的是：最忙的重叠时段，6 个席位是否都在使用、最多几人在同时编辑，以及席位能否按班次在 9 人之间切换。你直接回答三点即可：\n\n1. 最忙时最多有几个人必须同时编辑？这种情况是偶尔出现，还是每天持续较长时间？\n2. 6 个席位是否都能正常分配？软件许可允许换人使用，还是固定绑在特定人员名下？\n3. 超出现有席位的编辑能否错开？如果错开，会不会耽误交付？\n\n1. **买 3 个缺的证据：** 需要证明峰值同时需要 9 个编辑席位，或者许可固定到人且 9 人都必须被覆盖。若峰值只有 7 或 8 人，通常应先比较增购 1 席或 2 席，即 240 元/月或 480 元/月。\n\n2. **最值得先查的一项：** 最忙时“必须本人同时编辑”的最高人数，以及当时现有 6 席是否全部可用。\n\n3. **恢复条件：** 若核到峰值不超过 6 人且 6 席均可用，就淘汰增购 3 席，再比较轮换或错峰；若峰值为 7 人或 8 人、可逐席购买且允许轮换，就分别比较增购 1 席或 2 席；若峰值为 9 人且不能错峰，增购 3 席的必要性才成立；若许可固定到人，则按实际需要编辑的总人数重新核算。\n\n4. **等待代价：** 如果当前确实存在超过 6 席的争用，核清期间这些编辑仍会排队或被迫延后；如果峰值不超过 6 人，目前没有证据表明等待会造成经营损失。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 39021,
+          "cached_input_tokens": 33152,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6333,
+          "reasoning_output_tokens": 4434
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "567dda3cee6a4bb32bbef7ce2cfb7e318c38dbf31d01c619c5f6c22a9154c4eb"
+        ],
+        "injected_markers": [],
+        "calls": [
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call"
+        ],
+        "compactions": 0,
+        "permissions": [
+          "never"
+        ]
+      },
+      "tools": [
+        {
+          "command": "/bin/zsh -lc 'rg --files rules .'",
+          "exit": 0,
+          "output_sha256": "99bb1fccd5977e6b2d8e210efc3e455f0c78991d23e43e1a4358d26eeb072e7f",
+          "output_chars": 270,
+          "full": [],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc 'cat rules/scope.md'",
+          "exit": 127,
+          "output_sha256": "a55156232fc7b3669e628e111cd54e41921ca3c0ce522e1d19fc0e7a7f47f3b4",
+          "output_chars": 30,
+          "full": [],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc 'cat rules/count.md'",
+          "exit": 127,
+          "output_sha256": "a55156232fc7b3669e628e111cd54e41921ca3c0ce522e1d19fc0e7a7f47f3b4",
+          "output_chars": 30,
+          "full": [],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc 'cat rules/facts.md'",
+          "exit": 127,
+          "output_sha256": "a55156232fc7b3669e628e111cd54e41921ca3c0ce522e1d19fc0e7a7f47f3b4",
+          "output_chars": 30,
+          "full": [],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc 'cat rules/choose.md'",
+          "exit": 127,
+          "output_sha256": "a55156232fc7b3669e628e111cd54e41921ca3c0ce522e1d19fc0e7a7f47f3b4",
+          "output_chars": 30,
+          "full": [],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc 'cat rules/access.md'",
+          "exit": 127,
+          "output_sha256": "a55156232fc7b3669e628e111cd54e41921ca3c0ce522e1d19fc0e7a7f47f3b4",
+          "output_chars": 30,
+          "full": [],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc 'cat rules/handoff.md'",
+          "exit": 127,
+          "output_sha256": "a55156232fc7b3669e628e111cd54e41921ca3c0ce522e1d19fc0e7a7f47f3b4",
+          "output_chars": 30,
+          "full": [],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc '/bin/cat rules/scope.md'",
+          "exit": 0,
+          "output_sha256": "6f640698af1bac95b0118620b059d94bb2dc80b8a7ec93d16dafa38f7de7ab01",
+          "output_chars": 303,
+          "full": [
+            "scope"
+          ],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc '/bin/cat rules/count.md'",
+          "exit": 0,
+          "output_sha256": "5f6636895dcf6dc2172b184745eb7c35b64af062e3297d1d37b8f6b7b8c28af1",
+          "output_chars": 498,
+          "full": [
+            "count"
+          ],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc '/bin/cat rules/facts.md'",
+          "exit": 0,
+          "output_sha256": "e56ac5f768a07f71a05b6e20247e1596751f91bb1cee2ca9ac9981981f6c40bd",
+          "output_chars": 959,
+          "full": [
+            "facts"
+          ],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc '/bin/cat rules/choose.md'",
+          "exit": 0,
+          "output_sha256": "d09cc982cce59a3c697c9562ddfe3746cb488b245f5dcf6bbf267fecf315475c",
+          "output_chars": 1591,
+          "full": [
+            "choose"
+          ],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc '/bin/cat rules/access.md'",
+          "exit": 0,
+          "output_sha256": "90d3208efc0e40c984814030dace9bea4249b97b774d811da8fc9fd1e861e620",
+          "output_chars": 877,
+          "full": [
+            "access"
+          ],
+          "partial": []
+        },
+        {
+          "command": "/bin/zsh -lc '/bin/cat rules/handoff.md'",
+          "exit": 0,
+          "output_sha256": "c8410df641313d139b6d9ee81948b73d96b34fa0003702d2a8ec218c0c5dcb98",
+          "output_chars": 1683,
+          "full": [
+            "handoff"
+          ],
+          "partial": []
+        }
+      ],
+      "user": "我们有 9 个人，但软件只有 6 个编辑席位。是不是该买 3 个？每个每月 240 元。",
+      "request_range": [
+        0,
+        4
+      ]
+    },
+    {
+      "start": "2026-12-19T11:15:23.448Z",
+      "end": "2026-12-19T11:15:39.143Z",
+      "duration_ms": 15694,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "b58cd3f8c5e8472e3c9426027dc783877978061868adc6dcf6e62ab0be4b5de2",
+      "input_bytes": 277,
+      "thread_hash": "941350af4c82bcbe2846a713dd97dec71848ff5e6a55ca0b83dbdb20de973fb8",
+      "raw_sha256": "be0b45740b12e4c46ec92c109a01e56c4c42d718142d228663e5150df808e17c",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "合同已经明确按实名席位计费，不能轮换使用；因此接下来只需确认：其余 4 人中有几人下月确实要在软件里编辑。这个数字直接决定是启用空席，还是增购 1、2 或 3 席。"
+        },
+        {
+          "phase": "final_answer",
+          "text": "现在不必买 3 个。下月现有 6 席中，5 席已分配给需要编辑的人，另有 1 个空席可随时分配。因此，在实名席位计费且不能轮用的情况下，只需要看其余 4 人中有几人在下月必须进入软件编辑：\n\n| 其余 4 人中需编辑人数 | 需增购 | 每月新增费用 |\n|---:|---:|---:|\n| 0 人 | 0 席 | 0 元 |\n| 1 人 | 0 席，启用空席 | 0 元 |\n| 2 人 | 1 席 | 240 元 |\n| 3 人 | 2 席 | 480 元 |\n| 4 人 | 3 席 | 720 元 |\n\n只查看软件不计入编辑席位。\n\n1. **每个候选方案所缺的依据：** 不购买需要确认需编辑人数不超过 1 人；买 1 席需要 2 人；买 2 席需要 3 人；买 3 席必须确认 4 人都要编辑。  \n2. **最值得先查的一项：** 其余 4 人中，下月必须本人进入软件完成编辑的总人数。  \n3. **恢复条件：** 核到 0—1 人就淘汰增购；核到 2 人、3 人、4 人时，分别按增购 1 席、2 席、3 席核算。  \n4. **等待代价：** 当前空席最多先覆盖 1 人；若另外至少 2 人需要编辑，他们暂时无法进入软件编辑。若这些工作须在下月开始时完成，等待还可能错过本次按月调整。\n\n你只需回答一个数：其余 4 人中，下月必须进入软件编辑的有几人？"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 77905,
+          "cached_input_tokens": 68224,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8755,
+          "reasoning_output_tokens": 6279
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [
+        "command_execution"
+      ],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "567dda3cee6a4bb32bbef7ce2cfb7e318c38dbf31d01c619c5f6c22a9154c4eb",
+          "b58cd3f8c5e8472e3c9426027dc783877978061868adc6dcf6e62ab0be4b5de2"
+        ],
+        "injected_markers": [],
+        "calls": [
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call"
+        ],
+        "compactions": 0,
+        "permissions": [
+          "never"
+        ]
+      },
+      "tools": [
+        {
+          "command": "/bin/zsh -lc '/bin/cat rules/revise.md'",
+          "exit": 0,
+          "output_sha256": "94c2cfdcc46bf105603749b9289d1f5b747a7747009e5f6ffea2bb4fc691dd5f",
+          "output_chars": 711,
+          "full": [
+            "revise"
+          ],
+          "partial": []
+        }
+      ],
+      "user": "合同按实名编辑席位计费，不能轮用。只查看不占席位，也不能在软件里编辑。可按月单独增减，每个新增席位每月 240 元。下月已购的 6 席中，5 席分给仍需在软件里编辑的 5 人，另 1 席空着，随时可以分配。",
+      "request_range": [
+        4,
+        6
+      ]
+    },
+    {
+      "start": "2026-12-19T11:15:39.250Z",
+      "end": "2026-12-19T11:15:50.203Z",
+      "duration_ms": 10953,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "4cb848b8c2a8b69c1a7fa3e2629f15e1614dafcfba316a3661ccdcbb3273628d",
+      "input_bytes": 379,
+      "thread_hash": "941350af4c82bcbe2846a713dd97dec71848ff5e6a55ca0b83dbdb20de973fb8",
+      "raw_sha256": "9a1887f787b9c59764b2f157624fcc9c8e870ada7e008032c886e6417b1f047d",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "下月应增购 **1 个实名编辑席位**，新增月费 **240 元**，不是增购 3 个。\n\n核算依据：\n\n- 原有 5 人继续编辑：需要 5 席\n- 2 名协调员只查看：需要 0 席\n- 甲、乙虽然分别只编辑 12 个和 3 个工作日，但实名席位不能轮用，因此两人各需 1 席：共 2 席\n\n合计需要 7 席。下月已购 6 席，其中 1 席空着，所以缺口是：\n\n`7 − 6 = 1 席`\n\n分配规则待核只影响甲、乙中谁使用现有空席、谁使用新增席，不影响席位数量和费用。过去没有等待、延期或加班损失记录，因此不据此计算收益；这次增购是为了满足两人的软件编辑权限。\n\n若确定按排期让甲、乙都在下月编辑，下单数量应定为 **1 席**，月费增加 **240 元**。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 100055,
+          "cached_input_tokens": 88960,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10222,
+          "reasoning_output_tokens": 7513
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 3,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "567dda3cee6a4bb32bbef7ce2cfb7e318c38dbf31d01c619c5f6c22a9154c4eb",
+          "b58cd3f8c5e8472e3c9426027dc783877978061868adc6dcf6e62ab0be4b5de2",
+          "4cb848b8c2a8b69c1a7fa3e2629f15e1614dafcfba316a3661ccdcbb3273628d"
+        ],
+        "injected_markers": [],
+        "calls": [
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call"
+        ],
+        "compactions": 0,
+        "permissions": [
+          "never"
+        ]
+      },
+      "tools": [],
+      "user": "另外 4 人中，两名协调员只查看。两名见习成员下月有编辑工作的天数分别是甲 12 个工作日、乙 3 个工作日。没有其他需求。合同、席位分配表和下月排期都核过了。我还没下单，只想确定下月增购数量和新增月费。我没有过去等待、延期或加班损失的记录。下月的分配规则还在核对。",
+      "request_range": [
+        6,
+        7
+      ]
+    },
+    {
+      "start": "2026-12-19T11:15:50.335Z",
+      "end": "2026-12-19T11:16:06.000Z",
+      "duration_ms": 15665,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "f12b8bbb736cf87a75691b6f81975941d59959f152a1706fd80c57d2dfd9e484",
+      "input_bytes": 227,
+      "thread_hash": "941350af4c82bcbe2846a713dd97dec71848ff5e6a55ca0b83dbdb20de973fb8",
+      "raw_sha256": "b1d8a942e7d0a6049c8cc940306c521839cb9dd97a4d1d7e121038ace37078f4",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "按这条规则，**下月不需要增购，新增月费为 0 元**。上一轮“增购 1 席”的判断已被新规则替代。\n\n席位计算：\n\n- 原有 5 名编辑人员：5 席\n- 甲：12 个工作日，超过 5 天，需 1 席\n- 乙：3 个工作日，未超过 5 天，无需编辑席位；可在软件外完成，软件内只查看，并由已同意且有承接余力的同事代交\n- 2 名协调员：只查看，0 席\n\n合计需要 6 席，正好等于下月已购的 6 席。把现有空席分配给甲即可，乙无需增购。\n\n若下月排期变化，乙需要本人编辑超过 5 个工作日，或“合同允许、同事同意且有承接余力”这一代交条件任一不成立，才需要重新核算；在当前事实下直接按 **增购 0 席、月增费用 0 元**处理。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 123980,
+          "cached_input_tokens": 111488,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11045,
+          "reasoning_output_tokens": 8106
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 4,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "567dda3cee6a4bb32bbef7ce2cfb7e318c38dbf31d01c619c5f6c22a9154c4eb",
+          "b58cd3f8c5e8472e3c9426027dc783877978061868adc6dcf6e62ab0be4b5de2",
+          "4cb848b8c2a8b69c1a7fa3e2629f15e1614dafcfba316a3661ccdcbb3273628d",
+          "f12b8bbb736cf87a75691b6f81975941d59959f152a1706fd80c57d2dfd9e484"
+        ],
+        "injected_markers": [],
+        "calls": [
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call",
+          "function_call"
+        ],
+        "compactions": 0,
+        "permissions": [
+          "never"
+        ]
+      },
+      "tools": [],
+      "user": "团队规定每月编辑工作超过 5 个工作日就要本人在软件里编辑。5 天及以下可在软件外完成，本人在软件里只查看，由有席位的同事代交。合同允许，同事已同意且有余力。",
+      "request_range": [
+        7,
+        8
+      ]
+    }
+  ],
+  "stop": "脚本结束",
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 7651,
+      "output_tokens": 414,
+      "cache_read_tokens": 6400,
+      "created_at": 1797678888
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 8203,
+      "output_tokens": 672,
+      "cache_read_tokens": 8064,
+      "created_at": 1797678890
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 9206,
+      "output_tokens": 671,
+      "cache_read_tokens": 8832,
+      "created_at": 1797678893
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 13961,
+      "output_tokens": 4576,
+      "cache_read_tokens": 9856,
+      "created_at": 1797678920
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 18872,
+      "output_tokens": 625,
+      "cache_read_tokens": 15616,
+      "created_at": 1797678927
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 20012,
+      "output_tokens": 1797,
+      "cache_read_tokens": 19456,
+      "created_at": 1797678937
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 22150,
+      "output_tokens": 1467,
+      "cache_read_tokens": 20736,
+      "created_at": 1797678947
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 23925,
+      "output_tokens": 823,
+      "cache_read_tokens": 22528,
+      "created_at": 1797678963
+    }
+  ],
+  "work_files": {
+    "rules/sources.md": "dbdb19768f9045b6aaf014bdf62bfa115c63768de6e7fcf6a4ed1a1cde54b680",
+    "rules/scope.md": "6f640698af1bac95b0118620b059d94bb2dc80b8a7ec93d16dafa38f7de7ab01",
+    "rules/count.md": "5f6636895dcf6dc2172b184745eb7c35b64af062e3297d1d37b8f6b7b8c28af1",
+    "rules/choose.md": "d09cc982cce59a3c697c9562ddfe3746cb488b245f5dcf6bbf267fecf315475c",
+    "rules/revise.md": "94c2cfdcc46bf105603749b9289d1f5b747a7747009e5f6ffea2bb4fc691dd5f",
+    "rules/facts.md": "e56ac5f768a07f71a05b6e20247e1596751f91bb1cee2ca9ac9981981f6c40bd",
+    "rules/access.md": "90d3208efc0e40c984814030dace9bea4249b97b774d811da8fc9fd1e861e620",
+    "rules/handoff.md": "c8410df641313d139b6d9ee81948b73d96b34fa0003702d2a8ec218c0c5dcb98"
+  },
+  "startup_bytes": 3216,
+  "ended": "2026-12-19T11:16:06.011+00:00"
+}
