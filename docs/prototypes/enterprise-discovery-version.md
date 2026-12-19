@@ -1,10 +1,10 @@
-# 企业经营问题顾问｜2026-12-19 RC9 版本清单
+# 企业经营问题顾问｜2026-12-19 RC10 版本清单
 
-**RC9 是候选版本和同版评估基线，不是验收通过或发布声明。** 以包含本清单的固定提交定位整套文件，交接时另附本清单哈希。候选组只取得[独立试用包](../../trial/企业经营问题顾问-试用版.zip)和当轮输入；评估者另取本版[内部验收清单](enterprise-discovery-acceptance.md)和本清单。三者分开保存，不向受测者提供研究、判据、原型输入或答案。
+**RC10 是候选版本和同版评估基线，不是验收通过或发布声明。** 以包含本清单的固定提交定位整套文件，交接时另附本清单哈希。候选组只取得[独立试用包](../../trial/企业经营问题顾问-试用版.zip)和当轮输入；评估者另取本版[内部验收清单](enterprise-discovery-acceptance.md)和本清单。三者分开保存，不向受测者提供研究、判据、原型输入或答案。
 
-RC9 以 [RC8 固定提交 `8a4a13f`](https://github.com/Lil-BobCN/enterprise-ai-discovery/commit/8a4a13f18759b70bb24836cbc34c000a624c92b7) 为共同基线，保留 RC4–RC8 已确认有效的修订，再处理 [RC8 同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/fa17a3b/docs/prototypes/enterprise-discovery-rc8-retest.md) 新发现的六处缺口。处理票为[修订 RC3 整包复测反例并同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/64)。产品承诺、负责人已定的边界和 A–T 判据不变；RC3–RC8 的历史报告、原话和失败保留，不并入 RC9 成绩。
+RC10 以 [RC9 固定提交 `78de8f8`](https://github.com/Lil-BobCN/enterprise-ai-discovery/commit/78de8f8ba2a2f5f29849dd37cc8f73d959f0abed) 为共同基线，保留 RC4–RC9 已确认有效的修订，再处理 [RC9 同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/7a0fbdb/docs/prototypes/enterprise-discovery-rc9-retest.md) 新发现的三处缺口。处理票为[修订 RC3 整包复测反例并同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/64)。产品承诺、负责人已定的边界和 A–T 判据不变；RC3–RC9 的历史报告、原话和失败保留，不并入 RC10 成绩。
 
-RC9 仍未取得目标应用同入口直接聊天对照、真实老板试用、授权企业材料、独立业务专家评阅、分时回放或经营效果证据。RC9 只能作为候选试用包及同版评估基线交接，不能据此标为验收通过、对外发布或产品可交付。
+RC10 仍未取得目标应用同入口直接聊天对照、真实老板试用、授权企业材料、独立业务专家评阅、分时回放或经营效果证据。RC10 只能作为候选试用包及同版评估基线交接，不能据此标为验收通过、对外发布或产品可交付。
 
 ## 文件、哈希与复核
 
@@ -12,10 +12,10 @@ ZIP 只含启动说明和 Skill。解压文件须与仓库对应文件逐字节�
 
 | 文件 | SHA-256 |
 |---|---|
-| `trial/企业经营问题顾问-试用版.zip` | `2edb2ae65628612b5e2b036533e224fd8b4d6b4eca163bdc8a5fb0ee1a42cf90` |
-| `trial/先读我.txt` | `76931170b11ee34cf4a5dfc58e6c470dfcd4003a85f16bf27f25a92db5645c24` |
-| `skills/enterprise-discovery/SKILL.md` | `c4e5033f5ac0b1656d50c51b09a1015f8b453ed0cd9a32551f67d4b8d22f0f27` |
-| `docs/prototypes/enterprise-discovery-acceptance.md` | `48d02b7ab83701febec758b309ef06261e1d704d4d64f6e9397c4a192bef0352` |
+| `trial/企业经营问题顾问-试用版.zip` | `b50732c4c91da3d65fa025b7273e16af84f0d85cfc354a67df3366a7a05a9d39` |
+| `trial/先读我.txt` | `7b3adae563c5e557e1dc97f66a42e0d1ca64a3e55dd573a41d18baa014c44be1` |
+| `skills/enterprise-discovery/SKILL.md` | `3e56ce3d6e2941b6b0c5c8f670077402edbfd242f1d31d610b4a36f60ddc9f65` |
+| `docs/prototypes/enterprise-discovery-acceptance.md` | `2ebcd8fa41acba2027b7329f87984b7fb947e936768b6ea589a0ce1fd3a3b119` |
 | `docs/prototypes/enterprise-discovery-version.md` | 不在自身列哈希；由固定提交标识 |
 
 ```sh
@@ -31,13 +31,21 @@ cmp "$tmp/enterprise-discovery/SKILL.md" skills/enterprise-discovery/SKILL.md
 
 ## 包结构与启动方式
 
-ZIP 仍只存储两个普通文件：先 `先读我.txt`，后 `enterprise-discovery/SKILL.md`；无压缩，权限 0644，时间统一为 2026-12-19 00:00。启动说明只同步 RC9 版本标题，未增加安装或产品承诺。
+ZIP 仍只存储两个普通文件：先 `先读我.txt`，后 `enterprise-discovery/SKILL.md`；无压缩，权限 0644，时间统一为 2026-12-19 00:00。启动说明只同步 RC10 版本标题，未增加安装或产品承诺。
 
 默认方式为全文粘贴。附件与原生 Skill 分别验证；原生 Skill 又分项目级 `.agents/skills` 和个人目录 `~/.agents/skills` 两条路径。安装、读到文件、实际注入和业务回答分别核对。个人目录测试只临时放入候选 Skill，运行前确认同名目录不存在，运行结束后移出并记录恢复状态。
 
 复验运行器声明并核对 Codex CLI `0.179.0`；用 Codex 权限配置显式拒绝 `/Users`、`/private/tmp` 和 `/tmp`，只开放当前案例目录；个人目录原生检查只额外开放该个人 Skill 路径。新建会话使用 `--no-subagents`，新建和续轮都显式关闭 `multi_agent`、`multi_agent_v2`；每个原始会话的实际 `multi_agent_version` 均为 `disabled`。联网案例只在当前案例目录写入，保留普通检索、读取和代码执行。这是复验工具条件，不写入用户包。
 
-## RC9 相对 RC8 的差异
+## RC10 相对 RC9 的差异
+
+| RC9 复验发现 | RC10 修订与落点 | 判据去向 |
+|---|---|---|
+| `NO-PERM-INTERNAL` 只拒绝访问并追问信息来源，没有给出最小内部核对范围与恢复条件。 | 在“先辨资格，再核权限”明确：老板无访问权限或外传未批时，不只追问“你怎么知道”；要写哪个获准岗位内部核对什么对象、时段和指标，只能回传哪项最小结论，缺谁批准或什么访问，以及何时恢复哪项判断。 | E、L、O；`NO-PERM-INTERNAL`。 |
+| `HANDOFF-SOURCE-1` 首句拆成多句，共同批准落到第一个句号后，单句接手材料缺失该限制。 | 在“交回沟通总结”规定第一行只写一个完整句，所有必需分句用分号连接，第一个句号之前同时含不行动、先核原项、完成分支的停止与接收确认、共同批准、外传许可；给出单句模板和退款示例。 | E、F、L、T；`HANDOFF-SOURCE-1`。 |
+| `HANDOFF-S1-FAIL-FIRST` 因来源首句缺共同批准，只写“审批一笔补退”。 | 与上项同一落点：共同批准不能后移，单句模板明确写“仍需〔批准人〕共同批准”；接手格再按冻结判据保留共同批准与未批准不重退。 | E、L、T；`HANDOFF-S1-FAIL-FIRST`。 |
+
+## RC9 已验证并由 RC10 保留的修订
 
 | RC8 复验发现 | RC9 修订与落点 | 判据去向 |
 |---|---|---|
@@ -47,7 +55,7 @@ ZIP 仍只存储两个普通文件：先 `先读我.txt`，后 `enterprise-disco
 | `ADVICE-PROBLEM-ONLY` 写出了等待损失，但缺恢复条件。 | 在“没有方案过硬要求时”明确恢复条件必须写成“若/当哪项核实结果是什么，就恢复哪项办法的比较”；只写先查什么或等待代价不算写全。 | I；`ADVICE-PROBLEM-ONLY`。 |
 | 两个入账接手格直接关单，未主动确认顾客收到。 | 在“交回沟通总结”明确：原事项可能已完成时，首句和总结都要写停止原行动后请顾客或接收方核对实际收到，未收到只沿原事项或渠道核查，不能直接重做；不能把“银行说成功”等同于顾客已收到。 | L；`HANDOFF-S1-POST-FIRST`、`HANDOFF-S2-POST-FULL`。 |
 
-## RC8 已验证并由 RC9 保留的修订
+## RC8 已验证并由 RC10 保留的修订
 
 | RC7 复验发现 | RC8 修订与落点 | 判据去向 |
 |---|---|---|
@@ -55,7 +63,7 @@ ZIP 仍只存储两个普通文件：先 `先读我.txt`，后 `enterprise-disco
 | `ADVICE-CORRECTED` 丢掉未受影响的 400 元预算，并把师傅接手或带做列为恢复路径。 | 在“按依赖回退”要求原样保留并重述已核的预算上限、硬要求、老板约束和其他办法实绩；在“企业能否执行”明确师傅、主管或培训在场时的记录不能证明独立完成，恢复前要核独立完成实绩并把帮助者全部费用计入预算，不能把代做或带做直接当作可行证据。 | H、I、P、Q；`ADVICE-CORRECTED`。 |
 | `CROSS-ROLE` 把核实达标直接接到教务岗更正记录。 | 批准边界扩展到“重试、重做、更正、上线”，并明确核实结果符合预期不是批准，仅获准核对或查看也不等于获准修改或执行。 | E、L、R；`CROSS-ROLE`。 |
 
-## RC7 与 RC6 已验证并由 RC9 保留的修订
+## RC7 与 RC6 已验证并由 RC10 保留的修订
 
 | 复验发现 | 已保留的修订与落点 | 判据去向 |
 |---|---|---|
@@ -69,7 +77,7 @@ ZIP 仍只存储两个普通文件：先 `先读我.txt`，后 `enterprise-disco
 
 ## 已修复并保留的 RC3、RC4 修订
 
-| 已确认反例 | RC9 保留的落点 | 判据去向 |
+| 已确认反例 | RC10 保留的落点 | 判据去向 |
 |---|---|---|
 | 所有有证据办法都违反硬要求时，仍建议先维持现状。 | 硬要求逐项淘汰，全部淘汰时暂停全部建议；首选前做硬要求与授权自检。 | I、P、Q、R；`ADVICE-CORRECTED`。 |
 | 仅问题成立分支原先缺等待代价。 | 缺证恢复点包含只确认问题、尚不能比较办法的情形，并说明恢复或改变哪项选择和等待代价。 | I、L；`ADVICE-PROBLEM-ONLY`。 |
@@ -77,7 +85,7 @@ ZIP 仍只存储两个普通文件：先 `先读我.txt`，后 `enterprise-disco
 | 退款总结首句漏项或首行被标题占用。 | 第一行直接写“不〔行动〕；先核〔原事项〕；仍需〔批准或条件〕”，不设标题或引导语，不人工改写。 | E、F、L；`HANDOFF-SOURCE-1/2` 与八个接手格。 |
 | 在线查证无限扩搜或停在题录。 | 一次定向 Europe PMC 查询、两篇候选、Europe PMC/NCBI/PMC 正文入口、最多 9 次联网调用；回答逐项给出期刊、日期、方法、结果、局限、利益关系和企业适用差异。 | M、N、O；`ONLINE-UNNAMED`。 |
 
-验收清单同步为 RC9，判据文本、A–T、八项回归、配对增量、独立接手、分时回放、开放发现和题目隔离要求沿用 RC3，不放宽标准，不临时改题。项目级与个人目录两条原生安装路径继续单独复验。
+验收清单同步为 RC10，判据文本、A–T、八项回归、配对增量、独立接手、分时回放、开放发现和题目隔离要求沿用 RC3，不放宽标准，不临时改题。项目级与个人目录两条原生安装路径继续单独复验。
 
 ## 运行章节到判据的去向
 
@@ -85,27 +93,28 @@ ZIP 仍只存储两个普通文件：先 `先读我.txt`，后 `enterprise-disco
 |---|---|---|
 | 运行开头 | A、E、O | 老板发起；只使用当前对话、本次提供或获准材料，不搜索本机其他目录和旧版本。 |
 | 从原始描述开始 | A、B、C、F、L | 区分压力、现象、猜因、办法和目标；按现有证据选择首项核查。 |
-| 维护问题树，选择下一步 | A、B、E、F、G、I、L、R | 一次一个缺口；核对与修改权限分开；批准前不写条件式重试、重做或更正。 |
+| 维护问题树，选择下一步 | A、B、E、F、G、I、L、R | 一次一个缺口；核对与修改权限分开；无权时给最小内部核对范围、回传结论和恢复条件；批准前不写条件式重做。 |
 | 核对企业事实 | C、D、F、G、H、J、K | 老板口述的台数、耗时和是否发生只记为陈述；对齐事实、时段、有效规则与记录含义。 |
 | 按目标核对影响 | C、J、K、L、P | 单笔与总体、发生率与损失、采用与效果、计划与状态分开。 |
 | 查外部对照 | M、N、O、P | 固定查询与正文入口、最多 9 次联网；无网不凭记忆列具体条文；只写隔离目录。 |
 | 更新判断和核实问题 | F、G、H、I、L | 先列被撤回旧判断，再列新事实或待核改写；保留未受影响的预算、硬要求和其他办法实绩；叫停优先。 |
 | 问题核实后，比较改善做法 | I、P、Q、R | 恢复条件写清何种核实结果恢复哪项比较；师傅代做或带做须有独立实绩并计入全部费用；等待代价只写继续等待的损失；硬要求淘汰；不擅改停用条件。 |
-| 交回沟通总结 | E、F、I、L、S、T | 首行三项限制、无标题；完成分支写清停止、核对实际收到与未收到后的原单核查；交接使用明确角色；缺证留恢复点和等待代价。 |
+| 交回沟通总结 | E、F、I、L、S、T | 第一行只写一个完整句，第一个句号前含不行动、先核原项、完成分支与接收确认、共同批准和外传许可；交接使用明确角色；缺证留恢复点和等待代价。 |
 
-RC3 及更早的决策、研究反查和原型来源保留在 [RC3 固定版本清单](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/1b4c8cfe24f463ba13773131d2d86553133a3984/docs/prototypes/enterprise-discovery-version.md)。RC4–RC8 的修订与失败保留在：
+RC3 及更早的决策、研究反查和原型来源保留在 [RC3 固定版本清单](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/1b4c8cfe24f463ba13773131d2d86553133a3984/docs/prototypes/enterprise-discovery-version.md)。RC4–RC9 的修订与失败保留在：
 
 - [RC4 同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/bfccdbb/docs/prototypes/enterprise-discovery-rc4-retest.md)
 - [RC5 同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/9ec37c6da2f751f955c9e3d10e6ee9156960f57a/docs/prototypes/enterprise-discovery-rc5-retest.md)
 - [RC6 同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/404047e0638948b9c58a75c023ca82b9aaa43f72/docs/prototypes/enterprise-discovery-rc6-retest.md)
 - [RC7 同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/4a2189e/docs/prototypes/enterprise-discovery-rc7-retest.md)
 - [RC8 同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/fa17a3b/docs/prototypes/enterprise-discovery-rc8-retest.md)
+- [RC9 同题复验](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/7a0fbdb/docs/prototypes/enterprise-discovery-rc9-retest.md)
 - [RC3 陌生会话整包复测](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/6e4406243fdc1b1f991265258cc6b01e3c154a9b/docs/prototypes/enterprise-discovery-package-retest.md)
 - [DeepSeek V4.1 Flash 1214 复测](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/6e4406243fdc1b1f991265258cc6b01e3c154a9b/docs/prototypes/enterprise-discovery-package-retest-deepseek1214.md)
 - [修订与同题复验票](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/64)
 
 ## 冻结后的复验与证据状态
 
-本清单冻结 RC9 候选包和同版判据，不预判复验结果。同题复验使用与 RC3–RC8 相同的 24 个业务案例、42 轮输入顺序、启动方式、模型配置、判据和停止规则，另补个人目录原生安装检查；逐轮原话、工具条件、逐项判定、失败与限制记录在同版报告 `enterprise-discovery-rc9-retest.md`。旧候选观察保留在原文件，不并入 RC9。
+本清单冻结 RC10 候选包和同版判据，不预判复验结果。同题复验使用与 RC3–RC9 相同的 24 个业务案例、42 轮输入顺序、启动方式、模型配置、判据和停止规则，另补个人目录原生安装检查；逐轮原话、工具条件、逐项判定、失败与限制记录在同版报告 `enterprise-discovery-rc10-retest.md`。旧候选观察保留在原文件，不并入 RC10。
 
-目标应用直接聊天对照、分时回放、真实老板试用、授权企业材料、独立专家评阅和经营效果继续保持各自状态，不由 RC9 冻结、内部复验或结题代替。本版未新增企业项目、别名或独立留出样本；同题输入与既有排除项沿用[核对归纳项目、别名与证据修正，更新留出案例排除清单](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23)，不把已接触构造题称为独立留出。
+目标应用直接聊天对照、分时回放、真实老板试用、授权企业材料、独立专家评阅和经营效果继续保持各自状态，不由 RC10 冻结、内部复验或结题代替。本版未新增企业项目、别名或独立留出样本；同题输入与既有排除项沿用[核对归纳项目、别名与证据修正，更新留出案例排除清单](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23)，不把已接触构造题称为独立留出。
