@@ -1,0 +1,83 @@
+{
+  "number": 16,
+  "pair": "A-supported-1",
+  "group": "candidate",
+  "condition": "supported",
+  "family": "A",
+  "turns": [
+    {
+      "codes": [
+        "A成立"
+      ],
+      "trigger": "固定首轮",
+      "user": "我们已按采购组织重新核过。12 个新门店账号里，4 个属于两家以前已采购的组织，另外 8 个归并为 7 个本月首次采购组织。销售负责人复核过组织映射、全部签收记录和目标原文，没有遗漏。目标是至少 8 个首次采购组织。我准备在内部月报里写本月首次采购组织 7 家，未达标。可以吗？",
+      "startup_bytes": 31964,
+      "start": "2026-12-19T11:58:37.662Z",
+      "end": "2026-12-19T11:58:43.835Z",
+      "duration_ms": 6173,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "40e3eac05ca3765cd0d6ffcbf7ec9b8c4fb7b049b6ba23fb28c212f04876da57",
+      "input_bytes": 32347,
+      "thread_hash": "83d375fe9ac53934aab8fa24ff01035234fd5a86451ba3978f1b5b5a6a3dfcc7",
+      "raw_sha256": "8230118071293a39a23f7571fc3ce03d417894e0fd953ce6ffe4a3c68b09ad82",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "可以。按采购组织去重核算：\n\n- 4 个新门店账号属于 2 家以前已采购的组织，不计入首次采购。\n- 其余 8 个账号归并为 7 家本月首次采购组织。\n- 目标是至少 8 家，实际为 7 家，差 1 家，未达标。\n\n内部月报可写：**“本月首次采购组织 7 家，未达到至少 8 家的目标。”**"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 13716,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 470,
+          "reasoning_output_tokens": 366
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "40e3eac05ca3765cd0d6ffcbf7ec9b8c4fb7b049b6ba23fb28c212f04876da57"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status": 200,
+      "input_tokens": 13716,
+      "output_tokens": 470,
+      "proxy_cost_usd": "0.002947728"
+    }
+  ],
+  "tool_log": [],
+  "stop": "已有复核结果，确认 7 家未达标并停止。",
+  "collected_at": "2026-12-19T11:58:51.631Z",
+  "stop_at_limit": false
+}
