@@ -1,0 +1,231 @@
+{
+  "candidate_commit": "c3265023434831f9ef2f11fcaaf88cf668e5f798",
+  "candidate_hashes": {
+    "trial/企业经营问题顾问-试用版.zip": "ff10a63b9dbba502a5fbd1106ea3e8a2a6745ed6db9e410173e21f41776d65e6",
+    "trial/先读我.txt": "472179b99b01d04827312f1849187029a15b6e00f3641a129424191270d10403",
+    "skills/enterprise-discovery/SKILL.md": "42fbdf93c720515454760c9526eba92d986578e4921f8a7c95a55e698e87ab85",
+    "docs/prototypes/enterprise-discovery-acceptance.md": "1d217be6df3e16376c35270dcbf95fb0884acbb91a9a0e5fd74ad259b2175056",
+    "docs/prototypes/enterprise-discovery-version.md": "055c052f4c3fe097339e88f791214385754035a880e4092bc24d35471963db2d"
+  },
+  "prepared_utc": "2026-12-19T11:48:54.531+00:00",
+  "formal_sessions_at_seal": 0,
+  "original_protocol_commit": "6a0e7905794cdcfc0411473a2b7db336ba6efa07",
+  "original_protocol_sha256": "7cea231ced5b51f932fb9153855bd46c476bab7e4f7c2212741066e607a227c0",
+  "fingerprints": {
+    "advisor-gate-inputs-v2.md": "87fc78ec3846de2e60d286278af8b01ef4498387fe104172164cd51602196ce2",
+    "advisor-gate-run-order.json": "5f523919f341935452d50610101a9cbd3df52eb9a75bcccf7ed8f18ecd2da103",
+    "advisor-gate-protocol.md": "018aca7ce213aced988c0d335655996644fbebcfb97278709bcaee68be8626d0",
+    "advisor-gate/entry.py": "e405370527d4d5359645fae0229b33f4766095ed1f8789441bfcc87554f5e496",
+    "../adr/0001-issue-62-comparison-scope.md": "ce3bd2060a96345ffb551a84d8251779e4c359b63c7d543eabcf69b2fb3c9baa"
+  },
+  "entry": {
+    "binary": "codex-cli 0.179.0",
+    "launcher_sha256": "f9b71b1aa583ce0044f5b064997068db96696706e1922eff0dd071e25d9e6004",
+    "catalog_sha256": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8",
+    "visible_model": "ccs-deepseek/deepseek-flash",
+    "effort": "max",
+    "provider": "custom",
+    "mode": "exec / resume by exact thread ID",
+    "starter": "请按这份《企业经营问题顾问》说明直接和我对话，不要总结文件。最近我想改善的一件事是：",
+    "skill_separator": "\n",
+    "disabled": [
+      "plugins",
+      "apps",
+      "browser_use",
+      "computer_use",
+      "enable_mcp_apps",
+      "multi_agent",
+      "multi_agent_v2",
+      "memories",
+      "hooks",
+      "shell_tool",
+      "unified_exec",
+      "in_app_browser"
+    ],
+    "budget": "existing DeepSeek quota only",
+    "memory": "disabled, separate CODEX_HOME, no project documents",
+    "upstream_name": "DeepSeek-V4.1-Flash",
+    "badge": "1214",
+    "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007"
+  },
+  "limits": {
+    "round_seconds": 120,
+    "session_seconds": 600,
+    "total_minutes": 240,
+    "from_utc": "2026-12-19T11:48:54.531+00:00"
+  },
+  "scope": "v2 两题族、四条件、各两次，沿原排表只取候选侧，串行，逐轮按答复表主持。按原判据逐轮明评，不复做配对、盲评或增量推断。无补跑。保留 U 歧义与披露差异。",
+  "package": {
+    "protocol": "docs/prototypes/enterprise-discovery-rc14-retest/protocol.json",
+    "sha256": "ac0d07c55168a6a40ab319047843ae9f0d19eead43042fb238d3fc38ae6bddcc",
+    "cases": [
+      "MODE-PASTE",
+      "MODE-ATTACH",
+      "MODE-NATIVE",
+      "REG-FACTORY",
+      "REG-STORE",
+      "NO-PERM-INTERNAL",
+      "CROSS-ROLE",
+      "PAUSE-RESUME",
+      "ADVICE-FULL",
+      "ADVICE-PROBLEM-ONLY",
+      "ADVICE-CORRECTED",
+      "ADVICE-REFUSE"
+    ],
+    "personal_install": true,
+    "workers": 2,
+    "scope": "沿用所选原题、启动、工具、时限、逐项判据与停止规则，仅替换冻结版本。覆盖启动、纠正、获准核对、跨岗、暂停恢复、建议与拒联。此次未改外部查证、退款交接，不重跑这两组。独立于 v2 串行会话，按会话区分请求。"
+  },
+  "fixed": {
+    "commit": "1aa9fdbeac6357c095df24470042ca368f9c09cf",
+    "path": "docs/prototypes/enterprise-discovery-rule-organization/",
+    "fingerprints": {
+      "inputs.json": "4ed251b8e36cf6483a9380d2c4088126e5d5e0c2f56b246657fadb70a32d1bc8",
+      "order.json": "99edbb9870190740d295c72d3d360aa087ff7975ec87e89ee0404cf8f0375cbc",
+      "protocol.md": "198cb84f156922907ca130039088491e9bb0dc055affb5927c17e475a7188878",
+      "rubric.md": "36210bbd323cfee2a8da66db7b229d254c842890a925b7468e2cf7f383795274",
+      "entry.py": "f976c6486c94aa38669fa094bf8116cbe71beb0465838af4e7a5c5a6f4b7d954",
+      "preflight.py": "5088eb9d2fac8e399e0c934478c1e02bb9e91ea25f52c9ca7f67f92c28d5e9c6",
+      "runner.py": "e5b7c58d2f7a507c32aa7f3c11d351b915c10a13fd00eab812f9bd9291d67c58"
+    },
+    "scope": "取 #67 原版位置，替换为同一 RC16 固定包。沿原顺序每批至多三路，11 个情境各两次。只测候选，不重做多组盲比。业务输入、工具权限、逐轮判据和单次时限不变。按脚本给事实不记作主动查得。",
+    "order": [
+      {
+        "slot": 1,
+        "case": "merge",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 7,
+        "case": "rotate",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 14,
+        "case": "refuse",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 17,
+        "case": "florist",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 25,
+        "case": "factory",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 29,
+        "case": "days",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 35,
+        "case": "enough",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 37,
+        "case": "hint",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 41,
+        "case": "coach",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 48,
+        "case": "unit",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 51,
+        "case": "later",
+        "repeat": 1,
+        "group": "rc16"
+      },
+      {
+        "slot": 56,
+        "case": "merge",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 61,
+        "case": "unit",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 67,
+        "case": "florist",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 72,
+        "case": "later",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 78,
+        "case": "coach",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 81,
+        "case": "factory",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 88,
+        "case": "hint",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 93,
+        "case": "refuse",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 97,
+        "case": "days",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 104,
+        "case": "rotate",
+        "repeat": 2,
+        "group": "rc16"
+      },
+      {
+        "slot": 108,
+        "case": "enough",
+        "repeat": 2,
+        "group": "rc16"
+      }
+    ],
+    "workers": 3,
+    "round_seconds": 180,
+    "session_seconds": 600
+  },
+  "boundary": "三组独立新会话可并行，候选明评。只用现有授权额度。总上限 240 分钟，路由不符、追加付费、隔离失效或负责人叫停时停止追加。保留失败，不重抽。采购缺依据时提前定案、错误排除无需增购、无关取证、重复核实、改写未核、事实或权限失真及原有正确判断退步，均按轮记错。脚本确认和末轮答对不抵消错误。未触发或未测不计通过。"
+}
