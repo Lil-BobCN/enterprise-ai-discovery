@@ -56,3 +56,5 @@
 ---
 
 **首稿取材边界。** 独立获取通用研究任务、协作要求及研究技能，先写模拟与判据，再查公开原文，接收调度者机械采集的原答。未浏览项目现有顾问包、旧研究、旧题、前置样例、议题、其他路径结论、测试或历史。可复核[外部证据与局限](advisor-owner-value/evidence.md)、[采集配置和校验方法](advisor-owner-value/direct/README.md)。读者应把真实材料、模拟、作者推断和后续试验分开使用。
+
+**封存后补记。** 三路证据交叉核对请先取[独立首稿](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/aaf63f4b9d62b0abebd1541642c571d35320e321/docs/research/advisor-owner-value.md)。调度者另核了英国调查中诊断时长的口径，补查[长建议会不会让人漏掉错误](advisor-owner-value/evidence.md#五-长建议会不会让人漏掉错误)。读者可能更有把握却没更会辨错，过短也可能删掉判断所需的依据。尚未在老板身上实测。事前计划、原答和逐题判断均未变动。
