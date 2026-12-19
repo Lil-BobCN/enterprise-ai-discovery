@@ -1,0 +1,48 @@
+{
+  "verified_at_utc": "2026-12-19T00:34:21Z",
+  "executor": {
+    "cli_version": "codex-cli 0.179.0",
+    "binary_sha256": "f9b71b1aa583ce0044f5b064997068db96696706e1922eff0dd071e25d9e6004",
+    "multi_agent_version": "disabled"
+  },
+  "orca": {
+    "agent": "codex",
+    "model_id": "ccs-deepseek/deepseek-flash",
+    "model_label": "DeepSeek V4.1 Flash（DeepSeek）",
+    "model_description": "deepseek-flash · 1049K",
+    "effort": "max",
+    "default_effort": "max"
+  },
+  "deepseek_api": {
+    "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+    "provider_name": "DeepSeek",
+    "endpoint": "https://api.deepseek.com/v1/responses",
+    "model_id": "deepseek-flash",
+    "model_name": "DeepSeek-V4.1-Flash",
+    "badge": "1214",
+    "context_window": 1048576,
+    "effort_default": "high",
+    "effort_supported": [
+      "low",
+      "high",
+      "max"
+    ]
+  },
+  "route_audits": {
+    "all_runs": {
+      "start_epoch": 1797640461,
+      "end_epoch": 1797640740,
+      "request_count": 94,
+      "routes": [
+        {
+          "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+          "model": "deepseek-flash",
+          "request_model": "ccs-deepseek/deepseek-flash",
+          "status_code": 200,
+          "count": 94
+        }
+      ]
+    }
+  },
+  "note": "路由审计覆盖基础复验、助手派生接手和个人目录原生安装的全部会话；执行器版本和 multi-agent 状态另由每个原始会话元数据核对。"
+}
