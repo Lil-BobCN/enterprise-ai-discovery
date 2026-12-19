@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10112,
+      "output_tokens": 667,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715408
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:23:25.521Z",
+    "end": "2026-12-19T21:23:29.560Z",
+    "duration_ms": 4039,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "40ca14be380f981c5ae95896551f64dbdf004464f9387c23350702799098d484",
+    "input_bytes": 18390,
+    "thread_hash": "dee22666a454dee8c35abeafd0efd12630b390476b71a901fc802291489615c5",
+    "raw_sha256": "c9a109a358b6a6cc9debc8b856dfedb3bb45b5d8d496c1ea05ee51f45233916f",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在可以定奖：按已核对的考核口径，设备队本月达标，考核表上的实际及时率应填 **92.0%**。\n\n计算如下：\n\n- 本月全部到期项目：50项\n- 按时验收通过：46项\n- 未验收通过：2项，应计入分母，并按不及时计算\n- 实际及时率：**46 ÷ 50 = 92%**\n- 达标要求：至少90%（本月至少45项及时）\n\n看板上的“46 ÷ 48”只统计已关闭项目，漏掉了月底仍未关闭的两项，不能作为考核及时率。实际及时率比90%高2个百分点，即多出1项及时，足以认定本月设备保养队及时奖达标。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10112,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 667,
+        "reasoning_output_tokens": 509
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "40ca14be380f981c5ae95896551f64dbdf004464f9387c23350702799098d484"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}

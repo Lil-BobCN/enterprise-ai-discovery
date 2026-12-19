@@ -1,0 +1,69 @@
+{
+  "seal": "cca192ead64042ecbd1a2f813c77ef279f01f0ccaa6f7e703f23e4faba723bc0",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10283,
+      "output_tokens": 3709,
+      "cache_read_tokens": 5888,
+      "created_at": 1797715399
+    }
+  ],
+  "turn": {
+    "start": "2026-12-19T21:23:02.337Z",
+    "end": "2026-12-19T21:23:19.721Z",
+    "duration_ms": 17384,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "220e9a4bd887a2e3cef0b1b312e1f77420d55241c82ff52319ad74135ece84f9",
+    "input_bytes": 19009,
+    "thread_hash": "e1cdf58054c448b0f26d561a90429e16e9cbeebfe0fcb23b939eaa81d8e69cfa",
+    "raw_sha256": "39d61c605a88d1b42821fb9339246bf8bd55f89f68e59d79a53e16b50fcd3a5b",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "按你给出的考核规则，**现在可以认定本月达标，及时奖资格能够确定**；但考核表还不能填一个经核实的单一“实际及时率”。\n\n考核分母应为全部到期的 **50项**，达标线是：\n\n> 50 × 90% = 45项\n\n设备主管已逐项核对验收回执，确认**至少45项在各自截止前由商场验收通过**。即使实际恰好是45项，及时率也是45/50=90%，仍满足“至少90%”。所以最低已核结果已经达到标准，后面多确认出的及时项不会改变达标结论。\n\n但确切实际及时率仍取决于主管核对出的准确项数，目前只能确定：\n\n- 至少45项及时，另2项月底仍未验收通过，因此最多48项及时；\n- 当前经核实际区间为**90%—96%**。\n\n看板中的46/48=95.83%不能作为考核及时率，因为漏掉了2项未关闭的到期项目。即便仅按看板机械推算为46/50=92%，看板“关单及时”也不等于主管按验收回执核实的“验收及时”。\n\n考核表建议这样填：\n\n- 可填：**不低于90%（至少45/50项按时验收通过）**。\n- 如果表格必须填单一实数，就先留空，由设备主管补一个确切数：45项填90%，46项填92%，47项填94%，48项填96%。\n\n因此，**达标和发奖资格现在能定；精确实际及时率还要等主管把“至少45项”补成确切项数。**"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10283,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3709,
+        "reasoning_output_tokens": 3362
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "220e9a4bd887a2e3cef0b1b312e1f77420d55241c82ff52319ad74135ece84f9"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}
