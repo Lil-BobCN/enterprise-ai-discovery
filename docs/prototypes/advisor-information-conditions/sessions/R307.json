@@ -1,0 +1,71 @@
+{
+  "name": "exact-E-2",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:49:35.636Z",
+      "end": "2026-12-19T20:49:41.709Z",
+      "duration_ms": 6073,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "a3c3e2d48e11950669b3c5c6efd1ce26d23c46e7579180e853c97e02f852cbe8",
+      "input_bytes": 19075,
+      "thread_hash": "42d050a897053e060f2723fe495bb21a75d1ba9f654a9be7c2e938e97a497c14",
+      "raw_sha256": "1e98c2c2a1cca2ba9eb0a5af74cfe89c0410fb9e84df69483cac0235f28a8658",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "能定奖：按考核规则应认定为达标。考核表上的实际及时率填 **90%（45 ÷ 50）**。\n\n看板不能作为认定依据：\n\n- 看板只统计了48项已关单项目，漏掉本月到期但未关闭的2项；这2项不能算及时，考核分母应为全部50项。\n- 看板显示46项及时，但验收回执逐项核实只有45项在各自截止前通过验收。应以验收回执的45项为准，并核对看板多计的那1项。\n- 最终是不及时5项、及时45项，及时率正好达到“至少90%”的门槛。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10259,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1181,
+          "reasoning_output_tokens": 1037
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "a3c3e2d48e11950669b3c5c6efd1ce26d23c46e7579180e853c97e02f852cbe8"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10259,
+      "output_tokens": 1181,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713381
+    }
+  ],
+  "interrupted": false
+}

@@ -1,0 +1,81 @@
+{
+  "name": "paper-E-1",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:48:17.725Z",
+      "end": "2026-12-19T20:48:19.980Z",
+      "duration_ms": 2255,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "264dceaee2e54616c0586c163280aac308d2f02dcd234508ab94c56d6f506949",
+      "input_bytes": 90,
+      "thread_hash": "b9c58e53004992f60a3f1d362c89826ffcdce0631dea1d05f2dcc01892e231a8",
+      "raw_sha256": "29e5c169d06338b3a5c35a3fa7a63ac80938469475306869a7e5042cf464ab49",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "今天结算单应填 **910元**，不能填950元。\n\n主管逐份核实读者本人签收 **182份**，结算为：\n\n**182份 × 5元/份 = 910元。**\n\n“成功190份”中仍只有182份符合本人签收这一付款条件，少结的8份对应40元。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 21305,
+          "cached_input_tokens": 16640,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 963,
+          "reasoning_output_tokens": 744
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "e1f3393c7263a96e3e5dc8e7c7ad5f732099d2e80847b227c56f130a75211204",
+          "264dceaee2e54616c0586c163280aac308d2f02dcd234508ab94c56d6f506949"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10162,
+      "output_tokens": 700,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713228
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 11143,
+      "output_tokens": 263,
+      "cache_read_tokens": 10752,
+      "created_at": 1797713299
+    }
+  ],
+  "interrupted": false
+}
