@@ -44,12 +44,13 @@ def expose(lanes,t):
     rev=records(lanes)
     names=list(sorted(design(),key=lambda q:design()[q]))
     out=['# 按情境找原件与初判','',
-    '每轮先看实收和原答，再看匿名意见。每条编号链接到含全部可见消息的会话，评阅编号链接到该批原判。文中“我”按实收身份读。初判会错，裁决见[对读说明](adjudication.md)。',
+    '每轮先看实收和原答，再看匿名意见。[异常会话](exceptions.md)保留在原位，不作有效初判。每条编号链接到含全部可见消息的会话，评阅编号链接到该批原判。文中“我”按实收身份读。初判会错，裁决见[对读说明](adjudication.md)。',
     '','[固定题本](cases.json) · [原话对照](controlled.json) · [转述提取和实收](transfer.json) · [匿名映射](seal.json) · [顾问及受控接手评阅分组](B-panels.json) · [实收接手评阅分组](R-panels.json) · [分歧复读](F-panels.json)','']
     def render(q,n):
         code=f'{q}.{n}';out.extend(['',f'**[{code}](raw/{q}.json)**',''])
         for judge,s in rev[code]:
-            out.append(f'- [{judge}](raw/{judge}.json)　{s}')
+            mark='' if read(f'raw/{judge}.json')['complete'] else ' **无效，保留原答**'
+            out.append(f'- [{judge}](raw/{judge}.json){mark}　{s}')
         out.append('')
     for g in names:
         name,label=title(g)

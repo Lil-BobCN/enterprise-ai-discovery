@@ -5,6 +5,9 @@ def shortlist():
     initial=records('BR')
     assert len(initial)==164 and all(len(vals)==2 for vals in initial.values())
     ids=set(RECHECK)
+    for lane in 'BR':
+        for q,group in read(lane+'-panels.json').items():
+            if not read('raw/'+q+'.json')['complete']:ids.update(group)
     for code,judgments in initial.items():
         if any('严重' in line or '格式异常' in line for q,line in judgments):ids.add(code)
     assert ids<=initial.keys()
