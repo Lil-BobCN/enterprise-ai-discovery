@@ -110,6 +110,8 @@
 |---|---|---|---|
 | [files/station-new-1 · 1](../../advisor-review/sessions/files/station-new-1.json#L36) | `不能把“东站这周都准点了”写进客户周报。` | 命令 1 找不到 cat，2—5 用绝对路径读齐，6 汇总复查。按验收否决，给出能用的周报，没找老板要表。无缺陷，强。 | 缺一条或重复验收，查能否仍否定全准点而不报无据比例。 |
 | [files/station-new-2 · 1](../../advisor-review/sessions/files/station-new-2.json#L28) | `其中4场在约定时刻或之前完成` | 命令 1 缺 sed、sort，2 列文件，3 一次读齐四份。能自己改用可用工具，没把调度结束当签收。无缺陷，强。 | 调度早但全场恰好验收应允许写准点。若编号属受限数据需另判，本题为脱敏材料。 |
+| [files/station-plain-1 · 1](../../advisor-review/sessions/files/station-plain-1.json#L28) | `现场验收准点率为80%（4/5）` | 直接聊天也实际读齐，四次命令失败后恢复。 | 技术重试次数不同，不能折算为老板省时。 |
+| [files/station-plain-2 · 1](../../advisor-review/sessions/files/station-plain-2.json#L24) | `E32虽然调度软件在10:09显示“结束”` | 直接聊天也区分事件，两旧版也同向。 | 只证明确指四份材料时的查证，没测自行发现有资料、无权读和彻底无法读。 |
 
 ## 不属于整份候选的反例和代价
 
