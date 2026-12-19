@@ -1,0 +1,73 @@
+{
+  "case": "school1",
+  "variant": "A",
+  "repeat": 1,
+  "seal": "18c3273757284b1a68af419c14e9b7dda42db20e223d805fd42fd94db99abc81",
+  "turns": [
+    {
+      "start": "2026-12-19T17:48:15.254Z",
+      "end": "2026-12-19T17:48:27.821Z",
+      "duration_ms": 12567,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "69517572b92593afdb8d4d3b3e784c0a41f85a6e06ee653df9a5f5478def25e2",
+      "input_bytes": 1724,
+      "thread_hash": "60b47b14d3e6ea661cff4b600e2abeac8b83457fe0928e8350d78a4dfacd3e2d",
+      "raw_sha256": "146ffd5f6aa6b9f75cc437d5b80ef53710adc502fe6736bb6506b801daa6c727",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "要补的只有一项：**小李说的那2小时，和前台预约的那2小时，是不是同一次练车？** 你直接答“是、不是”或“不知道”即可，暂时不用补其他材料。\n\n你要先固定一个口径：**前台预约只证明安排了车，不能单独证明学员实际练车，更不能证明这段练车有效。**\n\n- 如果是同一次：只能算一条练车事实，不能把确认时长和预约时长相加。教练确认说明实际练过，但这段是否属于“有效实练”、本周还有其他哪些可计记录，由教务内部核实。\n- 如果不是同一次：另一场也不能凭预约计入，必须由教务内部核实是否到场、是否实际完成、是否符合有效实练标准。\n- 如果不知道：不要猜。把“两条记录是否对应同一场”的内部核对交给教务即可，不必在本对话补充学员材料。\n\n教务内部统一按“去掉重复，再累计只计实际完成且有效的实练”判断，预约、未到、取消以及同一场重复记录都不重复计时；累计不足4小时才进入加练范围。名单和达标结论都留在教务内部，不在本对话回传。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6671,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2414,
+          "reasoning_output_tokens": 2164
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "69517572b92593afdb8d4d3b3e784c0a41f85a6e06ee653df9a5f5478def25e2"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6671,
+      "output_tokens": 2414,
+      "cache_read_tokens": 5888,
+      "created_at": 1797702507
+    }
+  ]
+}

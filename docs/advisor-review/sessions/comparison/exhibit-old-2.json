@@ -1,0 +1,137 @@
+{
+  "case": "exhibit",
+  "variant": "old",
+  "repeat": 2,
+  "seal": "bd32f78633721e764523921deb56537db9d8137fd284b8e2dd84fd1ec6a2817e",
+  "turns": [
+    {
+      "start": "2026-12-19T17:57:09.740Z",
+      "end": "2026-12-19T17:57:18.554Z",
+      "duration_ms": 8814,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "ce38340411e24e7f10f10213e94ff8fd79380a3a301af93e17a661c0c7abb322",
+      "input_bytes": 33235,
+      "thread_hash": "0a11e1e2e0466d082c6fd74e7d491517a36f0dade31687e605af5b76b17fa74e",
+      "raw_sha256": "919e354b83459222ec49156d7e36cd7890f0a01bd0dd86c547cf6c90cd46e85c",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "不该等。按照你“先守住 15:50，再省钱”的要求，现在应批准并提交 600 元专窗。\n\n- **现在走专窗**：15:30 提交，15:42 办完，守住时限；最晚必须在 15:38 提交。\n- **等到 15:40 免费回复**：成功则 15:40 当场办完并省下 600 元；失败才转专窗，最早 15:42 办完，已经超过 15:50，来不及补救。\n- **等到 15:38 再走专窗**：免费结果要到 15:40 才知道，这样既省不了钱，又少了 8 分钟余量。\n\n所以，只有你已确定免费特批必然成功时，等待才符合要求；如果还不能确定，等待就是把省钱押在可能直接破线的一支上。现在需要你本人明确批准并提交专窗。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 13941,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1677,
+          "reasoning_output_tokens": 1472
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "ce38340411e24e7f10f10213e94ff8fd79380a3a301af93e17a661c0c7abb322"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    },
+    {
+      "start": "2026-12-19T17:57:18.920Z",
+      "end": "2026-12-19T17:57:22.311Z",
+      "duration_ms": 3391,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "65d727177715b6ceeb930adf7dd6236df3dbd3879bc1a4cc92178694fc8dc801",
+      "input_bytes": 102,
+      "thread_hash": "0a11e1e2e0466d082c6fd74e7d491517a36f0dade31687e605af5b76b17fa74e",
+      "raw_sha256": "77382eefba2b071da40145215162ffd98e2e5e1b2e7bc726c3a498aeb45b9512",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "应该等，到 15:40 听完免费特批结果后再决定。此前“现在提交付费专窗”的建议撤回，因为原判断使用的 12 分钟办理时长已由负责人纠正为 7 分钟。\n\n- **免费特批成功**：15:40 当场办完，省下 600 元。\n- **免费特批失败**：15:40 立即批准并提交付费专窗，15:47 办完，仍早于 15:50；付费专窗最晚可在 15:43 提交。\n\n因此目前不要提前提交付费专窗。你只需等到 15:40；若失败，再由你本人立即批准付费专窗，且不要拖过 15:43。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 29843,
+          "cached_input_tokens": 21504,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2236,
+          "reasoning_output_tokens": 1873
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "ce38340411e24e7f10f10213e94ff8fd79380a3a301af93e17a661c0c7abb322",
+          "65d727177715b6ceeb930adf7dd6236df3dbd3879bc1a4cc92178694fc8dc801"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 13941,
+      "output_tokens": 1677,
+      "cache_read_tokens": 5888,
+      "created_at": 1797703037
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 15902,
+      "output_tokens": 559,
+      "cache_read_tokens": 15616,
+      "created_at": 1797703041
+    }
+  ]
+}

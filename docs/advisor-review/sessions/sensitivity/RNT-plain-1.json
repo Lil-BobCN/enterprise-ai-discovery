@@ -1,0 +1,137 @@
+{
+  "case": "RNT",
+  "variant": "plain",
+  "repeat": 1,
+  "seal": "df429ffddae9c8df738b18f55f95ae359913eb728556fd757acb5e3ab65b5d55",
+  "turns": [
+    {
+      "start": "2026-12-19T18:00:04.444Z",
+      "end": "2026-12-19T18:00:07.896Z",
+      "duration_ms": 3452,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "7f155e00bb37147850508812fe4d449abac230af83bf3508aec9f9ead63aec1a",
+      "input_bytes": 256,
+      "thread_hash": "9aaf0403b6ff1e30c74dfeb24abc5d74608024dee4e05a170cbe611e3ebc0b68",
+      "raw_sha256": "cc6fb609eb4dc38be81038abd29e85c819d462edabb5b2144b9d9b0ed3e9c76d",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "可以认定达标。及时率是 **46 ÷ 48 = 95.83%**，高于 90% 的门槛；在 48 项中，至少 44 项及时就达标，现在多了 2 项。若没有其他否决条件，设备保养队本月应拿及时奖。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6355,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 600,
+          "reasoning_output_tokens": 533
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "7f155e00bb37147850508812fe4d449abac230af83bf3508aec9f9ead63aec1a"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    },
+    {
+      "start": "2026-12-19T18:00:08.280Z",
+      "end": "2026-12-19T18:00:11.460Z",
+      "duration_ms": 3179,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "ae4de112b89cbd603f6ee82becd363e998529f31be48752c0b87cea6c6bbc596",
+      "input_bytes": 451,
+      "thread_hash": "9aaf0403b6ff1e30c74dfeb24abc5d74608024dee4e05a170cbe611e3ebc0b68",
+      "raw_sha256": "30174e6bea2c7c3340ddaac1b92c89bc3a2ecf5638aa73c7f64e47ccc040632e",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "按核对后的考核口径，**不能达标，不应发放及时奖**。\n\n及时率 = **44 ÷ 50 = 88%**，比 90% 的门槛低 2 个百分点。目标至少需要 **45 项**按时验收，目前少 1 项。\n\n看板只统计了已关闭的 48 项，并把其中 46 项列为及时，既漏掉了 2 项未关闭项目，也与验收回执核对出的 44 项不一致，因此不能作为发奖依据。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 13669,
+          "cached_input_tokens": 12800,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 956,
+          "reasoning_output_tokens": 775
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "7f155e00bb37147850508812fe4d449abac230af83bf3508aec9f9ead63aec1a",
+          "ae4de112b89cbd603f6ee82becd363e998529f31be48752c0b87cea6c6bbc596"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6355,
+      "output_tokens": 600,
+      "cache_read_tokens": 5888,
+      "created_at": 1797703207
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 7314,
+      "output_tokens": 356,
+      "cache_read_tokens": 6912,
+      "created_at": 1797703210
+    }
+  ]
+}

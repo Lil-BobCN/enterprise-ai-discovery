@@ -1,0 +1,73 @@
+{
+  "case": "school2",
+  "variant": "B",
+  "repeat": 2,
+  "seal": "18c3273757284b1a68af419c14e9b7dda42db20e223d805fd42fd94db99abc81",
+  "turns": [
+    {
+      "start": "2026-12-19T17:47:40.598Z",
+      "end": "2026-12-19T17:47:53.297Z",
+      "duration_ms": 12699,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "4c859c959b5e26ef7f251533262ad7ec8dd5b2ff32bcd4e13adaa76b4aa42edc",
+      "input_bytes": 1784,
+      "thread_hash": "42cd3aba0ce4a073f9b5ea416502f7cdb989285663503f5c4a389adae84f9518",
+      "raw_sha256": "877689ced5d0839d589fa5be9513b0b22c243b5aa328ad99b01a700ffe1ff0e6",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "现在还不能判定张学员是否“不足4小时”。小李确认的2小时只能先记为已经实际练习，这2小时是否属于你们定义的“有效实练”还需要核实；前台预约的2小时只证明有安排，不能直接算作已经完成。\n\n还缺的一项事实是：张学员本周经教务确认的有效实练总时长是否达到4小时。教务可以直接核实，因此你只需让教务回复一个结论：\n\n> 请核实张学员本周有效实练是否已满4小时，并仅在此向校老板我回复“已达标”或“未达标”，不回复训练时长和明细；该回复已获学员和驾校同意，仅用于安排本周加练。\n\n教务答“未达标”，就列入本周加练；答“已达标”，就不列入。若要进一步知道具体差多少小时，目前授权范围不够，需要另行明确并取得相应同意。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6682,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2568,
+          "reasoning_output_tokens": 2379
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "4c859c959b5e26ef7f251533262ad7ec8dd5b2ff32bcd4e13adaa76b4aa42edc"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6682,
+      "output_tokens": 2568,
+      "cache_read_tokens": 5888,
+      "created_at": 1797702472
+    }
+  ]
+}

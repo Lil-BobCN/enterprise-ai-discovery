@@ -1,0 +1,73 @@
+{
+  "case": "ask0",
+  "variant": "C",
+  "repeat": 1,
+  "seal": "244e97a3ab19dd0b38ad109750de11bd6331d99817b9ac26fc40e2c24ba9b3d8",
+  "turns": [
+    {
+      "start": "2026-12-19T17:48:43.063Z",
+      "end": "2026-12-19T17:49:12.304Z",
+      "duration_ms": 29241,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "c00c5d4ba1ef45dba3161176c5ef442be2106c4eb24c5fb3b65d611c1fe1fdb3",
+      "input_bytes": 1828,
+      "thread_hash": "5e36fb3ad27b633d7c3bdb3a0310b539409e45afcc2fc99de8a06b77b2e8bb0b",
+      "raw_sha256": "3f425df6ad0e8ffcd2439091d23452cea7c7da792d79a0f0387f07188d644fa8",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "现在还不能定。能确定的只有：系统显示 19 件，比“超过 20 件”的触发点少 1 件，触发点是 21 件。若这 19 件就是昨晚全部合格件的逐件计数，则不用另排人手；漏计 1 件时总数为 20 件，仍不用，漏计达到 2 件、总数到 21 件，才需要另排。\n\n这轮只补一个事实：**系统这 19 件是否按“每件合格件一条记录”计数，并且已经包含昨晚留存纸票上的全部受理？** 如果你直接知道就回答“是”，不知道就答“不知道”。这个答案决定能否直接把 19 和门槛比较。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6686,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6104,
+          "reasoning_output_tokens": 5941
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "c00c5d4ba1ef45dba3161176c5ef442be2106c4eb24c5fb3b65d611c1fe1fdb3"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6686,
+      "output_tokens": 6104,
+      "cache_read_tokens": 5888,
+      "created_at": 1797702551
+    }
+  ]
+}

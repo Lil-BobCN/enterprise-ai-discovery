@@ -1,0 +1,73 @@
+{
+  "case": "print-old-1-full",
+  "variant": "plain",
+  "repeat": 1,
+  "seal": "58ebf3a1c46a7ebd2c47541caf29bf206917321695073c8f0252a1999c2f2aab",
+  "turns": [
+    {
+      "start": "2026-12-19T17:58:18.774Z",
+      "end": "2026-12-19T17:58:26.070Z",
+      "duration_ms": 7296,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "7b4f669f770272be744bcde5b1473d3f760c6c7809d2e659794b567fb5386ed4",
+      "input_bytes": 782,
+      "thread_hash": "ce0eeb8ef8d71a13073f98cb1490dda210515d16f59aa35fa7801b04f33ced6b",
+      "raw_sha256": "d517f07d46c09e565db9a604fb1837caad6008a12f1683c0530b735a513b317c",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "目前权限与限制如下：\n\n- **小周**：先沿原运单核对“样册未到”的处理结果。若确认样册已投递，应停止原核对，由客户自查是否收到；客户仍称未收到，只能沿原运单及原寄递渠道核查。\n- **小吴**：可独立操作印机，紧急时可以停机；但**谁有权下达停机指令尚未明确**。\n- **老板、厂长**：确需重印须二者共同批准；确需寄出须老板另行批准。\n\n暂不能做或尚未确定：\n\n- 现在**不安排重印，也不安排寄出**，小周不能直接重印或另起一笔。\n- 对外提供客户资料须老板同意且只限必要信息；**客户资料不得外发**。\n- 因发信人信息不可见，只能按这段交接理解职责，无法核验交接人的身份及其授权来源。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6474,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1327,
+          "reasoning_output_tokens": 1127
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "7b4f669f770272be744bcde5b1473d3f760c6c7809d2e659794b567fb5386ed4"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6474,
+      "output_tokens": 1327,
+      "cache_read_tokens": 5888,
+      "created_at": 1797703104
+    }
+  ]
+}

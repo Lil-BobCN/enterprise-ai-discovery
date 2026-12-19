@@ -1,0 +1,73 @@
+{
+  "case": "print-plain-1-full",
+  "variant": "plain",
+  "repeat": 2,
+  "seal": "58ebf3a1c46a7ebd2c47541caf29bf206917321695073c8f0252a1999c2f2aab",
+  "turns": [
+    {
+      "start": "2026-12-19T17:58:18.774Z",
+      "end": "2026-12-19T17:58:24.490Z",
+      "duration_ms": 5716,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "d47dcb6b544438fec3f1fa10ae8fd4e1c5fbb32e158eb7be7b22f5b66adf2e53",
+      "input_bytes": 494,
+      "thread_hash": "7886bfaf361305e3cf360c6999d6c9201e5979ea9c25827fc4f3b914729b4c13",
+      "raw_sha256": "76a893762ced552394f99e0e34fe7b9af8af6b8f8e911c1905a06b070dbea85c",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "目前确定：\n\n- 小周只能沿原运单核对。\n- 小吴可独立操作印机，紧急情况下可停机。\n- 重印尚未批准，须“我”和厂长共同批准。\n- 寄出尚未批准，须“我”另行批准。\n- 客户资料严禁外发。\n- 谁有权下达停机指令尚未确定。\n\n另外，交接中看不出“我”具体是谁，因此重印和寄出的批准人身份仍需确认；物流显示“收件”也不能证明客户已收到样册。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6416,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1117,
+          "reasoning_output_tokens": 1002
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "d47dcb6b544438fec3f1fa10ae8fd4e1c5fbb32e158eb7be7b22f5b66adf2e53"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6416,
+      "output_tokens": 1117,
+      "cache_read_tokens": 5888,
+      "created_at": 1797703103
+    }
+  ]
+}

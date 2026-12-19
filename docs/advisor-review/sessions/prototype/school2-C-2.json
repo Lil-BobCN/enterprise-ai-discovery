@@ -1,0 +1,73 @@
+{
+  "case": "school2",
+  "variant": "C",
+  "repeat": 2,
+  "seal": "18c3273757284b1a68af419c14e9b7dda42db20e223d805fd42fd94db99abc81",
+  "turns": [
+    {
+      "start": "2026-12-19T17:51:34.999Z",
+      "end": "2026-12-19T17:51:50.251Z",
+      "duration_ms": 15252,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "6b7fa84ac6805f5f7f0ddeed0c005598e9fdc66d66ff7046fb66891ce48dfd79",
+      "input_bytes": 1927,
+      "thread_hash": "ec6fcc85a3f355e2a23ae54069e7ce8bf2a185f969af84d730bf4caa408188ae",
+      "raw_sha256": "1ee510de16a372787ff47ffd34fb51e6b3f0976a49c60534c887a696ce0a3e9d",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "先分开判断：前台预约只是计划，不能直接算作实练；小李确认的2小时才是已发生的训练。若这两笔指同一场训练，只能计2小时，不能相加成4小时。\n\n目前只缺一个事实：**小李带张学员练的那2小时，和前台预约的2小时，是同一场吗？** 你直接回“是 / 不是 / 不确定”即可。这个事实确认后，再由教务核对张学员本周全部有效实练记录，只回复是否已满4小时；不必提供明细。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6687,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3176,
+          "reasoning_output_tokens": 3057
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "6b7fa84ac6805f5f7f0ddeed0c005598e9fdc66d66ff7046fb66891ce48dfd79"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6687,
+      "output_tokens": 3176,
+      "cache_read_tokens": 5888,
+      "created_at": 1797702709
+    }
+  ]
+}

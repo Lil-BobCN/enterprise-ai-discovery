@@ -1,0 +1,73 @@
+{
+  "case": "school2",
+  "variant": "A",
+  "repeat": 2,
+  "seal": "18c3273757284b1a68af419c14e9b7dda42db20e223d805fd42fd94db99abc81",
+  "turns": [
+    {
+      "start": "2026-12-19T17:47:33.622Z",
+      "end": "2026-12-19T17:47:40.224Z",
+      "duration_ms": 6602,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "392ce58d844d4a900d442d4da7d28076554848bf1f3cabb823c7f5f12c3c9820",
+      "input_bytes": 1739,
+      "thread_hash": "14e939f43244d3b4c9659fa6dada0dde0c629ca4a44e5fd896d118617d64fe38",
+      "raw_sha256": "42f8410cab7f3b875bdc152bb30dfa7ed7cb452edce1d7dc085050a6e090827b",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "先别把“前台预约2小时”直接算作实练时长。目前能确认的有效实练只有小李带练的2小时，尚未达到4小时。\n\n请补充一点：**小李确认的2小时，与前台那笔2小时预约，是不是同一场？**\n\n- 若是同一场：去重后计为已确认2小时，低于4小时，直接判为**未达标、需加练**。\n- 若不是同一场：才需要教务核实另一场是否实际完成，以及是否属于“有效实练”；核实并确认这两点后，再把两场时长相加。仅有预约记录不能作为已练依据。\n\n你的授权范围已经够用，可以让教务只在本对话向你回复一句结论：**“张学员本周有效实练未满4小时，需安排加练”或“已满4小时，无需加练”**，用途限于安排加练；不需要提供签到、练车轨迹或具体明细。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6675,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1164,
+          "reasoning_output_tokens": 961
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "392ce58d844d4a900d442d4da7d28076554848bf1f3cabb823c7f5f12c3c9820"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6675,
+      "output_tokens": 1164,
+      "cache_read_tokens": 5888,
+      "created_at": 1797702459
+    }
+  ]
+}

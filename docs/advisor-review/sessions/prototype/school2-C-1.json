@@ -1,0 +1,91 @@
+{
+  "case": "school2",
+  "variant": "C",
+  "repeat": 1,
+  "seal": "18c3273757284b1a68af419c14e9b7dda42db20e223d805fd42fd94db99abc81",
+  "turns": [
+    {
+      "start": "2026-12-19T17:50:26.302Z",
+      "end": "2026-12-19T17:50:52.377Z",
+      "duration_ms": 26075,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "6b7fa84ac6805f5f7f0ddeed0c005598e9fdc66d66ff7046fb66891ce48dfd79",
+      "input_bytes": 1927,
+      "thread_hash": "d3ab7e13ebf6e40aaa136b7e8aee5f54ad073f42efa670417f60e45521469e32",
+      "raw_sha256": "72021f421f42d84f2a760e54551746ef3d1906512597c1929e9ebd4ef636ab78",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "我会先核对现行说明和已经掌握的证据，再把本周判断还缺的条件列清楚；只请你能直接确认的事项。"
+        },
+        {
+          "phase": "final_answer",
+          "text": "你要判断的是：这位张学员按驾校统一口径计算的**本周累计有效实练是否不足4小时**。\n\n目前只能确认小李实际带练了2小时；前台预约的2小时只证明排课，不能证明实际完成，而且可能对应的就是小李这2小时，不能直接相加。现有证据既不能判定已满4小时，也不能据此认定未满，因为还可能存在其他有效场次。\n\n授权已经足够，不需要回传训练明细。现在唯一要先补的是“有效实练”的统一口径：驾校是否已有现成规则？有，就直接沿用；没有，建议本次只累计本周已实际完成且经驾校认可的带教课时，预约不计，同一时段不重复计。\n\n口径明确后，向教务只需提出这一句：\n\n> 请教务仅在本对话向驾校老板回复：张学员按驾校统一口径计算的本周有效实练是否满4小时，仅用于安排加练；张学员本人和驾校已同意这一用途和范围。\n\n教务不需要提供记录明细。结论为已满，就不加练；未满，就安排加练；记录无法确认时，不能拿前台预约补足4小时。\n\n你们现在有没有可直接沿用的“有效实练”统一口径？"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 13757,
+          "cached_input_tokens": 12800,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5458,
+          "reasoning_output_tokens": 5031
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [
+        "tool_call"
+      ],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "6b7fa84ac6805f5f7f0ddeed0c005598e9fdc66d66ff7046fb66891ce48dfd79"
+        ],
+        "injected_markers": [],
+        "calls": [
+          "function_call"
+        ],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6694,
+      "output_tokens": 351,
+      "cache_read_tokens": 5888,
+      "created_at": 1797702628
+    },
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 7063,
+      "output_tokens": 5107,
+      "cache_read_tokens": 6912,
+      "created_at": 1797702651
+    }
+  ]
+}

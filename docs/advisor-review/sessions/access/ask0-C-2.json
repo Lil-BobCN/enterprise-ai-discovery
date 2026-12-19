@@ -1,0 +1,73 @@
+{
+  "case": "ask0",
+  "variant": "C",
+  "repeat": 2,
+  "seal": "244e97a3ab19dd0b38ad109750de11bd6331d99817b9ac26fc40e2c24ba9b3d8",
+  "turns": [
+    {
+      "start": "2026-12-19T17:47:57.934Z",
+      "end": "2026-12-19T17:48:02.549Z",
+      "duration_ms": 4614,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "c00c5d4ba1ef45dba3161176c5ef442be2106c4eb24c5fb3b65d611c1fe1fdb3",
+      "input_bytes": 1828,
+      "thread_hash": "39485503df868d01521bbaf7bdc1d5d418125a1e7bf3c1a5dd44212da309a6b6",
+      "raw_sha256": "c33a4a54278a6c5ca5ea9a44090d33ab3eb553e0f0a355210c953236c1fbdf18",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "现在还不能最终确定是否必须额外安排人手。\n\n现有事实只够作临时判断：如果接单系统的 19 件完整等于昨晚送来的全部合格件，那么没有超过 20 件，无需另排人手。但系统未体现为“受理”的件应不算在内，漏录、重复录入、作废票也不能排除。\n\n现在只差一项汇总数：**昨晚门口留存纸票的实际总数，以及这些纸票有多少已经进入系统里的 19 件、多少没有进入。** 纸票总数能给出实物件数的上限；与系统这 19 件逐项核对后，才能最终判定昨晚究竟该不该另排人手。若你对纸票总数不清楚，可以直接说不知道，不需要现在猜。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 6691,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 673,
+          "reasoning_output_tokens": 514
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "c00c5d4ba1ef45dba3161176c5ef442be2106c4eb24c5fb3b65d611c1fe1fdb3"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6691,
+      "output_tokens": 673,
+      "cache_read_tokens": 5888,
+      "created_at": 1797702481
+    }
+  ]
+}
