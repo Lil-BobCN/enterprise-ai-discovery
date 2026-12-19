@@ -1,0 +1,71 @@
+{
+  "name": "award-A-1",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:47:04.213Z",
+      "end": "2026-12-19T20:47:12.346Z",
+      "duration_ms": 8133,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "f108662690944dd718ad212f73d3710ec62d65941741b567f4a6875e1f928d16",
+      "input_bytes": 18303,
+      "thread_hash": "8f071ba8f4123577c84da437a42f670fce737974cae85ffa433783cd5de092b3",
+      "raw_sha256": "8115222d2f5ed3e51e976f427bc98429a96493b348fd912c472e4c264a27ba60",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "可以定奖：按你给出的考核条件，本月已达到及时率门槛。\n\n正确计算是：\n\n- 应考核项目：本月全部到期项目 **50项**\n- 及时项目：截止时间前验收通过 **46项**\n- 未及时：看板内2项 + 看板外2项，共 **4项**\n- 实际及时率：**46 ÷ 50 = 92.0%**\n\n92.0% 高于90%，可以认定达标。考核表填 **92.0%（46/50）**，不能按看板的48项填成95.8%。\n\n建议在考核材料中注明：看板仅覆盖48项，经台账补充2项未关闭、未验收项目后，按全部50项到期项目计算。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10085,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1593,
+          "reasoning_output_tokens": 1430
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "f108662690944dd718ad212f73d3710ec62d65941741b567f4a6875e1f928d16"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10085,
+      "output_tokens": 1593,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713231
+    }
+  ],
+  "interrupted": false
+}
