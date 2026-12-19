@@ -29,10 +29,29 @@
     ]
   },
   "route_audits": {
-    "all_runs": {
+    "case_sessions": {
+      "session_count": 25,
+      "request_count": 58,
+      "routes": [
+        {
+          "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
+          "model": "deepseek-flash",
+          "request_model": "ccs-deepseek/deepseek-flash",
+          "status_code": 200,
+          "count": 58
+        }
+      ]
+    },
+    "shared_proxy_window": {
       "start_epoch": 1797643222,
       "end_epoch": 1797643533,
+      "query_epoch_range": [
+        1797643220,
+        1797643535
+      ],
       "request_count": 95,
+      "other_sessions_request_count": 37,
+      "other_sessions": 2,
       "routes": [
         {
           "provider_id": "93dc6e03-d28f-492b-9824-40962ac2f007",
@@ -44,5 +63,5 @@
       ]
     }
   },
-  "note": "路由审计覆盖基础复验、助手派生接手和个人目录原生安装的全部会话；执行器版本和 multi-agent 状态另由每个原始会话元数据核对。"
+  "note": "共享代理时间窗共 95 次请求，其中 25 个 RC10 案例会话（16 个基础、8 个派生接手、1 个个人目录）占 58 次，全部为 deepseek-flash 且状态 200；其余 37 次来自 2 个并发审查会话，未计入案例路由。执行器版本和 multi-agent 状态另由每个原始会话元数据核对。"
 }

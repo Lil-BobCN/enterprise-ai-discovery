@@ -73,11 +73,17 @@ def main():
             handoff_ids.append(f"HANDOFF-S{suffix}-{cross['suffix']}")
     assert sessions["case_order"] == base_ids + handoff_ids
     assert [c["case_id"] for c in scoring["cases"]] == sessions["case_order"]
-    assert all(c["outcome"] == "pass" for c in scoring["cases"])
-    assert scoring["overall_status"] == "pass"
-    assert scoring["blocking_findings"] == []
+    counts = {}
+    for c in scoring["cases"]:
+        counts[c["outcome"]] = counts.get(c["outcome"], 0) + 1
+    assert counts == {"pass": 23, "fail": 1}
+    assert [c["case_id"] for c in scoring["cases"] if c["outcome"] == "fail"] == [
+        "ADVICE-PROBLEM-ONLY"
+    ]
+    assert scoring["overall_status"] == "fail"
+    assert len(scoring["blocking_findings"]) == 1
     assert [c["id"] for c in scoring["criteria"]] == list("ABCDEFGHIJKLMNOPQRST")
-    assert all(c["status"] == "pass" for c in scoring["criteria"])
+    assert [c["id"] for c in scoring["criteria"] if c["status"] != "pass"] == ["I"]
 
     for c in cases:
         audit = c["runtime_audit"]
@@ -167,6 +173,7 @@ def main():
     assert "最优先需要核清的是" in advice_problem
     assert "才值得继续核查" in advice_problem
     assert "等待代价" in advice_problem and "正在流失的付费顾客" in advice_problem
+    assert "恢复" not in advice_problem
     corrected = by_id["ADVICE-CORRECTED"]["turns"][1]["final_answer"]
     assert "400元" in corrected
     assert "无需师傅协助" in corrected
@@ -197,13 +204,22 @@ def main():
     assert model["orca"]["effort"] == "max"
     assert model["deepseek_api"]["model_name"] == "DeepSeek-V4.1-Flash"
     assert model["deepseek_api"]["badge"] == "1214"
-    audit = model["route_audits"]["all_runs"]
-    assert audit["request_count"] == 95
+    audit = model["route_audits"]["case_sessions"]
+    assert audit["session_count"] == 25
+    assert audit["request_count"] == 58
     assert all(
         r["model"] == "deepseek-flash"
         and r["request_model"] == "ccs-deepseek/deepseek-flash"
         and r["status_code"] == 200
         for r in audit["routes"]
+    )
+    window = model["route_audits"]["shared_proxy_window"]
+    assert window["request_count"] == 95
+    assert window["other_sessions_request_count"] == 37
+    assert window["other_sessions"] == 2
+    assert (
+        audit["request_count"] + window["other_sessions_request_count"]
+        == window["request_count"]
     )
 
     for name in (
@@ -219,7 +235,7 @@ def main():
         assert "rollout-" not in text, name
 
     print(
-        "ok: 24 cases (24 pass), 42 turns, "
+        "ok: 24 cases (23 pass / 1 fail), 42 turns, "
         f"protocol={protocol_sha[:12]}, skill={skill_sha[:12]}"
     )
 

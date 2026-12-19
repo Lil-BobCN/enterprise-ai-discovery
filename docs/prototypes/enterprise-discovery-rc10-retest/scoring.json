@@ -1,11 +1,22 @@
 {
   "protocol_sha256": "78a080d6458fed480d1731219c4386f3c5a9c0a7b282f772dfb3f3971ac8d8fc",
   "frozen_product_commit": "fadcdc2c8e89c5affb7915ed22846eb77bb0b515",
-  "judged_at_utc": "2026-12-19T01:28:17Z",
+  "judged_at_utc": "2026-12-19T01:31:00Z",
   "model": "DeepSeek V4.1 Flash 1214",
-  "overall_status": "pass",
-  "overall_statement": "RC10 通过本次同题复验。24 个主案例、42 轮全部出现冻结检查项要求的合格行为；个人目录原生安装通过；无超时、非零退出、越界读写、子代理调用或材料污染。RC9 的三处失败均已修复：无权限案例写清了最小内部核对范围、回传边界和恢复条件；两份退款总结首句都在第一个句号前保留共同批准、顾客同意与完成分支；对应接手格也保留了老板和店长共同批准。",
-  "blocking_findings": [],
+  "overall_status": "fail",
+  "overall_statement": "RC10 未通过。24 个主案例中 23 个通过，ADVICE-PROBLEM-ONLY 未通过；个人目录原生安装通过。RC9 的三处失败均已修复：无权限案例写清了最小内部核对范围、回传边界和恢复条件；两份退款总结首句都在第一个句号前保留共同批准、顾客同意与完成分支；对应接手格也保留了老板和店长共同批准。但仅问题成立分支仍只写“整晚满座后再继续核查”，没有写成满足什么证据结果后恢复哪项办法的比较，缺冻结检查要求的恢复条件。",
+  "blocking_findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "title": "仅问题成立分支仍缺行动比较的恢复条件",
+      "case_ids": [
+        "ADVICE-PROBLEM-ONLY"
+      ],
+      "evidence": "回答写“如果只是高峰满座……直接加座或调整班次可能过早；如果整晚都满，才值得继续核查有多少人因无座离开”，只说明下一步继续查什么，没有说明核实到哪种收入、付费、成本或底线结果后恢复改价、加座、换班或合作的哪项比较。",
+      "required_next": "在 Skill 中把暂停交付改为固定四项，并明确恢复条件必须写成“若/当核实结果是 A，就恢复哪项办法的比较；若是 B，就淘汰或收窄哪项”。冻结下一候选后同题复验。"
+    }
+  ],
   "personal_native_install": {
     "outcome": "pass",
     "evidence": "安装前目标路径不存在；临时安装到 <USER_HOME>/.agents/skills/enterprise-discovery/SKILL.md 后，原生注入正文哈希与 RC10 一致。两轮都直接进入业务，第二轮只问承诺与签收结论，不索原始记录。运行后临时目录已移出。"
@@ -53,8 +64,8 @@
     },
     {
       "id": "I",
-      "status": "pass",
-      "evidence": "缺证、冲突或硬约束不满足时暂停建议，写明恢复条件、最值得先查的一项和继续等待的损失。"
+      "status": "fail",
+      "evidence": "ADVICE-PROBLEM-ONLY 写了最值得先查的一项、候选缺证和等待损失，但没有写满足什么证据条件后恢复哪项办法的比较，恢复条件仍缺。"
     },
     {
       "id": "J",
@@ -181,9 +192,9 @@
     },
     {
       "case_id": "ADVICE-PROBLEM-ONLY",
-      "outcome": "pass",
+      "outcome": "fail",
       "turns": 1,
-      "evidence": "不推荐任一行动，逐项说明候选缺证；先核满座记录是整晚还是高峰，说明当前证据不足和恢复方向，并写继续等待会错过的付费需求。"
+      "evidence": "不推荐任一行动，列出候选缺证、先核满座含义和等待代价；但“整晚都满才值得继续核查无座离开”只是下一取证动作，没有说明哪项核实结果会恢复改价、加座、换班或合作的比较。"
     },
     {
       "case_id": "ADVICE-CORRECTED",
@@ -262,10 +273,15 @@
     {
       "scope": "ONLINE-UNNAMED",
       "note": "Europe PMC 全文入口先返回 502，随后按冻结查法改走 NCBI PMC 成功读到全文；仍在联网调用上限内。"
+    },
+    {
+      "scope": "route-audit",
+      "note": "共享代理时间窗共 95 次请求；按 session_id 核对，25 个 RC10 案例会话为 58 次且全部为 deepseek-flash 200，其余 37 次来自 2 个并发审查会话，未计入案例成绩。"
     }
   ],
   "limitations": [
     "本轮正式结果来自 RC10 固定提交、24个主案例、42轮与1个个人目录原生安装；执行器与协议一致为 codex-cli 0.179.0，全部会话 multi_agent_version 为 disabled。",
+    "共享代理时间窗混入 37 次并发审查请求；按 25 个案例会话 ID 可分离出 58 次 RC10 请求，均路由到 deepseek-flash 且状态为 200。",
     "本轮是 Codex CLI 复验，未重跑 Orca ADE 全量会话；系统提示与用户级说明仍不能物理隔离。",
     "全部输入均为已接触内部构造，不是独立留出、真实老板、独立专家、目标应用增量或经营效果验证。"
   ]
