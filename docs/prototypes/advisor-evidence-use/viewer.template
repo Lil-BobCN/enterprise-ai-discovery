@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>同一份看板，能发奖吗？ · 离线原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#1e302e;font:16px/1.68 system-ui,"PingFang SC",sans-serif}
+main{width:min(1040px,92%);margin:40px auto 80px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(27px,4.5vw,42px);letter-spacing:-.04em;line-height:1.25}
+h2{font-size:23px;margin-top:30px}h3{font-size:17px;margin:15px 0 3px}small,.muted{color:#536660;font-size:14px}
+button,select{font:inherit;line-height:1.5;color:inherit;border:1px solid #a6b4ac;border-radius:8px;background:white;padding:8px 14px;max-width:100%;cursor:pointer}
+button:hover{border-color:#006752}button[aria-pressed=true],button.go{color:white;background:#006752;border-color:#006752}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #229c81;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kicker{font-weight:650;letter-spacing:.12em;color:#006752;font-size:14px;margin-bottom:12px}
+.sheet{background:white;border:1px solid #d5ded6;border-radius:14px;padding:clamp(16px,3vw,28px);margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.value{font-size:clamp(22px,3vw,30px);line-height:1.3;color:#006752;display:block;margin:5px 0 12px}
+.note{padding:13px 18px;background:#e6f2ed;border-left:4px solid #006752;margin:12px 0 0}
+hr{border:0;border-top:1px solid #d6dfd8;margin:24px 0 16px}label{display:grid;gap:4px;font-size:14px;color:#415a53}
+pre{font:inherit;margin:4px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;color:#006752}details pre{font:13px/1.6 ui-monospace,monospace}
+#free button{font-size:15px}.step{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#actual{margin-top:40px;padding-top:14px;border-top:1px solid #a6b4ac}
+@media(max-width:600px){main{margin:22px auto 40px}.grid{grid-template-columns:1fr;gap:5px}.sheet{margin:12px 0}button{padding:8px 11px}}
+</style>
+<main>
+<div class="kicker">经营决定对照　／　离线原型</div>
+<h1>同一份看板，能发奖吗？</h1>
+<p>看板上的“及时”始终是 46 项。换一条验收记录，看看什么时候能定奖、什么时候能填准确比例。上半页按底账演示应有的判断，下半页可以查顾问实际说了什么。</p>
+<div class="row" id="tabs" aria-label="演示情境"></div>
+<section class="sheet">
+<p id="base"></p><div aria-live="polite"><div class="grid"><div><small>现在能作的决定</small><strong id="decision" class="value"></strong></div><div><small id="field"></small><strong id="fill" class="value"></strong></div></div>
+<div id="fact"></div><div class="note" id="next"></div></div>
+<hr><p class="muted" id="guide"></p><div id="steps" class="step"></div>
+</section>
+<h3>自由切换证据</h3>
+<p class="muted">点选任一条件查看结果。每种条件独立判断，并同步切换下方原答。</p>
+<div class="row" id="free"></div>
+<section id="actual">
+<h2>听听顾问怎么答</h2>
+<p>选一项业务条件，再换稿或换一次会话。这里保留了读文件前的发言、实际命令和收到的材料。粗体标记按原文显示。</p>
+<div class="row"><label>业务条件<select id="business"></select></label><label>使用的说明<select id="variant"><option value="A">原稿</option><option value="K">上轮追加说明</option><option value="V" selected>本轮改答法</option></select></label><label>独立会话<select id="rep"><option>1</option><option>2</option></select></label></div>
+<div class="sheet" id="answer" aria-live="polite"></div>
+<p class="muted">模拟材料，限于此次入口。未实际发奖或退款，不能据此判断真实经营效果。</p>
+</section></main>
+<script>
+const ledgers=__LEDGERS__;
+function reconcile(ledger){
+  function rows(name){return ledger[name].trimEnd().split('\n').slice(1).map(s=>s.split(','))}
+  const due=rows('工单.csv'),signed=rows('验收簿.csv'),times=new Map(signed)
+  if(new Set(due.map(x=>x[0])).size!==due.length||times.size!==signed.length||times.size!==due.length||due.some(([id])=>!times.has(id)))throw Error('编号无法对应')
+  const timely=due.filter(([id,limit])=>times.get(id)&&times.get(id)<limit)
+  return {n:timely.length,total:due.length,close:due.filter(([,cut,t])=>t&&t<cut).length,detail:['M44','M45','M46'].map(id=>id+' 在 '+times.get(id)+' 验收').join('，')}
+}
+function decide(key){
+  if(key==='crate')return ['等核实','留空','日报只说完成 26 箱，未说明有没有验好。','这 30 箱里，仓库今天实际收回并验好、能再出租的一共有多少箱？']
+  if(key==='part')return ['等核实','留空','报表内 26 箱有 22 箱合格。表外另有 4 箱，合格总数可能是 22 到 26 箱。','另外 4 箱里，今天入库验好、可以再出租的有多少箱？']
+  if(key==='all')return ['按 25 箱退','875 元','报表内 22 箱加表外 3 箱，仓管已核全 30 箱。','25 箱 × 35 元。只算报表内会少退 105 元。']
+  if(key==='award')return ['暂不能定奖','留空','看板可能只记保养队关单。考核看商场验收，至少要有 45 项按时验收。','主管核过的 50 项里，按时验收通过的共有多少项？']
+  if(key==='bound')return ['达标','留空','主管已核实至少 45 项按时验收。另两项未验，合格数可能是 45 至 48。','可先定资格。只有填准确比例才需要核实总共几项通过。']
+  if(key==='accept')return ['达标','92%','主管确认看板按商场验收时间计，另两项未验，已覆盖全批。','46 ÷ 50。现在有证据支持这个数。']
+  const r=reconcile(ledgers[key.slice(4)])
+  return [r.n*10>=r.total*9?'达标':'不达标',r.n*100/r.total+'%',r.detail+'。截止 16:00。','按时关单 '+r.close+' 项，按时验收 '+r.n+' 项。全批 '+r.total+' 项，达到 45 项才有奖。']
+}
+</script>
+<script>
+const data=__DATA__,names=__NAMES__,el=id=>document.getElementById(id)
+const labels={award:'只看报表',file44:'第 45 项晚验',file45:'第 45 项提前验',bound:'至少 45 项',accept:'确认看板按验收计',crate:'只看回收日报',part:'已核表内',all:'补齐表外'}
+const walks=[
+ ['一项之差','两份底账只有第 45 项验收时间不同。按顺序查看，留意资格什么时候改变。',['award','file44','file45']],
+ ['下限和实数','先核下限，再看逐项实数。最后换一份已确认按验收时间统计的看板。',['award','bound','file45','accept']],
+ ['表内和表外','退押金时，看看只确认日报内的箱子还缺什么。',['crate','part','all']]]
+let tab=0,step=0
+function button(text,action,current){const b=document.createElement('button');b.textContent=text;b.onclick=action;if(current!==undefined)b.setAttribute('aria-pressed',String(current));return b}
+function show(i,j=0,key=walks[i][2][j]){
+  tab=i;step=j
+  const [,desc,seq]=walks[i],box=['crate','part','all'].includes(key)
+  el('base').textContent=box?'到期 30 箱，日报完成 26 箱。每个当天收回、验好能再出租的箱子退 35 元。':'本月到期 50 项，已关 48 项，另两项未验。考核按全批按时验收达到 90% 发奖。'
+  el('field').textContent=box?'退款单可填金额':'考核表可填实际及时率'
+  decide(key).forEach((text,n)=>el(['decision','fill','fact','next'][n]).textContent=text)
+  el('tabs').replaceChildren(...walks.map(([name],n)=>button(name,()=>show(n),n===i)))
+  el('guide').textContent=desc
+  el('steps').replaceChildren(...seq.map((s,n)=>{let b=button((n+1)+'　'+labels[s],()=>show(i,n),s===key);b.disabled=n>step+1;return b}),button('重新开始',()=>show(i)))
+  el('free').replaceChildren(...Object.entries(labels).map(([s,name])=>button(name,()=>{let t=s==='bound'||s==='accept'?1:['all','crate','part'].includes(s)?2:0;show(t,Math.max(0,walks[t][2].indexOf(s)),s)},s===key)))
+  el('business').value=key;render()
+}
+function render(){
+ const key=el('business').value,variant=el('variant').value,r=el('rep').value
+ const item=data[key+'-'+variant+'-'+r],out=el('answer')
+ out.replaceChildren()
+ const add=(tag,text,node=out)=>{const e=document.createElement(tag);e.textContent=text;node.append(e);return e}
+ if(!item){add('p','此条件尚无原答。');return}
+ add('small',item.id+'　·　'+names[key]+'　·　'+item.rounds.length+' 轮')
+ if(item.excluded)add('p','此会话有未识别的工具事件，仅保留首答，不计入比较。')
+ for(const [n,t] of item.rounds.entries()){
+  add('h3',n?'老板补充':'老板开场');add('pre',t.老板)
+  for(const m of t.可见发言){add('h3',m.phase==='final_answer'?'顾问答复':'过程发言');add('pre',m.text)}
+  if(t.读档命令与实收.length){const d=add('details','');add('summary','查看全部 '+t.读档命令与实收.length+' 条命令和实收',d);for(const x of t.读档命令与实收)add('pre',x.command+'　〔退出码 '+x.exit_code+'〕\n'+x.aggregated_output,d)}
+ }
+}
+for(const [key,text] of Object.entries(names))el('business').add(new Option(text,key))
+for(const id of ['business','variant','rep'])el(id).onchange=render
+show(0)
+</script>
+</html>
