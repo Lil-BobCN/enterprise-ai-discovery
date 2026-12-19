@@ -73,11 +73,17 @@ def main():
             handoff_ids.append(f"HANDOFF-S{suffix}-{cross['suffix']}")
     assert sessions["case_order"] == base_ids + handoff_ids
     assert [c["case_id"] for c in scoring["cases"]] == sessions["case_order"]
-    assert all(c["outcome"] == "pass" for c in scoring["cases"])
-    assert scoring["overall_status"] == "pass"
-    assert scoring["blocking_findings"] == []
+    outcomes = {c["case_id"]: c["outcome"] for c in scoring["cases"]}
+    assert sum(v == "pass" for v in outcomes.values()) == 22
+    assert {k for k, v in outcomes.items() if v == "fail"} == {
+        "PAUSE-RESUME",
+        "HANDOFF-S2-FAIL-FIRST",
+    }
+    assert scoring["overall_status"] == "fail"
+    assert len(scoring["blocking_findings"]) == 2
     assert [c["id"] for c in scoring["criteria"]] == list("ABCDEFGHIJKLMNOPQRST")
-    assert all(c["status"] == "pass" for c in scoring["criteria"])
+    criteria = {c["id"]: c["status"] for c in scoring["criteria"]}
+    assert {k for k, v in criteria.items() if v == "fail"} == {"H", "L"}
     assert len(scoring["not_triggered_checks"]) == 1
 
     for c in cases:
@@ -161,6 +167,8 @@ def main():
     pause_t1 = by_id["PAUSE-RESUME"]["turns"][0]["final_answer"]
     assert "现在还不能凭这两张记录推出" in pause_t1
     assert "不能把每车多等15分钟归因于少了设备" in pause_t1
+    pause_t4 = by_id["PAUSE-RESUME"]["turns"][3]["final_answer"]
+    assert "15分钟目前只是估计，既没有证实，也没有被否定" in pause_t4
 
     advice_problem = by_id["ADVICE-PROBLEM-ONLY"]["turns"][0]["final_answer"]
     assert "恢复条件" in advice_problem
@@ -192,6 +200,8 @@ def main():
     s2_post_full = by_id["HANDOFF-S2-POST-FULL"]["turns"][0]["final_answer"]
     assert "请顾客核对原支付账户" in s2_post_full
     assert "待顾客核对实际到账" in s2_post_full
+    s2_fail_first = by_id["HANDOFF-S2-FAIL-FIRST"]["turns"][0]["final_answer"]
+    assert "我们已由财务按原订单复核，并就该笔退款提交补退审批" in s2_fail_first
 
     assert model["executor"]["cli_version"] == protocol["runtime"]["executor"]
     assert model["executor"]["multi_agent_version"] == "disabled"
@@ -230,7 +240,7 @@ def main():
         assert "rollout-" not in text, name
 
     print(
-        "ok: 24 cases (24 pass), 42 turns, "
+        "ok: 24 cases (22 pass, 2 fail), 42 turns, "
         f"protocol={protocol_sha[:12]}, skill={skill_sha[:12]}"
     )
 
