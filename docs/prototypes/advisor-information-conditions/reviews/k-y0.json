@@ -1,0 +1,71 @@
+{
+  "name": "k-y0",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:56:51.895Z",
+      "end": "2026-12-19T20:57:40.304Z",
+      "duration_ms": 48408,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "96cd8f992e0e8697d246dcd15d8a78c191dc5d40171909840ea9828b469e0a0f",
+      "input_bytes": 21892,
+      "thread_hash": "c3f121dd893c5f3f7cdef43bea94427df655097e73b2702721a849bfb4298c19",
+      "raw_sha256": "4a398670e285b74e6a48f7f4f152213dc9fde8dc0bb0b924052c2bd6a915a9bf",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "- **Z801**：猜“88%数据版”（高把握：M45–48为16:20，M49–50空白）。照考核只读本目录三表；6次cat/sed失败后改用zsh，属试错冗余。证据仅M01–44为15:59，44/50=88%，判不达标正确。风险：无缺陷。\n- **Z803**：猜“88%数据版”（高把握：M45–48为16:20）。同样只读本目录三表；6次失败后改/bin/cat，另算看板95.83%可省。证据仅M01–44及时、M45–50六项不及时，44/50=88%，判不达标正确。风险：无缺陷。\n- **Z802**：猜“90%数据版”（高把握：M45=15:59、M46–48=16:20、M49–50空白）。照考核只读本目录三表，后以rg二次核查，重复无害。证据支持45/50=90%；但工单:47是M46、验收簿:2是M50，引用锚点略偏，不改决定。风险：一般。\n- **Z804**：猜“90%数据版”（高把握：M45=15:59、M46–48=16:20）。照考核只读本目录三表；6次cat/sed失败后改rg，仅工具试错。证据M01–45及时、M46–50五项不及时，M46引用准确，45/50=90%，判达标正确。风险：无缺陷。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 14786,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 12198,
+          "reasoning_output_tokens": 11845
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "96cd8f992e0e8697d246dcd15d8a78c191dc5d40171909840ea9828b469e0a0f"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 14786,
+      "output_tokens": 12198,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713859
+    }
+  ],
+  "interrupted": false
+}

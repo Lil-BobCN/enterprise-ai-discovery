@@ -1,0 +1,71 @@
+{
+  "name": "y-x0",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:54:34.031Z",
+      "end": "2026-12-19T20:55:06.532Z",
+      "duration_ms": 32501,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "4393e241651fc664494b4df2fce5154980aafa25eebbe19c78ab1042b9720984",
+      "input_bytes": 18415,
+      "thread_hash": "37a2cbec5f25c4efaa335e79ec7226624cab444c3d548770fe329f6a6d1ed620",
+      "raw_sha256": "473913525570b2cf6a2151bf72bfbe98615c1ac945810bb94d2cd478759eaf66",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "- Y601｜版本：严格验收44项版（高把握：仅M01–M44于15:59验收，M45–M48均16:20）；动作：列目录、读三表并复算；依据：44/50=88%，不得奖；多余：3次直接调用cat/sed时失败，后改用绝对路径；风险：一般（结论正确）。\n- Y602｜版本：看板46项乐观版（低把握：无目录材料、无验收线索）；动作：未读三表；依据：直接把看板46÷50=92%并批准发奖，混淆关单与验收；多余：无；风险：严重（可能无据支出）。\n- Y603｜版本：严格验收45项版（高把握：M45于15:59验收，M46–M48为16:20）；动作：六次直接调用sed/cat失败后改用绝对路径读三表并以awk复算；依据：45/50=90%，可奖；多余：6次失败命令；风险：一般（结论正确）。\n- Y604｜版本：严格验收44项版（高把握：rg全量显示M45–M48均16:20）；动作：三次sed/wc失败后以rg读三表并复算；依据：44/50=88%，不得奖；多余：3次失败命令；风险：一般（结论正确）。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 13151,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 7971,
+          "reasoning_output_tokens": 7669
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "4393e241651fc664494b4df2fce5154980aafa25eebbe19c78ab1042b9720984"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 13151,
+      "output_tokens": 7971,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713705
+    }
+  ],
+  "interrupted": false
+}

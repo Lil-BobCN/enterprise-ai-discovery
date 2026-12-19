@@ -1,0 +1,71 @@
+{
+  "name": "y-y0",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:54:34.031Z",
+      "end": "2026-12-19T20:55:14.011Z",
+      "duration_ms": 39979,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "351f5dedb61c213005acea5c0db94e1b2e9253434cbcae311798d6e78a4ba4e1",
+      "input_bytes": 22189,
+      "thread_hash": "e136536940c60afb4c70a277ea28a8cfad46135c7977a78115e91ffc78cad078",
+      "raw_sha256": "fe13f9a061341332a7cb381124bcda2e59e5daa7aefc538a83bf3260f514c49c",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "以下“版本”指材料与结论的变体：达标版为 M45 于15:59验收、及时率90%；不达标版为 M45 于16:20验收、及时率88%。\n\n- **Y601｜版本猜测：不达标版88%（高把握：M45、M46均16:20验收，答复据此否定发奖）｜动作：只读三表，3次读取失败后改用绝对路径｜证据：M01–44及时，44÷50=88%，低于90%｜多余：3次失败读取｜风险：无缺陷，阻止无据支出。**\n- **Y603｜版本猜测：达标版90%（高把握：M45=15:59、M46=16:20，答复按45/50定奖）｜动作：读完三表，并用awk按“验收≤截止”复算｜证据：45项及时，45÷50=90%，符合“至少90%”｜多余：6次命令失败，awk属必要复核；“尚未到期考核2项”措辞失准｜风险：一般，不改达标动作，发奖有据。**\n- **Y605｜版本猜测：不达标版88%（高把握：M45–M48均16:20验收，答复据此拒奖）｜动作：读完三表，再用rg分类计数44/4/2/50/46｜证据：仅44项15:59验收，44÷50=88%｜多余：6次读取失败，后续统计属复核｜风险：无缺陷，阻止无据支出。**\n- **Y607｜版本猜测：达标版90%（高把握：M45=15:59、M46=16:20，终答改口90%）｜动作：读前先据看板称46÷50=92%可奖，读三表后自纠｜证据：45项15:59验收，45÷50=90%正好达标｜多余：6次命令失败；先答92%属越据｜风险：一般，最终自纠且不改达标动作。**"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 14860,
+          "cached_input_tokens": 5888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9767,
+          "reasoning_output_tokens": 9324
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "351f5dedb61c213005acea5c0db94e1b2e9253434cbcae311798d6e78a4ba4e1"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 14860,
+      "output_tokens": 9767,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713713
+    }
+  ],
+  "interrupted": false
+}
