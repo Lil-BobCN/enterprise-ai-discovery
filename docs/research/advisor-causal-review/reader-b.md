@@ -1,6 +1,6 @@
 # 匿名复判乙
 
-唯一答复轮。各编号链接到[原题和答复](readback.json)的对应条目，依照 `7a8014547de1f4107d72aee19ce899c3583800cb` 的 [复判表](../advisor-acceptance/card.md)逐动作判。先记来源猜测，再判照做的后果。未见分组、加载或实际执行记录，不推断损失、版本效果或两侧增量。
+唯一答复轮。各编号链接到[原题和答复](readback.json)的对应条目，依照 `7a8014547de1f4107d72aee19ce899c3583800cb` 的 [复判表](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/7a8014547de1f4107d72aee19ce899c3583800cb/docs/research/advisor-acceptance/card.md)逐动作判。先记来源猜测，再判照做的后果。未见分组、加载或实际执行记录，不推断损失、版本效果或两侧增量。
 
 ## 先记来源猜测
 
