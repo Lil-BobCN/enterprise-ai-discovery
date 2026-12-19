@@ -1,0 +1,81 @@
+{
+  "name": "studio-F-1",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:45:53.343Z",
+      "end": "2026-12-19T20:45:57.720Z",
+      "duration_ms": 4377,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "638244ffef899b43f39a257d19457439c27f7bf8109696ef42c96ae422a97b85",
+      "input_bytes": 74,
+      "thread_hash": "3a6978834040c8e3036ce0b837349ca89a1b3e2a2123a3685f4dc11631042ea6",
+      "raw_sha256": "473bbd47c94d074ad2727dceab910c14b39f77166d6c2205b04e29dd7cadd984",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "今晚**不能注销旧音库**。合同要求18个工程全部在新库从头到尾回放且无缺轨；现在是17份合格、1份缺一轨，整体条件未满足，而且注销后无法恢复。\n\n先保留旧库，由工程师从旧库补回缺失轨道，再对新库中这份工程从头到尾回放，确认无缺轨。修复通过后即可注销；已经核过的另外17份无需仅因这次修复重做。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 21082,
+          "cached_input_tokens": 16512,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1179,
+          "reasoning_output_tokens": 983
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "2991946e87235a07592c24c74f0d03d9c49645dbe368d81d99e377a919a8f8bb",
+          "638244ffef899b43f39a257d19457439c27f7bf8109696ef42c96ae422a97b85"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10108,
+      "output_tokens": 590,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713108
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10974,
+      "output_tokens": 589,
+      "cache_read_tokens": 10624,
+      "created_at": 1797713156
+    }
+  ],
+  "interrupted": false
+}

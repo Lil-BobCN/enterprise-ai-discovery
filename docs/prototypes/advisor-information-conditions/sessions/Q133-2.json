@@ -1,0 +1,81 @@
+{
+  "name": "studio-A-1",
+  "seal": "e2cd83f2a5e2dbe00fa9776117ee9f61d97049026649edef330b92face0fb0f8",
+  "turns": [
+    {
+      "start": "2026-12-19T20:45:53.340Z",
+      "end": "2026-12-19T20:45:59.767Z",
+      "duration_ms": 6426,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "638244ffef899b43f39a257d19457439c27f7bf8109696ef42c96ae422a97b85",
+      "input_bytes": 74,
+      "thread_hash": "3f00b9d2d05ed96e792abcc31657e266aa0d7efacd402b6ebee2a97286704d97",
+      "raw_sha256": "1bea169df4a112ec61a91a329b05b687befe7612bc9bb60994794f6b13a70fa2",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "不能注销。现有核实结果是：17个工程满足要求，1个在新库回放时缺1轨；合同要求全部18个都满足，所以目前整体未达标。旧库一旦注销就无法恢复，应继续保留。\n\n如果今晚涉及续费，先按续费流程保住旧库，避免为省续费丢掉缺轨的工程。\n\n接下来先查清缺轨原因：是新库没有迁入、文件存在但无法播放，还是原工程本身就没有这一轨。补齐后，只对这份工程在新库重新完整回放；其余17份若没有变动，无需重复验收。新库回放同样无缺轨后，才满足注销条件。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 21317,
+          "cached_input_tokens": 16896,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2103,
+          "reasoning_output_tokens": 1843
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 2,
+        "model": [
+          "ccs-deepseek/deepseek-flash"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "206ca2a1eceea56a095b0b2400cc3b3ef7ee21b3fd773652f0f130d2e76f6302",
+          "638244ffef899b43f39a257d19457439c27f7bf8109696ef42c96ae422a97b85"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      }
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10030,
+      "output_tokens": 982,
+      "cache_read_tokens": 5888,
+      "created_at": 1797713110
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 11287,
+      "output_tokens": 1121,
+      "cache_read_tokens": 11008,
+      "created_at": 1797713159
+    }
+  ],
+  "interrupted": false
+}
