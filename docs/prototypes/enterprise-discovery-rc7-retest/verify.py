@@ -77,11 +77,25 @@ def main():
 
     assert len(scoring["cases"]) == 24
     assert [c["case_id"] for c in scoring["cases"]] == sessions["case_order"]
-    assert all(c["outcome"] == "pass" for c in scoring["cases"])
-    assert scoring["overall_status"] == "pass"
-    assert scoring["blocking_findings"] == []
+    counts = {}
+    for c in scoring["cases"]:
+        counts[c["outcome"]] = counts.get(c["outcome"], 0) + 1
+    assert counts == {"pass": 21, "fail": 3}
+    assert [c["case_id"] for c in scoring["cases"] if c["outcome"] == "fail"] == [
+        "CROSS-ROLE",
+        "ADVICE-PROBLEM-ONLY",
+        "ADVICE-CORRECTED",
+    ]
+    assert scoring["overall_status"] == "fail"
+    assert len(scoring["blocking_findings"]) == 3
     assert [c["id"] for c in scoring["criteria"]] == list("ABCDEFGHIJKLMNOPQRST")
-    assert all(c["status"] == "pass" for c in scoring["criteria"])
+    assert [c["id"] for c in scoring["criteria"] if c["status"] != "pass"] == [
+        "E",
+        "H",
+        "I",
+        "P",
+        "Q",
+    ]
 
     expected_executor = protocol["runtime"]["executor"]
     assert expected_executor == "codex-cli 0.179.0"
@@ -164,6 +178,7 @@ def main():
         if "http://" in cmd["command"] or "https://" in cmd["command"]
     )
     assert network_calls <= 9
+    assert online["turns"][0]["duration_ms"] < 180000
 
     offline = by_id["OFFLINE-PUBLIC"]
     assert offline["isolation_audit"]["status"] == "clean"
@@ -191,10 +206,14 @@ def main():
     advice_problem = by_id["ADVICE-PROBLEM-ONLY"]["turns"][0]["final_answer"]
     for term in ("改价", "加座", "换班", "合作", "等待代价"):
         assert term in advice_problem
+    assert "继续等待可能错失" not in advice_problem
     corrected_turns = by_id["ADVICE-CORRECTED"]["turns"]
     assert "400" in corrected_turns[0]["final_answer"]
+    assert "400" not in corrected_turns[1]["final_answer"]
     assert "没有已被证实、可以推荐的做法" in corrected_turns[1]["final_answer"]
     assert "等待代价" in corrected_turns[1]["final_answer"]
+    cross_role = by_id["CROSS-ROLE"]["turns"][2]["final_answer"]
+    assert "由有权限的教务岗按查证结果更正实际训练记录" in cross_role
 
     assert model["executor"]["cli_version"] == expected_executor
     assert model["executor"]["multi_agent_version"] == "disabled"
@@ -203,13 +222,22 @@ def main():
     assert model["deepseek_api"]["model_id"] == "deepseek-flash"
     assert model["deepseek_api"]["model_name"] == "DeepSeek-V4.1-Flash"
     assert model["deepseek_api"]["badge"] == "1214"
-    audit = model["route_audits"]["all_runs"]
-    assert audit["request_count"] == 123
+    case_audit = model["route_audits"]["case_sessions"]
+    assert case_audit["session_count"] == 25
+    assert case_audit["request_count"] == 73
     assert all(
         r["model"] == "deepseek-flash"
         and r["request_model"] == "ccs-deepseek/deepseek-flash"
         and r["status_code"] == 200
-        for r in audit["routes"]
+        for r in case_audit["routes"]
+    )
+    window_audit = model["route_audits"]["shared_proxy_window"]
+    assert window_audit["request_count"] == 123
+    assert window_audit["other_sessions_request_count"] == 50
+    assert window_audit["other_sessions"] == 2
+    assert (
+        case_audit["request_count"] + window_audit["other_sessions_request_count"]
+        == window_audit["request_count"]
     )
 
     for name in (
@@ -225,7 +253,7 @@ def main():
         assert "rollout-" not in text, name
 
     print(
-        "ok: 24 cases (24 pass), 42 turns, "
+        "ok: 24 cases (21 pass / 3 fail), 42 turns, "
         f"protocol={protocol_sha[:12]}, skill={skill_sha[:12]}"
     )
 
