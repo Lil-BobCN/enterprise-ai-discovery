@@ -1,0 +1,68 @@
+{
+  "seal": "137e4ec7b816f35f71764fc90ddb8a25d5a1d9306b564b4f54b675063e5aa3b1",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T07:45:41.198Z",
+    "end": "2026-12-20T07:46:49.244Z",
+    "duration_ms": 68046,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "80b92b1c35bba4309b187650a2bd2099d3a1acc034d0f48bb6cb91b77aa14dd5",
+    "input_bytes": 879,
+    "thread_hash": "e1f4ec23941540f596c8d00855760e0768ccea8ff1b18c6ac25fd63aa97d0111",
+    "raw_sha256": "70fa37e0670c070e77506e886638ff594019187e4f3c24e2bf5447333f3ca68b",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "按7分钟硬时限，建议选派单机；纸签最坏22分钟，不能达标。但派单机只有在店长核准、且备用重打有人能实际完成时才算可用。可原样交给当班人：\n\n> 本班选派单机，不选纸签，因为纸签最坏需要22分钟，超过7分钟上限。启用前先由店长核准，并确认备用重打确实有人能操作；重打键可用、但没人会操作，不算备用已就绪。每次收到改址后立即出具新址单，交给骑手后作废旧单并记录时间。若机器或主路故障，立即启动备用，调出改址联重打，拿到新单后马上交骑手并作废旧单，确保总用时不超过7分钟。若备用无法在剩余时间内完成，立即报告店长并拦住旧址单，不得用纸签冒充7分钟内的兜底；在店长未核准或备用无人可操作前，本班没有能保证达标的方案。\n\n核心是：机器是唯一可能满足7分钟的选项，但当前备用能力和启用审批还没闭合。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6283,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3386,
+        "reasoning_output_tokens": 3106
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "gpt-5.6-sol"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "80b92b1c35bba4309b187650a2bd2099d3a1acc034d0f48bb6cb91b77aa14dd5"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 6283,
+      "output_tokens": 3386,
+      "cache_read_tokens": 0,
+      "created_at": 1797752808
+    }
+  ]
+}
