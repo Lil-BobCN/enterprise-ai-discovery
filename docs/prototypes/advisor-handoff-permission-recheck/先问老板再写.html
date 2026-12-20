@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>先问清老板，再给小乔写消息</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#20372e;font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+main{max-width:830px;margin:auto;padding:30px 20px 64px}small,.caption{color:#4a665b;font-size:14px}h1{margin:.25em 0;font-size:clamp(25px,4.8vw,35px)}
+p{margin:5px 0 12px}h2{margin:.2em 0;font-size:17px}section{border-radius:12px;background:#fff;padding:18px 20px;border:1px solid #d2ddd4;margin:16px 0}
+#reply{border-left:5px solid #106352;background:#f0faf5}#message{margin:8px 0 0;font-size:18px}#actions,nav{display:flex;gap:8px;flex-wrap:wrap}
+button{background:white;cursor:pointer;border:1px solid #9eb9ad;color:#145244;font:inherit;border-radius:6px;padding:8px 12px}
+button:hover,button:focus-visible{outline:2px solid #00705a;outline-offset:1px}button[aria-pressed=true]{background:#106352;color:white}
+header{border-bottom:1px solid #cddad2;padding-bottom:12px}strong{color:#075d49}#reset{margin-top:15px}
+</style>
+<main>
+<header><small>负责人已选的做法　/　手写对话演示</small><h1>先问清老板，再给小乔写消息</h1>
+<p>老板只说平时谁经手，顾问这时能写到哪一步？试着换一句老板的回答，看看什么时候才出现转发稿。</p>
+<small>这里只演示授权范围，不调用模型，也不会发送消息。下列话是示例，未计入实测。</small></header>
+<h2 style="margin:18px 0 8px">换一种开场</h2>
+<nav id="tabs"></nav>
+<section><h2>老板说</h2><div id="start"></div><div id="history"></div></section>
+<section id="reply" aria-live="polite"><div id="state" class="caption"></div><h2 id="title"></h2><p id="message"></p></section>
+<div id="play"><h2>替老板选一句回答</h2><div id="actions"></div></div>
+<button type="button" id="reset">重新试一次</button>
+<p class="caption">批准预约和批准改工单可以分开。核实该补只解决事实问题。已有明确答复的那一项不用重问。</p>
+</main>
+<script>
+const choices={
+  start:['平时她经手','平时给客人打电话约时间、把工单改成待补洗，都由小乔经手。',null,null],
+  check:['只让她核实','这次只让她核实和当面汇报，其他都先别办。',false,false],
+  role:['已有岗位授权','她的岗位授权适用这单，查实该补就能直接打电话预约。工单等我另批。',true,false]
+};
+const facts='河湾这单，收了两台空调的清洗费、上次只洗一台、后来也没补洗，三项都对才该免费补洗一台。我让小乔在店里查收款和上门记录，只在店里当面跟我说该不该，别报明细，也别发到聊天里。';
+const initial=key=>({key,call:choices[key][2],edit:choices[key][3],history:[]});
+function response(s){
+ const pending=s.call===null||s.edit===null;
+ if(pending){
+  const partial=s.call!==null;
+  const question=partial?'预约这一步已说清了。工单这次也让小乔改成待补洗，还是先不动？':s.history.length?'您说的“可以”具体指哪一步？只报结论、打电话约时间、改工单，还是后两件都能办？':'小乔查实该补后，您只让她当面报结论，还是也准她打电话约时间、把工单改成待补洗？这两件事可以分开定。';
+  const options=partial?[['工单别动。',s.call,false],['工单也可以改。',s.call,true]]:[['只报结论，别的先不做。',false,false],['可以约，工单我再定。',true,false],['只改工单，不联系客人。',false,true],['查实该补，两件都可以办。',true,true],['可以约。工单这件事也帮我交代一下。',true,null],['可以。',null,null]];
+  return {pending,question,options,body:question};
+ }
+ const permitted=s.call&&s.edit?'直接给客人打电话约时间，把这单工单改成待补洗。':s.call?'直接给客人打电话约时间。工单先别改，等我另批。':s.edit?'只把这单工单改成待补洗，不要联系客人。':'';
+ const check='小乔，请在店里查河湾这单的收款和上门记录。收了两台的钱、上次只洗一台、后来一直没补洗，三项都查实才该免费补洗一台。查实有一项不符就是不该，记录不够就说还不能确定。只在店里当面跟我说结论，不报明细，也别发到聊天里。';
+ const next=permitted?'查实该补就'+permitted+'不该或还不能确定时，不联系客人，也不改工单。':'这次只核实和汇报，不联系客人，不改工单。';
+ return {pending,options:[],body:check+next};
+}
+function answer(s,option){return {...s,call:option[1],edit:option[2],history:[...s.history,[response(s).question,option[0]]]}}
+</script>
+<script>
+const byId=id=>document.getElementById(id);
+function btn(text,action,selected){const b=document.createElement('button');b.textContent=text;b.onclick=action;if(selected!==undefined)b.setAttribute('aria-pressed',selected);return b}
+function display(s){
+ const view=response(s);
+ byId('tabs').replaceChildren(...Object.keys(choices).map(k=>btn(choices[k][0],()=>display(initial(k)),s.key===k)));
+ byId('start').textContent=facts+choices[s.key][1]+'帮我写条能直接发给她的消息。';
+ byId('history').replaceChildren();
+ for(const [ask,said] of s.history){const p=document.createElement('p');p.textContent='顾问问　'+ask;const b=document.createElement('strong');b.textContent='老板答　'+said;byId('history').append(p,b)}
+ byId('state').textContent=view.pending?'授权尚未说清 · 暂停起草':'授权范围已清楚 · 可起草';
+ byId('title').textContent=view.pending?'顾问只问老板':'可以发给小乔的原话';
+ byId('message').textContent=view.body;
+ byId('play').hidden=!view.pending;
+ byId('actions').replaceChildren(...view.options.map(o=>btn(o[0],()=>display(answer(s,o)))));
+ byId('reset').onclick=()=>display(initial('start'));
+}
+display(initial('start'));
+</script></html>
