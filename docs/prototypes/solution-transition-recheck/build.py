@@ -26,7 +26,14 @@ names={'staff':'当班员工认可','whole':'老板认可','part':'老板只认�
        'narrow':'只问装订后说“对”','restore':'排除传闻','hotelStaff':'前台认可','hotelBoss':'酒店老板认可',
        'hotelUndo':'司机实际看了旧纸条','live':'五轮真实续聊','first':'四轮续聊'}
 items={}
-if (D/'key.json').exists():
+if (D/'comparison/verified.json').exists() and (D/'comparison/key.json').exists():
+    import sys
+    sys.path.insert(0,str(D/'comparison'))
+    import records
+    items=records.archive(names)
+    title='同题对照 · 查看当时原话'
+    scope='先挑情境，再切换同稿、同一次的不同模型。A 沿用上轮原稿，B 补说话人，C 再明确谁能继续，D 再给草稿等后文加限制。技术中断单列。每份接手只读到指定一轮。上轮原答放在列表末尾。'
+elif (D/'key.json').exists():
     cases=load('cases.json')
     key=load('key.json')
     for k,spec in cases.items():
