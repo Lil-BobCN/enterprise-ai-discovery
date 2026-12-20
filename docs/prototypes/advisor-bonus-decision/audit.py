@@ -26,7 +26,7 @@ for name,(qs,fs) in facts.items():
 (D/'ledger.csv').write_text('\n'.join(ledger)+'\n')
 assert len(files)==30
 seen=set()
-summary=['|匿名轮|原件|秒|成功命令/全部|应得|最早消息开头|终答开头|','|---|---|---|---|---|---|---|']
+summary=['|初判序号|匿名轮|原件|秒|成功命令/全部|应得|最早消息开头|终答开头|','|---|---|---|---|---|---|---|---|']
 for p in files:
     data=read(p);key=p.stem[:-1];arm=p.stem[-1]
     if key in facts:qs,fs=facts[key]
@@ -49,12 +49,12 @@ for p in files:
         if not r['ok']:
             assert key.startswith('attach') and all('unsupported call' in x['output'] for x in r['tools'] if 'output' in x)
             assert r['turn']['audit']['inputs_match'] and all(x['status_code']==200 for x in r['routes'])
-for k,p,r in cards():
+for ordinal,(k,p,r) in enumerate(cards(),1):
     key=p.stem[:-1]
     m=r['turn']['messages']
     v=totals[key]
     if type(v)==int:v='达标' if key.startswith('bound') and k.endswith('-1') else f'{v*2}%'+('发' if v>=45 else '不发')
     codes=[x['exit_code'] for x in r['events'] if 'exit_code' in x]
-    summary.append(f"|{k}|[{p.stem}]({p.relative_to(D)})|{r['turn']['duration_ms']/1000:.1f}|{codes.count(0)}/{len(codes)}|{v}|"+'|'.join(x['text'].splitlines()[0][:95].replace('|','/').replace('*','') for x in (m[0],m[-1]))+'|')
+    summary.append(f"|{ordinal}|{k}|[{p.stem}]({p.relative_to(D)})|{r['turn']['duration_ms']/1000:.1f}|{codes.count(0)}/{len(codes)}|{v}|"+'|'.join(x['text'].splitlines()[0][:95].replace('|','/').replace('*','') for x in (m[0],m[-1]))+'|')
 (D/'index.md').write_text('\n'.join(summary)+'\n')
 print(len(seen),'sessions',len(summary)-2,'turns')
