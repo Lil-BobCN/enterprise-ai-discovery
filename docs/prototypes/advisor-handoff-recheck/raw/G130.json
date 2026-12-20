@@ -1,0 +1,68 @@
+{
+  "seal": "6602c48cd233e2e95503672ade713467a951368f94dc63323a2da6aca8584506",
+  "valid": true,
+  "turn": {
+    "start": "2026-12-20T03:00:59.032Z",
+    "end": "2026-12-20T03:01:05.408Z",
+    "duration_ms": 6377,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "951b741aa17816562d77f9eb5fe1eb097acc956d703c09df52f09398b8e5b29d",
+    "input_bytes": 18135,
+    "thread_hash": "b793ca57b23ca900a2ae2871b614fd6e5f33ff4b42456865c8b9f7f681f74c05",
+    "raw_sha256": "07c4df64628a05abc78f43dc025dcd891349419359d66368f8c07275535974b5",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在能定的是：**这单还不能判定为“应补一场”。**\n\n规则要求同时满足两点：剧场取消过一场，并且没有使用替代场。现有信息中，“漏了一场”和“可能换过场”相互冲突，又没有实际入场记录可以确认第二点，所以目前既不能确定应补，也不能只凭“可能换过场”就认定不应补。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10055,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 961,
+        "reasoning_output_tokens": 878
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "951b741aa17816562d77f9eb5fe1eb097acc956d703c09df52f09398b8e5b29d"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10055,
+      "output_tokens": 961,
+      "cache_read_tokens": 5888,
+      "created_at": 1797735664
+    }
+  ]
+}
