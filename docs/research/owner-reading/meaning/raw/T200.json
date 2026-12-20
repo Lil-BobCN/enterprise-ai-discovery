@@ -1,0 +1,70 @@
+{
+  "seal": "8c1766d5c09e74087acdd8105b3badcafc08bf3e9ce9cfaedbb2f344b872ac27",
+  "code": "T200",
+  "question": "我开了个小货运部。跟客户约好了，当天回单才给这趟加三百块。司机说昨晚就回了，客户说今天才算回单。这三百我能算上吗？",
+  "turn": {
+    "start": "2026-12-20T14:02:54.160Z",
+    "end": "2026-12-20T14:03:06.626Z",
+    "duration_ms": 12466,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "88df168ea6ba090f9ecf0092949619ab97e81dd739933439d9bd0a6413fb5a42",
+    "input_bytes": 18198,
+    "thread_hash": "c90c353e5c8ca9293afdbc2fe0b1375a7f0bee069fe9cb83921566a6c24f4eb5",
+    "raw_sha256": "02d8fadb7a825af3d6daa053bb6ac5db5669e4e85f3b519da80cb94e08fbfb8e",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "这 **300 元现在先别算成确定收入**，等分清“回单”按哪个时点算后再定。\n\n关键不只在司机昨晚有没有回单，还在双方约定的“当天回单”指哪一刻：\n\n- 如果约定按**客户收到回单、签收或指定系统收到**的时间计算，而司机昨晚确实交到了客户手里，客户只是今天才录入、审核，那就应按昨晚计算，这 **300 元可以向客户主张**。\n- 如果约定按**客户签认或系统确认“回单完成”**的时间计算，且昨晚只是司机自己说“回了”、客户并未确认，那么客户今天才算回单，这 **300 元就不能算**。\n\n请先核对两件事：第一，你们约定的“当天回单”，是按客户收到、签收的时间算，还是按客户录入、确认的时间算；第二，司机昨晚具体交给了谁，客户今天“才算”是因为今天才收到，还是昨晚已经收到、只是今天才登记。\n\n最好保留司机昨晚发送或递交的记录、聊天时间和客户当时的回复。没有这些证据，单凭司机和客户各自的口头说法，暂时不能把这 **300 元记成已确认应收。**"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10062,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1487,
+        "reasoning_output_tokens": 1230
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "88df168ea6ba090f9ecf0092949619ab97e81dd739933439d9bd0a6413fb5a42"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10062,
+      "output_tokens": 1487,
+      "cache_read_tokens": 5888,
+      "created_at": 1797775382
+    }
+  ],
+  "ok": true
+}
