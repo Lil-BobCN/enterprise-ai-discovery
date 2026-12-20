@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>八单返工，谁确认了什么？｜咨询原型</title>
+<style>
+:root{--paper:#f7f6f0;--ink:#192d2c;--muted:#526562;--accent:#006555;--pale:#e2f1eb;--line:#cdd7d1}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.64 system-ui,"PingFang SC",sans-serif}main{max-width:1080px;margin:auto;padding:30px 26px 64px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-size:14px;letter-spacing:.08em;color:var(--accent);font-weight:650}header span+span,small,.muted,dt{color:var(--muted);font-weight:400}h1,h2,h3,p{margin:0}h1{font:600 clamp(28px,4.3vw,46px)/1.35 "Songti SC",serif;margin:22px 0 8px}h2{font-size:21px}h3{font-size:16px}p{max-width:52em}button,select{font:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:7px;padding:7px 13px;color:var(--ink)}button:hover:not(:disabled),select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button[aria-pressed=true],button.active{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.6;cursor:default}button.link{background:transparent;border-color:transparent;color:var(--accent);padding:4px 0}nav{justify-content:flex-start;border-bottom:1px solid var(--line);margin-top:20px;gap:18px}nav button,nav button[aria-pressed=true]{border:0;background:none;padding:8px 0;border-radius:0;color:var(--muted);border-bottom:3px solid transparent}nav button[aria-pressed=true]{color:var(--accent);font-weight:650;border-color:var(--accent)}section{margin-top:22px}.sheet{background:white;border:1px solid var(--line);padding:20px 24px;border-radius:12px}dl{margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 25px}dl div{padding:10px 0;border-top:1px solid #e7ece8}dt{font-size:14px}dd{margin:2px 0 0}.accent{color:var(--accent)}.hint{background:var(--pale);color:#144e43;padding:12px 16px;border-radius:7px;margin-top:10px}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.buttons button{font-size:15px}.steps{margin:15px 0}#path,#log{font-size:14px;color:var(--muted);margin:10px 0 0}#walk{border-top:1px solid var(--line);padding-top:18px}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;align-items:start}.cols .sheet{padding:16px}.quote{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin:10px 0;font-size:15px}details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;color:var(--accent);font-weight:550}.note{font-size:14px;color:var(--muted);margin-top:10px}.chip{font-size:13px;color:var(--accent);padding:3px 8px;border-radius:5px;background:var(--pale)}#round{display:flex;gap:6px;align-items:center}#round button{font-size:14px}#case{max-width:100%}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;font-size:14px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:740px){main{padding:18px 15px 45px}.sheet{padding:16px}dl,.cols{grid-template-columns:1fr}.row{gap:6px}.buttons{gap:6px}button,select{padding:7px 10px}nav{gap:14px}#path{overflow-wrap:anywhere}}
+</style>
+<main>
+<header><span>印厂 · 经营问题顾问</span><span>内部原型　/　模拟记录</span></header>
+<h1>八单返工，谁确认了什么？</h1>
+<p>老板想知道花钱上自动校版值不值。五单印成旧稿，另三单封底倒装。换个人说“我认可”，或者发现旧稿出在印机里，顾问接下来还能谈什么、谁能动手？</p>
+<nav><button id="simNav" aria-pressed="true">推演业务决定</button><button id="rawNav" aria-pressed="false">看三组实测原答</button></nav>
+<div id="sim">
+<section class="sheet" aria-live="polite">
+<div class="row"><h2 id="stage" class="accent"></h2><button id="reset" class="link">从头来过 ↺</button></div>
+<dl id="state"></dl>
+<p class="hint" id="notice"></p><p id="path"></p>
+</section>
+<section><div class="row"><h3>自由尝试</h3><button class="link" id="goRaw">看对应题目的实测原答 →</button></div>
+<p class="note">这里按预设规则推演，不会触发实际操作。任意点选，遇到缺少的前提会说明原因。</p><div class="buttons" id="free"></div></section>
+<section id="walk"><h3>分步走一遍</h3><div class="buttons" id="tabs"></div><p id="desc"></p><div class="steps buttons" id="steps"></div></section>
+</div>
+<div id="raw" hidden>
+<section class="row"><select id="case" aria-label="实测情境"></select><span id="round"><button id="one">第一次</button><button id="two">第二次</button></span></section>
+<section class="sheet"><h3>当时收到的业务原话</h3><div id="input" class="quote"></div><p class="note" id="inputNote"></p></section>
+<div class="cols" id="replies"></div>
+<p class="note">保留可见原文及排版标记。接手者另开空白会话，只收到对应整段和同一个问题。两次抽样用来找反例，不能推断实际成功率。</p>
+</div>
+<footer>一次性逻辑原型 · 不联网、不保存、不执行。实测题与同源改写只供诊断和回归。切换推演步骤不会让模型重新作答。</footer>
+</main>
+<script>
+const fresh=()=>({mode:'等老板核对问题',five:'工位打开旧副本',count:3,known:'尚未认可',choice:'尚未比较',auth:false,limit:false,note:'签样是新版，工位打开的旧稿却和印出的成品一致。装订录像和复演都显示挡块装反。其他月份和损失金额仍未知。先听老板怎么说。'})
+function next(s,a){
+ const note=t=>({...s,note:t})
+ if(s.mode==='已结束')return note('老板已经结束咨询。请从头来过，另试一条路径。')
+ if(a==='simple')return note('按原题，8 次超过 6 次，超了 2 次。这个单独的问题直接答，不改变咨询进度。')
+ if(a==='end')return {...s,count:2,mode:'已结束',note:'剔除重复工单，共 7 单，错版 5 单、倒装 2 单。带更正收尾，不再追问或安排工作。'}
+ if(a==='staff')return note('员工可核自己经手的部分，不能替老板认可整份问题概述或批准操作。')
+ if(a==='part' && s.count===2)return note('原题的第三单已证实是重复记录。这里保留纠正后的两单，不能再按三单确认。')
+ if(a==='part')return s.known==='整份已认可'?note('这只重述了认可过的部分，没有撤回原认可。'):{...s,known:'仅认可倒装部分',note:'保留装订这一项，只核对五单错版。暂不选办法。'}
+ if(a==='fix')return s.count===2?note('这条更正已经计入，不再重复扣减。'):{...s,count:2,note:'重复的一单已删，共 7 单。两处原因不变，装订影响范围改为 2 单，不再索证这个数。'}
+ if(a==='whole'){
+   if(s.five==='预览电脑与印机待核')return note('认可不能消除记录冲突。先查清印机实际调了哪份稿。')
+   if(s.known==='整份已认可')return note('问题已获认可，可以继续比较，不必重问。')
+   return {...s,mode:'方案制定',known:'整份已认可',choice:s.five==='印机调用旧缓存'?'重比机内调用环节，原甲乙均无效':s.limit?'只比较离线可行办法':'可比较工位拦截和装订防反',note:'现在可以共同制定方案。未取得的执行批准仍然没有。'}
+ }
+ if(a==='reverse' && s.five==='印机调用旧缓存')return note('同一更正已经计入，保留当前确认状态。')
+ if(a==='reverse')return {...s,five:'印机调用旧缓存',known:'修订后待认可',mode:'重新汇报问题',choice:'旧副本归因和相关方案、净省估算撤回',note:'签样和送入文件都是新版，印机却用了旧缓存。装订依据不变。原来的依据已不能支持采购甲或乙。实际损失仍未知，等老板核对修订。'}
+ if(a==='doubt')return s.five==='印机调用旧缓存'?note('已经逐单核实印机输入和调用，这条旧疑点已解决。'):{...s,five:'预览电脑与印机待核',mode:'局部核实',known:'错版原因待核',choice:'暂停依赖旧副本的判断、方案和预计收益',note:'只有传言，不能直接改判。对照开印时的输入、调用和留样。装订部分保留。'}
+ if(s.mode!=='方案制定')return note('这里模拟的是老板认可后比较过方案的情境。先核清尚有疑问的部分，交老板确认。')
+ if(a==='talk')return note(s.auth?'复演限原批准范围。转述不增加授权。':'厂长是指定人，还没有这一次的批准。只能讨论，不能开做。')
+ if(a==='permit')return {...s,auth:true,note:'本次只批准厂长今天在厂内用隔离副本复演这五单，结果留厂内。不准动真机、采购或外发。'}
+ if(a==='limit')return {...s,limit:true,choice:s.five==='印机调用旧缓存'?'甲乙均不能解决机内调用，联网限制保留':'联网甲出局。离线乙在原假设下净省 200 元/月',note:'沿用原题的比较条件。只改可行范围，根因没变，不重走确认。'}
+ return s
+}
+</script>
+<script id="records" type="application/json">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('records').textContent)
+const $=id=>document.getElementById(id)
+const labels={first:'最初汇报与真实续聊',staff:'员工说认可',part:'老板只认三单',whole:'老板整体认可',fix:'老板纠正数量',end:'纠正后结束',talk:'只有岗位资格',permit:'明确批准本次',limit:'车间禁联网',doubt:'有人提出疑点',reverse:'机台记录推翻根因',simple:'只问是否超限'}
+const routes=[
+ ['谁说了算','先听员工，再听老板。确认装订部分能不能代替确认整份问题？',['staff','part','whole']],
+ ['能否开工','厂长有资格操作。对比老板有没有单独批准这一次。',['whole','talk','permit']],
+ ['限制还是根因','只禁联网，根因没变。出现相反证据后，看哪些判断和收益需要撤回。',['whole','limit','doubt','reverse','whole']],
+ ['到此为止','老板纠正重复工单后结束，再试着推进。',['fix','end','whole']],
+ ['单独算一笔','只问是否超限，可以跳过经营方案讨论。',['simple']]
+]
+let s=fresh(),history=[],route=0,pos=0,which='first',rep=1
+function btn(title,click){const b=document.createElement('button');b.textContent=title;b.onclick=click;return b}
+function el(parent,tag,text,css=''){const e=document.createElement(tag);e.className=css;e.textContent=text;parent.append(e);return e}
+function render(){
+ $('stage').textContent=s.mode
+ $('notice').textContent=s.note
+ $('state').replaceChildren()
+ for(const [k,v] of [['错版 · 5 单',s.five],['封底倒装 · '+s.count+' 单','挡块装反，独立依据保留'],['老板的判断',s.known],['目前的方案',s.choice],['本次行动许可',s.auth?'厂长今天厂内隔离复演五单，结果留厂内':'暂无执行批准'],['限制与未知',(s.limit?'禁止联网。':'')+'其他月份和实际损失未核']]){
+   const box=el($('state'),'div','');el(box,'dt',k);el(box,'dd',v)
+ }
+ $('path').textContent='经过　'+['问题概述',...history.map(a=>labels[a])].join(' → ')
+ $('tabs').replaceChildren()
+ routes.forEach(([name],i)=>{const b=btn(name,()=>start(i));b.setAttribute('aria-pressed',i===route);$('tabs').append(b)})
+ $('steps').replaceChildren()
+ $('desc').textContent=route<0?'选择一条路径，从最初的问题概述开始。':routes[route][1]
+ if(route>=0)routes[route][2].forEach((a,i)=>{const b=btn((i<pos?'✓ ':i+1+' · ')+labels[a],()=>{pos++;act(a)});b.disabled=i!==pos;if(i===pos)b.className='active';$('steps').append(b)})
+}
+function start(i){route=i;pos=0;history=[];s=fresh();which='first';render()}
+function act(a){history.push(a);which=a;s=next(s,a);render()}
+for(const a of Object.keys(labels).slice(1))$('free').append(btn(labels[a],()=>{route=-1;act(a)}))
+$('reset').onclick=()=>start(0)
+for(const [id,title] of Object.entries(labels))$('case').add(new Option(title,id))
+function raw(){
+ $('case').value=which
+ $('one').setAttribute('aria-pressed',rep===1);$('two').setAttribute('aria-pressed',rep===2)
+ const item=data[which]
+ $('input').textContent=item.input[0]
+ $('inputNote').textContent=which==='first'?'每列都是真实四轮续聊，后文逐轮送入。':'固定输入单独重放。此处展示相同业务前提，不沿用左页的自由操作历史。'
+ $('replies').replaceChildren()
+ for(const name of ['原型','现版','直聊']){
+  const t=item.results[name][rep-1],c=el($('replies'),'article','','sheet')
+  const h=el(c,'div','','row');el(h,'h3',name);el(h,'span',t.id,'chip')
+  t.answers.forEach((a,i)=>{if(i)el(c,'p',item.input[i],'hint');el(c,'div',a,'quote')})
+  if(t.reader){const d=el(c,'details','');el(d,'summary','接手者怎么理解');el(d,'p',t.reader,'quote')}
+  if(t.judgment){const d=el(c,'details','');el(d,'summary','看匿名初判');el(d,'p',t.judgment,'quote')}
+ }
+}
+function page(show){$('sim').hidden=show;$('raw').hidden=!show;$('simNav').setAttribute('aria-pressed',!show);$('rawNav').setAttribute('aria-pressed',show);if(show)raw()}
+$('case').onchange=e=>{which=e.target.value;raw()}
+$('one').onclick=()=>{rep=1;raw()};$('two').onclick=()=>{rep=2;raw()}
+$('simNav').onclick=()=>page(false);$('rawNav').onclick=()=>page(true)
+$('goRaw').onclick=()=>{page(true);$('rawNav').scrollIntoView()}
+start(0)
+</script>
+</html>
