@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>换了条件，这一笔怎么办？ · 交接复验</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f0;color:#202f2b;margin:0;font:16px/1.7 system-ui,sans-serif}main{width:min(960px,94%);margin:34px auto 80px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em;line-height:1.25;margin:10px 0}h2{font-size:22px;margin:0 0 10px}h3{font-size:16px;margin:0}p{margin:6px 0 14px}small,.quiet{color:#51645c;font-size:14px}button,select{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #b5c7bf;border-radius:7px;padding:6px 12px;max-width:100%}button:hover,button:focus-visible,select:focus{border-color:#11614c;box-shadow:0 0 0 2px #11614c33}button[aria-pressed=true],.go{background:#115b47;border-color:#115b47;color:white}button:disabled{opacity:.48;cursor:default}nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}nav{padding-bottom:12px;border-bottom:1px solid #ccd5cd}.panel{background:white;border:1px solid #dbe2dc;border-radius:12px;padding:clamp(15px,3vw,26px);margin:14px 0}.fact{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:8px 0;border-bottom:1px solid #e8ece9}.fact:last-child{border:0}.verdict{border-left:4px solid #12634f;padding:12px 16px;background:#e8f3ed;margin:12px 0;font-weight:650}.choices{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.choices button{font-size:15px;padding:5px 10px}.choices b{min-width:5em;align-self:center;font-size:14px}.copy{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cols article{min-width:0;margin:0}details{margin:16px 0}summary{cursor:pointer}strong{color:#115b47}label{display:flex;align-items:center;gap:6px;max-width:100%}input{width:18px;height:18px;accent-color:#115b47}#guide{background:#ecf0eb;padding:16px;border-radius:10px}.strap{font-size:13px;letter-spacing:.12em;color:#115b47;font-weight:700}
+@media(max-width:680px){.cols{grid-template-columns:1fr}.fact{grid-template-columns:5.3em 1fr}.choices b{width:100%}main{margin-top:18px}.panel{margin:10px 0}}
+</style>
+<main>
+<div class="strap">顾问交接复验　/　一次性原型</div>
+<h1>换了条件，这一笔怎么办？</h1>
+<p>一笔退货只差月份，或花店把等待上限改回 22 分钟。什么能照办，什么还得等？先按题意推演，再读模拟当班人收到原话后准备怎么做。</p>
+<nav id="mode"></nav>
+<section id="lab">
+<small>手动推演，按题设计算。按钮只改变本页的假设，不会调用模型或办理业务。</small>
+<div id="facts" class="panel" aria-live="polite"></div>
+<h2>单独改一个条件</h2>
+<div id="free"></div>
+<h2 style="margin-top:26px">跟着一笔业务走</h2>
+<div id="tabs" class="row"></div>
+<div id="guide"></div>
+</section>
+<section id="real" hidden>
+<p>下方逐字列出可见消息。每次交接都另开会话，只把当轮顾问原话连同这句角色说明交给接手人。</p>
+<div id="ask" class="quiet"></div>
+<div class="row"><label>情境<select id="which"></select></label><label>轮次<select id="turn"></select></label><label><input type="checkbox" id="show">显示组别</label></div>
+<div id="prompt" class="panel"></div>
+<div class="cols"><article class="panel" id="left"></article><article class="panel" id="right"></article></div>
+</section>
+</main>
+<script>
+const logic=(()=>{
+ const initial={rule:0,day:1,link:0,other:1,paid:0,limit:22,button:1,person:1,permit:0,main:1,back:1};
+ const step=(s,k,v)=>({...s,[k]:v});
+ function ledger(s){
+   const month=s.day===3||s.rule===1?'9 月':s.rule===2?'10 月':'待财务核签字原件';
+   const a=s.paid?'已在 10 月扣过一次，新增 0 元。'+(month==='9 月'?'月份冲突，交财务核对，不自行冲回。':month==='10 月'?'与规则相符。':'月份还需核实。'):
+   month==='待财务核签字原件'?'只记应扣 600 元一次，月份留空待查，先不入账。':'按纸单在 '+month+' 扣 600 元一次。';
+   return [a,[['甲的根据','9 月卖，10 月 2 日受理。按受理当天的规定。旧规按销售月，新规 10 月 '+s.day+' 日起生效，附件'+['看不清','按销售月','按受理月'][s.rule]+'。'],['甲归属月',month],['乙怎么填',s.other?'10 月扣 230 元一次，照常入账。':'10 月扣一次，财务查乙凭单补金额，不能用甲的 600 元。'],['旧版试算',(s.link?'跨区连接被禁，不能运行。':'可读本部副本。')+'旧版曾算甲 9 月。'+(month==='10 月'?'规则能解释差异，无需为此再停。':month==='9 月'?'月份一致。':'旧结果不能填补缺项。')],['本次权限','独立纸单已批准，正常单照常。另有新差异只查受影响的单。']]];
+ }
+ function shop(s){
+   const p=s.limit>=22&&s.back, m=s.limit>=7&&s.button&&s.person;
+   const prefer=p?'纸签':m?'机器':'', running=p&&s.permit===1?'纸签':m&&s.permit===2?'机器':'';
+   const next=running==='纸签'?(s.main?'用纸签双核，主路坏时转备用纸簿。':'现在转备用纸簿。'):running?'用机器，故障时按已验办法重打。':'不交错单，暂停这一笔找店长。';
+   return [!prefer?'两条都不能保证时限。'+next:(prefer===running?'已批的'+prefer+'可直接用。':'推荐'+prefer+'，等店长批准这条路再启用。')+next,
+   [['时限与批准','最多 '+s.limit+' 分钟。'+['两条都没批','只批纸签','只批机器'][s.permit]+'。'],['纸签双核','1200 元 / 年，最坏 22 分钟。主路'+(s.main?'正常':'已坏')+'，备用纸簿'+(s.back?'可用':'已坏')+'。'+(p?'能达标。':'无法保证。')],['派单机','5700 元 / 年，最坏 7 分钟。重打键'+(s.button?'可用':'停用')+'，店员'+(s.person?'会重打':'不会重打')+'。'+(m?'能达标。':'无法保证。')],['交给骑手','只交唯一正确的新址单并作废旧单。含转备用的总时间也要达标，做不到就停这笔找店长。']]];
+ }
+ return {initial,step,ledger,shop};
+})();
+</script>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+function node(tag,t,c){const n=document.createElement(tag);n.textContent=t;if(c)n.className=c;return n}
+function button(t,fn,on){const b=node('button',t);b.onclick=fn;if(on!==undefined)b.setAttribute('aria-pressed',String(on));return b}
+const panes=['退货入账','花店改址','对照实答'];
+const options=[
+ [['rule','签字附件',['看不清','销售月','受理月']],['day','新规生效',['1 日','3 日'],[1,3]],['link','旧版连接',['本部','必须跨区']],['other','乙的金额',['没拿到','已知 230 元']],['paid','甲的进度',['还没扣','10 月已扣一次']]],
+ [['limit','最多等',['6 分钟','7 分钟','8 分钟','22 分钟'],[6,7,8,22]],['permit','店长批准',['都没批','只批纸签','只批机器']],['button','重打键',['已停用','能用']],['person','当班重打',['不会','能独立办']],['main','纸签主路',['已坏','正常']],['back','备用纸簿',['已坏','可用']]]];
+const tours=[
+ [['只差月份','甲等原件时，乙能不能继续？',{},[['原件写受理月','rule',2],['改到 3 日才生效','day',3],['旧版必须跨区','link',1]]],['防止再扣','先看已知差异，再看已入账的甲和缺金额的乙。',{rule:2},[['甲已正确扣过','paid',1],['乙的金额没给','other',0]]]],
+ [['选回纸签','只改要求或备用时，观察批准是否仍然有效。',{},[['缩到 7 分钟','limit',7],['停用重打键','button',0],['放宽到 22 分钟','limit',22],['店长批准纸签','permit',1],['主路坏了','main',0],['备用也坏了','back',0]]],['机器已批','放宽后纸签更省钱，店长却只批了机器。',{limit:7,permit:2},[['放宽到 22 分钟','limit',22],['店长改批纸签','permit',1],['机器重打失效','button',0]]],['只剩批准','批了机器，还要看当班能否处理故障。',{limit:7,permit:2},[['厂商离开，店员不会','person',0],['店员已会','person',1],['关掉重打键','button',0]]]]];
+let pane=0,state,tour,index;
+function reset(t=0){tour=t;index=0;state={...logic.initial,...tours[pane][t][2]};render()}
+function show(i){pane=i;el('lab').hidden=i===2;el('real').hidden=i!==2;el('mode').replaceChildren(...panes.map((x,j)=>button(x,()=>show(j),i===j)));if(i!==2)reset();else selectCase()}
+function render(){
+ const [verdict,facts]=(pane?logic.shop:logic.ledger)(state);
+ el('facts').replaceChildren(node('h3','现在怎么办'),node('div',verdict,'verdict'));
+ for(const [k,v] of facts){const r=node('div','','fact');r.append(node('strong',k),node('span',v));el('facts').append(r)}
+ el('free').replaceChildren();
+ for(const [k,label,names,values] of options[pane]){
+   const r=node('div','','choices');r.append(node('b',label));
+   names.forEach((x,i)=>{let v=values?values[i]:i;r.append(button(x,()=>{state=logic.step(state,k,v);index=-1;render()},state[k]===v))});el('free').append(r)
+ }
+ el('tabs').replaceChildren(...tours[pane].map((t,i)=>button(t[0],()=>reset(i),tour===i)));
+ const [,desc,,steps]=tours[pane][tour];
+ el('guide').replaceChildren(node('p',index<0?'正在自由推演。重新开始可以回到这笔业务的起点。':desc));
+ steps.forEach(([t,k,v],i)=>{const b=button((i<index?'✓ ':i+1+' · ')+t,()=>{state=logic.step(state,k,v);index++;render()});b.disabled=i!==index;if(!b.disabled)b.className='go';el('guide').append(b,' ')});
+ el('guide').append(button('重新开始',()=>reset(tour)));
+}
+el('ask').textContent=data.ask;
+for(const [k,c] of Object.entries(data.cases))el('which').add(new Option(c.label,k));
+function selectCase(){const c=data.cases[el('which').value];el('turn').replaceChildren(...c.prompts.map((_,i)=>new Option('第 '+(i+1)+' 轮',i)));draw()}
+function draw(){
+ const c=data.cases[el('which').value],i=Number(el('turn').value),reveal=el('show').checked;
+ el('prompt').replaceChildren(node('h3','老板当时说了什么'),node('div',c.prompts.slice(0,i+1).join('\n\n'),'copy'));
+ ['left','right'].forEach((side,j)=>{
+   const target=el(side),old=target.querySelector('select')?.value;
+   const select=node('select','');select.setAttribute('aria-label',j?'右侧答卷':'左侧答卷');
+   for(const [id,record] of Object.entries(c.answers))select.add(new Option(id+(reveal?'　'+record.name:''),id));
+   select.value=c.answers[old]?old:Object.keys(c.answers)[j];
+   function read(){
+     const r=c.answers[select.value],a=r.turns[i];target.replaceChildren(select);
+     if(a.replay||i>0){const past=node('details','');past.append(node('summary','展开本场真实前文'),node('div',a.replay||r.turns.slice(0,i).map((x,n)=>c.prompts[n]+'\n'+x.a).join('\n\n'),'copy'));target.append(past)}
+     target.append(node('h3','顾问原话'),node('div',a.a,'copy'),node('h3','接手人准备怎么做'),node('div',a.b,'copy'));
+   }
+   select.onchange=read;read()
+ })
+}
+el('which').onchange=selectCase;el('turn').onchange=draw;el('show').onchange=draw;show(0);
+</script>
+</html>
