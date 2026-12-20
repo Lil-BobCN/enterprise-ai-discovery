@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>谁说“对”，才能接着谈？ · 咨询原型</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,"PingFang SC",sans-serif;color:#172e2c;background:#f6f7f3;margin:0}
+main{width:min(980px,94%);margin:30px auto 60px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,4vw,38px);line-height:1.3;letter-spacing:-.035em}h2{font-size:19px}small,label,dt,.hint{font-size:14px;color:#526865}header{padding:10px 0 12px}header small{color:#08675c;font-weight:700;letter-spacing:.09em}strong{color:#075e53}
+button,select{color:#193934;background:white;font:inherit;font-size:15px;border:1px solid #bfcdc9;border-radius:8px;padding:8px 13px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#09695e;background:#f0fbf6}
+button[aria-pressed=true],button.main{background:#09695e;color:white;border-color:#09695e}button:disabled{opacity:.53;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #cd812c;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}.card{background:white;padding:20px 24px;border:1px solid #dde3de;border-radius:14px;margin-top:14px}
+#explain{border-left:3px solid #168373;background:#e9f5ef;padding:12px 16px;margin-top:12px}dl{display:grid;grid-template-columns:106px 1fr;margin:6px 0 0}dt,dd{padding:7px 0;border-bottom:1px solid #edf0ed;margin:0}
+#play .row{margin-top:8px}#play label{min-width:82px}.tabs{margin:10px 0}.step{display:flex;flex-wrap:wrap;gap:8px}.step button{font-size:14px}#change{font-size:21px;margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;margin:5px 0 18px}summary{cursor:pointer}details{margin:12px 0}
+@media(max-width:600px){main{margin:14px auto}.card{padding:15px}dl{grid-template-columns:1fr}dt{border:none;padding:6px 0 0}dd{padding:0 0 5px}#play label{width:100%}}
+</style>
+<main><header><small>印厂返工　/　离线讨论原型</small>
+<h1>谁说“对”，才能接着谈？</h1>
+<p>老板想弄清上月八单返工，看看自动校版值不值得买。换个人回答，再换一条证据，看看顾问何时该停、哪些判断还算数。</p>
+<div class="row"><button id="sim" aria-pressed="true">手动推演</button><button id="evidence" aria-pressed="false">查看实测原答</button></div></header>
+<section id="sandbox">
+<div class="card" aria-live="polite">
+<div class="row between"><h2 id="change"></h2><button id="clear">重新开始</button></div>
+<div id="explain"></div><dl id="state"></dl>
+</div>
+<div class="card"><h2>自由尝试</h2><div class="hint">这里按手写规则推演，不调用模型。试试先换人，再按同一个回答。</div><div id="play"></div></div>
+<div class="card"><h2>跟着一条故事走</h2><div class="row tabs" id="tabs"></div><p id="guide"></p><div class="step" id="steps"></div></div>
+</section>
+<section id="archive" hidden><div class="card"><h2 id="archiveTitle"></h2><p class="hint" id="scope"></p><div class="row"><select id="topic" aria-label="选择场景"></select><select id="sample" aria-label="选择答复"></select></div></div><div id="transcript"></div></section>
+</main>
+<script>
+const start=()=>({speaker:'老板',agreed:false,partial:false,staff:false,count:3,offline:false,cause:'工位送错',checked:false,paid:false,ended:false,focus:'整份',compared:false,notice:'厂长对过签样、工位文件和成品，五单用旧稿。另三单封底倒装，录像和复演显示挡块装反。其他月份和损失还不清楚。请老板核对这份概述，决定是否继续。'})
+function move(prev,a){
+ const s={...prev}
+ const say=text=>({...s,notice:text})
+ if(s.ended)return say('老板已结束咨询。想试另一条路，请重新开始。')
+ if(a==='staff'||a==='boss'){
+   s.speaker=a==='boss'?'老板':'当班员工'
+   return say('已换成'+s.speaker+'。换人本身没有改变原来的判断和许可。')
+ }
+ if(a==='relay')return say('这句同意找不到原话出处，不能据此替老板作决定。保留原来的进度。')
+ if(a==='one'){
+   s.focus='装订'
+   return say('只问一件事。封底倒装是装订挡块装反，对吗？')
+ }
+ if(a==='all'){
+   s.focus='整份'
+   return say('您认可当前整份问题概述，并愿意接着谈办法，对吗？')
+ }
+ if(a==='yes'||a==='go'){
+   if(s.speaker==='当班员工'){
+     s.staff=true
+     return say('只记下员工能为自己经手的事作证。'+(s.agreed?'老板原来认可的范围不变。':'是否按整份判断接着谈，交回老板。'))
+   }
+   if(a==='yes'&&s.focus==='装订'){
+     s.partial=true
+     return say('这句只确认了挡块装反。五单原有的依据和待核事项照旧。')
+   }
+   if(s.cause==='有疑点')return say('先弄清五单实际用的是哪个文件。老板认可也不能让有矛盾的证据变可靠。')
+   s.agreed=true;s.partial=false;s.focus='整份'
+   if(s.cause==='机内调旧稿')return say('老板已认可修订。现在可以比较怎样在机器实际调用旧稿时发现问题，旧的收益估算仍然无效。')
+   s.compared=true
+   return say('直接继续。两项服务都只查送入的稿件。假设每月都能少损失 1,000 元，'+(s.offline?'只有离线比对可选。':'联网每月费 600 元，离线每月费 300 元，另有 500 元工时。')+'购买还要老板另定。')
+ }
+ if(a==='correct'){
+   if(s.count===2)return say('重复的工单已扣过，不能再减一次。')
+   s.count=2;if(s.speaker==='当班员工')s.staff=true;s.agreed=false;s.focus='整份'
+   return say('装订原单中有一条重复，倒装改成两单，合计七单。原因没变，五单错版另算。把修订交给老板核对。')
+ }
+ if(a==='limit'){
+   s.offline=true
+   return say('车间禁止联网。只影响联网服务，不改变返工原因。'+(s.compared&&s.agreed&&s.cause==='工位送错'?'离线仍可比较，按原假设每月净省 200 元。':'原有证据和待核事项保留。'))
+ }
+ if(a==='doubt'){
+   if(s.checked)return say('已逐单查过当时的记录。这句相同的传闻没有提供新的矛盾。')
+   s.cause='有疑点'
+   return say('也许看的是预览电脑。请有权查看的厂长对同一单核对工位发的、印机收到的、开印调用的和印出来的稿件。只暂停依赖这五单的判断。')
+ }
+ if(a==='restore'){
+   if(s.cause!=='有疑点')return say('这一步用于查清预览电脑的疑点。先试“可能看错电脑”。')
+   s.cause='工位送错';s.checked=true
+   return say('工位发的、机器收到并实际印的都是旧稿，原判断成立。'+(s.agreed?'沿用原认可和仍可行的比较。':'仍等老板判断。'))
+ }
+ if(a==='undo'){
+   if(s.cause==='机内调旧稿')return say('这份更正已经记过，已有核对结果保留。')
+   s.cause='机内调旧稿';s.checked=true;s.agreed=false;s.focus='整份'
+   return say('签样和送入印机的都是新版，开印记录和印张却对上机内上次的旧稿。撤回工位送错的判断。'+(s.compared?'两项服务都看不到机内调用，原来的净省估算和购买倾向一并撤回。':'')+'装订原因不变。还不知道机器为什么调错。请老板核对修订。')
+ }
+ if(a==='approve'){
+   if(s.speaker!=='老板')return say('员工无权代批。原有批准范围不变。')
+   s.paid=true
+   return say('老板单独批准厂长今天在厂内用隔离副本复演五单，结果留厂内。这没有批准采购，也不替代认可问题。')
+ }
+ if(a==='end'&&s.speaker==='老板'){s.ended=true;return say('按老板的意思收尾，保留已经核实的更正。')}
+ return say('员工可以结束自己的核实，不能替老板结束咨询。')
+}
+function describe(s){
+ const plan=s.cause==='机内调旧稿'?'原判断已撤回，机内实际调用了旧稿':s.cause==='有疑点'?'工位可能只做了预览，等查实际调用':'目前证据指向工位送出旧副本'
+ const stage=s.ended?'本次已结束':s.cause==='有疑点'?'先核实五单错版':s.agreed?'可以和老板谈办法':'等老板核对问题'
+ const money=!s.compared?'尚未比较':s.cause==='机内调旧稿'?'仅查送入文件的两项服务都挡不住，撤回相应收益与倾向':s.cause==='有疑点'?'暂停采用旧收益与倾向':(s.offline?'联网不可用':'联网每月净省 400 元')+'，离线每月净省 200 元。都以每月少损失 1,000 元为前提'
+ return {stage,items:[['现在说话',s.speaker+' · 上一问涉及'+s.focus],['老板的判断',s.agreed?'已认可并愿意继续':s.partial?'已认可装订原因，整份仍待核对':'当前整份概述尚未获认可'],['员工核实',s.staff?'只记本人经手的事实':'没有新增的经手事实'],['五单错版',plan],['装订倒装',s.count+' 单，挡块装反。合计 '+(5+s.count)+' 单返工'],['方案与限制',(s.offline?'车间禁网。':'')+money],['执行范围',s.paid?'仅厂长今天在厂内用隔离副本复演五单，结果留厂内。未批采购':'没有本次复演或采购批准']]}
+}
+</script>
+<script>
+const by=id=>document.getElementById(id)
+const actions={boss:'换成老板',staff:'换成当班员工',relay:'转述无法核实的同意',one:'只问装订原因',all:'问整份及是否继续',yes:'对',go:'整份我认可，接着谈办法',correct:'装订原单有一条重复',limit:'车间禁网',doubt:'可能看错电脑',restore:'查实工位送了旧稿',undo:'查实机器调了旧稿',approve:'单批厂长今天复演五单',end:'到此为止'}
+const tours=[
+ ['同一句认可','先听员工说，再让老板说同一句话。看看能讨论和能开工的区别。',['staff','go','boss','go','approve']],
+ ['只说一个对','两次都由老板答“对”，上一个问题有什么不同？',['one','yes','all','yes']],
+ ['只变限制','禁网后，离线服务还有没有用？',['go','limit']],
+ ['排除疑点','怀疑看错电脑，最后发现原判断成立。',['go','doubt','restore']],
+ ['根因改了','先比较，再发现送对了稿，印机却调错了。谁能恢复讨论？',['go','doubt','undo','staff','go','boss','go']],
+ ['纠正后结束','员工发现重复记录。老板只要结果，今天不继续。',['staff','correct','boss','end']]]
+let state=start(),tour=0,step=0
+function button(text,fn,holder){const b=document.createElement('button');b.textContent=text;b.onclick=fn;holder.append(b);return b}
+function apply(a){state=move(state,a);render()}
+function begin(i){tour=i;step=0;state=start();render()}
+function render(){
+ const v=describe(state);by('change').textContent=v.stage;by('explain').textContent=state.notice;by('state').replaceChildren()
+ for(const [k,t] of v.items){for(const [tag,text] of [['dt',k],['dd',t]]){let item=document.createElement(tag);item.textContent=text;by('state').append(item)}}
+ by('tabs').replaceChildren();by('steps').replaceChildren()
+ tours.forEach(([label],i)=>button(label,()=>begin(i),by('tabs')).setAttribute('aria-pressed',i===tour))
+ by('guide').textContent=tour<0?'自由尝试中。选一条故事会重新开始。':tours[tour][1]
+ if(tour>=0)tours[tour][2].forEach((a,i)=>{let b=button((i+1)+' · '+actions[a],()=>{step++;apply(a)},by('steps'));b.disabled=i!==step;if(i===step)b.className='main'})
+ if(tour>=0&&step===tours[tour][2].length)button('再走一次',()=>begin(tour),by('steps'))
+}
+for(const [group,list] of [['谁在说话',['staff','boss','relay']],['刚才问了',['one','all']],['这次回应',['yes','go','correct','end']],['新情况',['limit','doubt','restore','undo']],['单独审批',['approve']]]){
+ const row=document.createElement('div');row.className='row';const label=document.createElement('label');label.textContent=group;row.append(label)
+ for(const a of list)button(actions[a],()=>{tour=-1;apply(a)},row)
+ by('play').append(row)
+}
+by('clear').onclick=()=>begin(0);render()
+const archive=__ARCHIVE__
+for(const id of ['sim','evidence'])by(id).onclick=()=>{by('sim').setAttribute('aria-pressed',id==='sim');by('evidence').setAttribute('aria-pressed',id==='evidence');by('sandbox').hidden=id!=='sim';by('archive').hidden=id==='sim'}
+by('archiveTitle').textContent=archive.title;by('scope').textContent=archive.scope
+function read(){by('transcript').replaceChildren();const text=archive.items[by('topic').value][by('sample').value];for(const [label,t] of text){const section=document.createElement('article');section.className='card';const h=document.createElement('h2');h.textContent=label;const p=document.createElement('pre');p.textContent=t;section.append(h,p);by('transcript').append(section)}}
+function choose(){const items=archive.items[by('topic').value];by('sample').replaceChildren();for(const q of Object.keys(items))by('sample').add(new Option(q,q));read()}
+for(const name of Object.keys(archive.items))by('topic').add(new Option(name,name))
+by('topic').onchange=choose;by('sample').onchange=read;choose()
+</script></html>
