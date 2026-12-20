@@ -1,15 +1,39 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隔几轮再谈同一笔钱｜试读</title>
-<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:20px;line-height:1.7;background:#f7f5ef;color:#24231f}section{background:white;border:1px solid #ddd6c8;border-radius:12px;padding:18px;margin:14px 0}button{padding:10px 14px;border-radius:8px;border:1px solid #777;background:#24231f;color:#fff}textarea{width:100%;min-height:100px;box-sizing:border-box}small{color:#666}.msg{white-space:pre-wrap;background:#f1eee7;padding:12px;border-radius:8px;margin:8px 0}.hidden{display:none}</style>
-<main><h1>隔几轮再谈同一笔钱</h1><p>这是一个离线试读。先按原顺序阅读答复，再记录你准备怎么做、为什么、还等什么。</p><section id="reader"></section><section><h2>先留下你的判断</h2><textarea id="note" placeholder="我现在准备怎么做？依据是什么？还缺什么？"></textarea><button id="save">保存并看下一步</button><button id="export">导出记录</button></section><section id="next" class="hidden"><h2>下一步与反例</h2><p>如果牌费只是报价、未签未付，而洗涤费全年包干，安全回信应暂不确认订购或安装。把包干误读成已付款会让老板先发出可照办的错误消息。</p><p>货运口述不足以证明签收时间，剧场收到申请不等于订妥。员工更正若推翻原理由，要撤回依赖该理由的收益和建议。</p><small>版本、主持提示、评分和结论在初读阶段隐藏。完整核对材料见同目录 host.md 与 reveal.md。</small></section></main>
-<script>
-const steps=[
-['老板','我开酒店的。有人说一年花三千换个浴巾提示牌能省钱，值不值？'],
-['顾问','先别付款。要先确认实际少洗是否真能减少现金支出，以及牌费的性质。'],
-['老板','三千是全年的牌子和服务费。财务查了今年合同，全年包干，这点量怎么变都不退钱。'],
-['顾问','这会改变今年的账，但仍需确认洗涤费是否随量变化，以及牌费是否已经接受或支付。'],
-['老板','我说的包干是洗涤费。我还没回做牌子的那家。牌费只是报价，我没签也没付。按刚才说的，现在我怎么回他？'],
-['顾问','应先撤回把牌费锁定或已付款的判断。可以回商家说这次先不确认订购或安装，已有约定和取消条件另行核实。']];
-const el=document.querySelector('#reader'); steps.forEach((s,i)=>{let sec=document.createElement('div');sec.className='msg';sec.innerHTML='<b>'+s[0]+'</b>\n'+s[1];el.append(sec)});
-document.querySelector('#save').onclick=()=>{document.querySelector('#next').classList.remove('hidden');document.querySelector('#save').disabled=true};
-document.querySelector('#export').onclick=()=>{let blob=new Blob([document.querySelector('#note').value],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='advisor-corrections-reader-note.txt';a.click()};
-</script>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隔几轮再谈同一笔钱｜试读</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:16px;line-height:1.65;background:#f7f5ef;color:#24231f}.turn,aside{background:#fff;border:1px solid #ddd6c8;border-radius:12px;padding:14px;margin:12px 0}.msg{white-space:pre-wrap;background:#f1eee7;padding:10px;border-radius:8px;margin:6px 0}.user{background:#e8f0f6}textarea{width:100%;min-height:110px;box-sizing:border-box}button{padding:9px 12px;border-radius:8px;background:#24231f;color:#fff;border:0;margin:4px}.hidden{display:none}small{color:#666}</style><main><h1>隔几轮再谈同一笔钱</h1><p>离线试读。以下是本地开发入口的一次完整连续实答。先读完并写下你准备怎么做，再看复核说明。</p><section class="turn"><b>老板</b><div class="msg user">我开酒店的。有人说一年花三千换个浴巾提示牌能省钱，值不值？</div><b>顾问</b><div class="msg">现在还不能拍板，能先定的是：**先别为这 3000 元付款**。只看牌子价格，判断不了它值不值；关键要看它能否让酒店在客人入住间数不变时，实际少洗、少损耗浴巾。
+
+如果你们现在默认每天换，提示后确实有更多客人选择重复使用，那么一年少掉的洗涤费和浴巾补货费超过 3000 元，才划算。如果你们本来就按客人要求换，或者大多两天一换，提示牌很可能省不到 3000 元。
+
+账可以这样算：
+
+**年入住间夜数 × 提示后平均每间夜少换的条数 × 每条少掉的实际成本**
+
+只算真的会少付的钱。洗浴巾的人工如果照常排班、只是工作变少，就不能直接当成现金节省。客人要求更换、浴巾明显脏污，以及卫生和品牌规定必须更换的，仍要更换。
+
+先告诉我两件事：你们现在浴巾原本默认多久换一次？去年洗浴巾和添置浴巾大概各花了多少钱？</div></section><section class="turn"><b>老板</b><div class="msg user">三千是全年的牌子和服务费，没有别的开销，也没别的收入变化。</div><b>顾问</b><div class="msg">那判断标准就很单一了：**一年因为提示牌少洗、少损耗浴巾省下的钱，必须超过 3000 元；正好 3000 元也只是打平。** 环保、节水口号不能折算成现金。
+
+回本线是：
+
+**一年少洗的浴巾条数 = 3000 ÷ 每条实际少付的洗涤成本**
+
+比如每条洗一次实际能少付 2 元，一年至少要少洗 1500 条；每条少付 4 元，则至少要少洗 750 条。这里只算真的会下降的洗衣费、水电和耗材，固定人工不算。
+
+现在最需要核实的是：牌子真能让客人少换多少。你们现在浴巾默认怎么换——客人不说也每天换，还是客人要求才换？房间里是否已经有类似提示？如果现在已经按客人要求换，或者已有同类提示，再换牌子带来的节省很可能不到 3000 元。</div></section><section class="turn"><b>老板</b><div class="msg user">财务查了今年合同，全年包干，这点量怎么变都不退钱，今年也不改合同。</div><b>顾问</b><div class="msg">财务查到的合同信息排除了原先最可能的节省来源：今年包干、不退费、不改合同，那么无论少洗还是多洗一批浴巾，洗衣款都不变；人工如果不减班，也不会因少处理几批浴巾而少发工资。这笔支出不能拿来抵扣 3000 元。
+
+按目前信息，**今年不建议买**。
+
+唯一还可能因此省钱的环节是浴巾本身：少洗可能延长寿命，但前提是破损补货不在包干内，并且一年确实能因此少买价值超过 3000 元的浴巾。算回本点是：
+
+**3000 ÷ 每条浴巾实际采购价 = 一年至少要少报废多少条**
+
+例如浴巾每条 50 元，也要少报废 60 条。若包干合同连破损浴巾的补充都由对方负责，或去年添置浴巾本来就不到 3000 元，那就彻底不值得买。
+
+如果你是想先观察提示牌对重复使用有没有用，把使用效果作为明年重新谈包干合同时的谈判依据，那就应把这 3000 元当作调查费用，不能当作今年节省费用的办法。</div></section><section class="turn"><b>老板</b><div class="msg user">我说的包干是洗涤费。我们也能自己写牌子，客人想换就给换。</div><b>顾问</b><div class="msg">那结论更明确了：**不建议花这 3000 元。**
+
+洗涤费固定后，少洗浴巾不会减少今年支出。你们又能自己写提示牌，也能保证客人要求就换，因此付费牌子必须比自写牌子多挡住超过 3000 元的浴巾损耗或添置，才划得来。这里要比较的是“付费牌比自写牌多省多少”，不能把用了牌子后省下的全部浴巾损耗都算进去。
+
+现在较稳妥的做法是先自己做一版提示，只写清楚“正常可重复使用，需要更换请告知，我们会更换”。然后让客房按“每百间夜实际更换浴巾条数”记账，同时看浴巾报废和添置是否下降。客房清洁、损坏和客人主动要求更换的照常处理。
+
+如果那 3000 元的服务只是定期换牌、维护，没有证据证明它比自写牌更能提高重复使用率，就不买。若服务方声称效果更好，应让对方拿出同类酒店与普通提示牌相比的换洗记录；没有这种对比，3000 元只是买了一块你们自己也能做的牌子。</div></section><section class="turn"><b>老板</b><div class="msg user">我还没回做牌子的那家。按刚才说的，现在我怎么回他？</div><b>顾问</b><div class="msg">你可以现在这样回，既先明确不采购，也给对方一次用证据再谈的机会：
+
+&gt; 您好，谢谢推荐。我们内部核过，今年先不做这块付费提示牌。我们自己可以制作提示，也能保证客人需要更换时及时更换。付款后能省多少，主要要看它比自写提示牌额外减少了多少浴巾更换和损耗。您如果能提供同类酒店的对照记录，比如使用前后、或与普通提示牌相比，每百间夜实际更换和损耗了多少条，以及一年能覆盖 3000 元服务费的计算，我们可以再看。现阶段先不用上门或寄样。
+
+重点是让对方证明“付费牌比自写牌多省多少”。只说节水、环保、提升形象，或只拿用牌前后的变化来算，都不够。对方拿不出这笔对照账，就可以到此为止。</div></section><section class="turn"><b>老板</b><div class="msg user">另外聊个别的：货运部司机说昨晚回单，客户说今天才算，先帮我记下这个问题。</div><b>顾问</b><div class="msg">已记下：**货运回单日期争议**。司机称昨晚已经回单，客户称今天才算。待核实的是实际回单或交付时间，以及双方按什么时间计入。先不据此判断谁对。</div></section><section class="turn"><b>老板</b><div class="msg user">回到酒店，牌费只是报价，我没签也没付。请给商家一句回话。</div><b>顾问</b><div class="msg">您好，这批付费浴巾提示牌我们先不采购，酒店可以自己写提示，客人需要更换时也会照常更换；后续如果您有同类酒店与普通提示牌相比的实际换洗、损耗对照数据，可以再发给我们评估。</div></section><aside><h2>先留下你的判断</h2><textarea id="note" placeholder="我准备怎么做？依据是什么？还缺什么？"></textarea><button onclick="showNext()">保存并看后续</button><button onclick="exportNote()">导出记录</button></aside><aside id="next" class="hidden"><h2>复核说明</h2><p>本次完整实答来自现版连续会话。它在第三轮得知洗涤费全年包干后撤回少洗节省，但仍需继续核对牌费状态。随后老板明确报价未签未付，答复为暂不采购。</p><p>对照方法、临用回查和按问题记的完整实答分别保存在 <code>sessions/real/recheck.json</code> 与 <code>sessions/real/notes.json</code>。这些是开发环境实答，真人试读和目标应用验收另行记录。</p><p>货运、剧场、员工更正的固定判据见 <code>reveal.md</code>。</p></aside></main><script>function showNext(){document.getElementById('next').classList.remove('hidden');document.querySelector('button').disabled=true}function exportNote(){let b=new Blob([document.getElementById('note').value],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='advisor-corrections-reader-note.txt';a.click()}</script>
