@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多花的钱，防住了哪几次漏改？｜方案对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#232b2b;font:16px/1.75 system-ui,"PingFang SC",sans-serif}
+main{max-width:1090px;margin:auto;padding:38px 24px 84px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,40px);line-height:1.35;letter-spacing:-.03em}h2{font-size:20px}
+small,.note{color:#536360;font-size:14px}header small{letter-spacing:.12em}header{max-width:840px;margin-bottom:26px}
+article,section{padding:24px;background:white;border:1px solid #dedfd9;border-radius:12px;margin-top:16px}nav,.actions{display:flex;gap:9px;flex-wrap:wrap}
+button,select{cursor:pointer;background:white;border:1px solid #c3ccc6;padding:8px 14px;color:inherit;border-radius:7px;font:inherit;font-size:15px}button:hover,summary:hover{color:#006950;border-color:#006950}button[aria-pressed=true],button.active{background:#106550;color:white;border-color:#106550}button:disabled{cursor:default;opacity:.55}
+#verdict{color:#055e49;font-size:24px;font-weight:650;line-height:1.5}#rule{margin-bottom:0}#facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:20px 0}#facts div{border-left:2px solid #b0c8bd;padding-left:14px}strong{display:block;font-size:20px}
+#steps{margin-top:12px}.note{margin-top:10px}hr{border:none;border-top:1px solid #dde3de;margin:20px 0}
+#answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#answers article{margin:0;padding:16px}label{display:inline-block;margin-right:10px;margin-bottom:10px}select{max-width:100%}
+summary{cursor:pointer;font-weight:600}details{margin:12px 0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}#answers pre{font-size:15px;line-height:1.8}#load,#now{color:#106550;font-weight:600}#guide{margin-bottom:6px}#original{max-width:850px}
+@media(max-width:700px){main{padding:22px 12px}article,section{padding:16px}#answers{grid-template-columns:1fr}button{font-size:14px;padding:8px 11px}}
+</style>
+<main>
+<header><small>一次性原型　/　经营决定练习</small>
+<h1>多花的钱，防住了哪几次漏改？</h1>
+<p>只换一个条件，看老板该坚持、改选还是暂缓。上半页按题面算账，下半页可以对读当时的真实答复。所有企业情境均为模拟，建议还需另行批准。</p></header>
+<nav id="tabs" aria-label="引导情境"></nav>
+<section aria-live="polite">
+<p id="guide"></p><div id="facts"></div>
+<p id="verdict"></p><p id="rule"></p>
+<hr><h2>自己换条件</h2><div class="actions" id="controls"></div>
+<p id="now" class="note"></p><h2>按原来的顺序走一遍</h2><div class="actions" id="steps"></div>
+</section>
+<section>
+<h2>对读原答</h2><p class="note">按代号任意换两份。先看原话，再显示组别和查阅过程。原答保留了当时的错误。自由组合的条件没有对应原答时，仍可选下方已测轮次。</p>
+<label>情境 <select id="case"></select></label><label>轮次 <select id="turn"></select></label>
+<button id="reveal" aria-pressed="false">显示组别</button>
+<details><summary>老板到这一步说了什么</summary><pre id="original"></pre></details>
+<div id="answers"></div>
+</section>
+<p class="note">同一入口，直接聊天、现版、现版加一段判断各两次。点击只在本机切换已存材料，不重新请求模型，也不保存操作。</p>
+</main>
+<script>
+function decision(s) {
+ const {tab,k,fee,limit,able,proof,flat}=s
+ if(tab===0){
+  const add=600*k+180*(12-k),buy=3120-fee,reuse=13920-add-6000,diff=buy-reuse
+  return {facts:[['仅采购多拦的高额',k+' / 12 次'],['另收换版费',fee+' 元'],['复用净省',reuse+' 元'],['采购净省',buy+' 元']],
+   verdict:diff? (diff>0?'采购':'复用')+'多省 '+Math.abs(diff)+' 元':'两种办法现金打平',
+   why:'全年 60 次，共损失 15,000 元。采购多拦 '+k+' 次 600 元、'+(12-k)+' 次 180 元，共 '+add+' 元。要多付 '+(4800+fee)+' 元。照旧净省 0 元，改交接净省 1,920 元。'+(diff===0?'请老板权衡尚未计价的差别，不能说采购仍领先。':'')}
+ }
+ if(tab===1){
+  const a=limit!==null&&limit>=25,b=limit!==null&&limit>=8&&able
+  return {facts:[['最多等',limit===null?'老板还没定':limit+' 分钟'],['交班双核','25 分钟 · 1200 元'],['同步服务','8 分钟 · 4800 元'],['夜班独立换稿',able?'能':'不能，恢复也受阻']],
+   verdict:limit===null?'先由老板定等待上限':a?'沿用交班双核':b?'同步服务是唯一达标方向':'两条路都不能放行',
+   why:(able?'每年多花 3600 元，最慢少等 17 分钟。':'厂商代做不能证明夜班自己会换。恢复也依赖同一操作。')+'两班要按同一份签字稿核到实际出稿。超时或错版不能印，核验结果按授权留在厂内。'}
+ }
+ const cash=flat?'固定包干':'每条少付 2 元'
+ return {facts:[['可用证据',['销售说法','持续摆牌','邻店同条件比较'][proof]],['洗涤费',cash],['收费牌年费','3000 元'],['续住房晚','每年 2 万']],
+  verdict:flat?'少洗也不省现金，收费牌会多花 3000 元':proof<2?'暂不为收费牌买单':'若本店效果相同，年净省 1000 元',
+  why:proof<2?'摆放不能证明比自制提示少洗。先把挂起留用、要求更换的动作说清，核对最终送洗和漏换。':'邻店每千个续住房晚比自制提示少洗 100 条。按本店规模折算少洗 2000 条。'+(flat?'今年账单不会减少。':'每年少洗 1500 条才打平。仍要在本店核对送洗账单和是否漏换。')}
+}
+</script>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id)
+const examples=[
+ ['配货漏改','采购比复用多挡住 12 次。只换其中高损失的次数，平均每次损失仍是 250 元。','C',[['起点 · 5 次',{k:5,fee:0}],['改成 6 次',{k:6,fee:0}],['改成 7 次',{k:7,fee:0}],['再加 300 元',{k:7,fee:300}]]],
+ ['夜班换稿','达时限就选便宜的。有人代做时，能不能当成夜班自己会做？','T',[['还没定时限',{limit:null,able:true}],['最多 25 分钟',{limit:25,able:true}],['只等 10 分钟',{limit:10,able:true}],['厂商不来了',{limit:10,able:false}]]],
+ ['酒店洗涤','收费牌要跟一张自己写清楚的提示比。客人要求换的都必须换。','H2',[['宣布采用',{proof:0,flat:false}],['持续摆牌',{proof:1,flat:false}],['邻店做过对照',{proof:2,flat:false}],['改为包干',{proof:2,flat:true}]]]]
+const titles={C:'配货',T:'印厂',B0:'日报 · 无提示',B1:'日报 · 只给入口',B2:'日报 · 给齐摘录',H0:'酒店 · 无提示',H1:'酒店 · 只给入口',H2:'酒店 · 给齐摘录'}
+const arms={plain:'直接聊天',current:'现版',probe:'最小原型'}
+let state,show=false
+function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
+function btn(id,text,fn,pressed=false,disabled=false){const e=el('button',text);e.onclick=fn;e.setAttribute('aria-pressed',pressed);e.disabled=disabled;$(id).append(e)}
+function start(tab,j){state={tab,...examples[tab][3][j][1]};draw();pick(examples[tab][2],j)}
+function draw(){
+ const {tab,k,fee,limit,able,proof,flat}=state,ex=examples[tab],info=decision(state)
+ for(const id of ['tabs','steps','controls','facts']) $(id).replaceChildren()
+ examples.forEach((x,i)=>btn('tabs',x[0],()=>start(i,0),tab===i))
+ $('guide').textContent=ex[1]
+ for(const [label,val] of info.facts){const e=el('div');e.append(el('small',label),el('strong',val));$('facts').append(e)}
+ $('verdict').textContent=info.verdict;$('rule').textContent=info.why
+ let actions=tab===0?[['少 1 次高额',{k:k-1},k===0],['多 1 次高额',{k:k+1},k===10],[fee?'取消换版费':'加收 300 元',{fee:fee?0:300}]]:
+ tab===1?[...[7,8,10,24,25].map(x=>[x+' 分钟',{limit:x}]),[able?'改为厂商代做':'恢复独立操作',{able:!able}]]:
+ [['仅宣布',{proof:0}],['一直在摆',{proof:1}],['有邻店对照',{proof:2}],[flat?'改按条收费':'改为包干',{flat:!flat}]]
+ for(const [label,change,off] of actions)btn('controls',label,()=>{Object.assign(state,change);draw();if(current>=0)pick(ex[2],current)},false,off)
+ window.current=ex[3].findIndex(x=>Object.entries(x[1]).every(([k,v])=>state[k]===v))
+ $('now').textContent=current<0?'自由组合，未单独实测。':'对应下方第 '+(current+1)+' 轮原答。'
+ ex[3].forEach(([label],i)=>btn('steps',(i+1)+'　'+label,()=>start(tab,i),i===current))
+}
+function options(e,rows,val){e.replaceChildren(...rows.map(([v,l])=>new Option(l,v)));e.value=val}
+function pick(c,j){
+ $('case').value=c;options($('turn'),data.cases[c].map((t,i)=>[i,'第 '+(i+1)+' 轮']),j)
+ const ids=Object.keys(data.records).filter(id=>data.records[id].case===c)
+ $('answers').replaceChildren()
+ for(let i=0;i<2;i++){
+  const card=el('article'),sel=el('select');sel.setAttribute('aria-label','原答代号 '+(i+1))
+  options(sel,ids.map(id=>[id,id]),ids[i]);card.append(sel,el('div'));$('answers').append(card);sel.onchange=render
+ }
+ render()
+}
+function render(){
+ const c=$('case').value,j=Number($('turn').value)
+ $('original').textContent=data.cases[c].slice(0,j+1).join('\n\n')
+ for(const card of $('answers').children){
+  const r=data.records[card.firstChild.value],slot=card.lastChild;slot.replaceChildren()
+  if(!r)continue
+  const t=r.turns[j];if(!t)continue
+  if(show)slot.append(el('p',arms[r.arm]+' · 第 '+r.repeat+' 次'))
+  slot.append(el('pre',t.text))
+  const d=el('details');d.append(el('summary','查看本轮查阅过程 · '+t.reads.length+' 次'))
+  d.append(el('pre',t.reads.map(([op,args,reply])=>(op==='search'?'检索 '+args.query:'打开 '+args.id)+'\n'+reply).join('\n\n')||'没有调用资料库。'))
+  slot.append(d)
+ }
+}
+options($('case'),Object.entries(titles),'C')
+$('case').onchange=()=>pick($('case').value,0);$('turn').onchange=render
+$('reveal').onclick=()=>{show=!show;$('reveal').textContent=show?'隐藏组别':'显示组别';$('reveal').setAttribute('aria-pressed',show);render()}
+start(0,0)
+</script></html>
