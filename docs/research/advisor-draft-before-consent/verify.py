@@ -54,3 +54,19 @@ if sys.argv[2]=='blind':
 elif sys.argv[2]=='check':
     assert len(ids)==len(jobs) and json.loads(json.dumps(blind))==e.read('visible.json')
     for n in jobs:print(n,*jobs[n])
+if sys.argv[2]=='check':
+    seen=set()
+    changed=set()
+    for i in range(3):
+        for line in (D/f'read-{i}.md').read_text().splitlines():
+            m=re.match(r'\| *(\d+) *\| *(\d+) *\| *[“「](.*?)[”」] *\|',line)
+            if not m:continue
+            n,j,quote=m.groups()
+            n,j=int(n),int(j)
+            assert n in list(blind)[i::3] and (n,j) not in seen
+            seen.add((n,j))
+            if quote not in blind[n][j-1]['顾问']:changed.add((n,j))
+    assert seen=={(n,i+1) for n in blind for i in range(len(blind[n]))}
+    assert changed=={(157,1),(481,3),(536,1),(536,2),(749,3),(903,1)}
+    print('补核覆盖',len(seen),'轮，非连续原引',sorted(changed))
+    assert subprocess.check_output([sys.executable,str(D/'reveal.py')])==(D/'reveal.md').read_bytes()
