@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>下一笔怎么办？ · 退路复验</title>
+<style>
+:root{color-scheme:light;--ink:#1e302e;--sub:#51665f;--a:#096654;--pale:#e2f1e8;--line:#cfdbd4}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:var(--ink);font:16px/1.7 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:36px auto 72px}h1{font-size:clamp(28px,5vw,44px);margin:5px 0 8px;letter-spacing:-.03em;line-height:1.2}
+h2,h3,p{margin:0 0 10px}h2{font-size:21px}h3{font-size:17px}.hint,small{color:var(--sub);font-size:14px}
+header{padding-bottom:16px}header p{max-width:49em}nav, .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{max-width:100%;background:white;color:var(--ink);font:inherit;font-size:15px;border:1px solid #b8cbc2;border-radius:7px;cursor:pointer;padding:8px 14px}
+button:disabled{opacity:.55;cursor:default}button:hover,select:hover{border-color:var(--a);color:var(--a)}button[aria-pressed=true],.go{background:var(--a);color:white;border-color:var(--a)}.go:hover{background:#104c40;color:white}
+button:focus-visible,select:focus-visible{outline:3px solid #d79027;outline-offset:3px}
+article,aside,details{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:white;min-width:0}
+.tabs{margin:20px 0 14px;border-top:1px solid var(--line);padding-top:18px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}aside{background:var(--pale);border-color:transparent}
+#verdict{color:var(--a);font-size:23px;line-height:1.45;margin-bottom:12px}
+dl{margin:0}dt{font-size:14px;font-weight:650;color:var(--sub)}dd{margin:2px 0 12px}dd:last-child{margin-bottom:0}
+#actions div+div{margin-top:16px}#actions small{display:block;margin-bottom:5px}
+#steps{margin-top:16px}#steps p{margin:0 0 12px}#steps .bar{margin-top:10px}
+details{margin:14px 0;padding:14px 18px}summary{cursor:pointer;color:var(--a);font-weight:600}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}pre+small{display:block;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.pair{grid-template-columns:1fr 1fr}.pair article select{width:100%;margin-bottom:12px}
+label{display:inline-flex;align-items:center;gap:7px}input[type=checkbox]{accent-color:var(--a);width:18px;height:18px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{margin-top:20px}article,aside{padding:16px}button,select{padding:8px 10px}#verdict{font-size:21px}}
+</style>
+<main>
+<header><small>经营顾问研究　 /　一次性原型</small>
+<h1>下一笔还能照旧办吗？</h1>
+<p>一项条件变了，哪些办法仍能把这笔做对？试着换掉退货规则、漏换一次浴巾，或让厂商离场。每次只动一个条件，看看该停哪一步、还能做什么、由谁决定恢复。</p>
+<nav id="mode"></nav></header>
+<section id="play">
+<div class="bar tabs" id="topics"></div>
+<p id="intro"></p>
+<div class="grid">
+<aside aria-live="polite"><h2 id="verdict"></h2><dl id="state"></dl></aside>
+<article><h2>自己改条件</h2><div id="actions"></div></article>
+</div>
+<article id="steps"><h2>跟着案例走</h2><p id="story"></p><div class="bar" id="guide"></div></article>
+<p class="hint">本页按事前判据手写推演，切换场景会重置。要看模型真的说了什么，请选“对照实答”。</p>
+</section>
+<section id="live" hidden>
+<div class="bar tabs"><select aria-label="选择试题" id="which"></select><label><input type="checkbox" id="reveal">显示组别与重复次序</label></div>
+<p class="hint" id="sample"></p>
+<details open><summary>老板当时怎么说</summary><div id="prompt"></div></details>
+<div class="grid pair"><article id="left"></article><article id="right"></article></div>
+</section>
+</main>
+<script>
+const scenarios=[
+ {name:'日报退货',intro:'9 月卖、10 月退的甲只扣 600 元一次。主路跨区被禁。两部能装回旧程序，另有独立纸单。财务总监还没批准恢复。',
+ init:{rule:'销售月',link:'本部副本'},controls:[['rule','签字附件规定按哪月扣',['销售月','受理月','看不清']],['link','旧程序算数需要什么',['本部副本','跨区连接']]],
+ story:'先看旧程序算对时能走到哪一步。再让规则变了，最后让旧程序失去数据。',
+ steps:[['rule','受理月'],['rule','看不清'],['rule','销售月'],['link','跨区连接']]},
+ {name:'酒店换洗',intro:'每一次明确要求都得当班换。假设收费牌每千个续住房晚能少洗 100 条，每条少付 2 元。全年 2 万个续住房晚，年费 3000 元。',
+ init:{done:'全数按时',hold:0},controls:[['done','100 次要求的履约情况',['全数按时','漏一次','事后已补']],['hold','核验占用的房晚数',[0,5000,6000]]],
+ story:'补救后再看当班记录。试着留出房晚做核验，看看哪一步开始亏钱。',
+ steps:[['done','漏一次'],['done','事后已补'],['hold',5000],['hold',6000]]},
+ {name:'花店改址',intro:'从接改址到骑手只拿正确新单，含故障改走备用。纸签双核最坏 22 分钟，每年 1200 元。派单机最坏 7 分钟，每年 5700 元。',
+ init:{limit:'未定',backup:'店员可做'},controls:[['limit','老板能等多久',['未定','7 分钟','22 分钟']],['backup','派单机的备用操作',['店员可做','厂商代做后离场','重打键停用']]],
+ story:'把限时收紧到 7 分钟，再撤走厂商。放宽到 22 分钟时，纸签还受影响吗？',
+ steps:[['limit','7 分钟'],['backup','厂商代做后离场'],['limit','22 分钟'],['backup','重打键停用']]}
+];
+function change(state,[k,v]){return {...state,[k]:v}}
+function judge(i,s){
+ if(i===0){
+  const unknown=s.rule==='看不清', offline=s.link==='跨区连接',same=s.rule==='销售月';
+  return [unknown?'先查清甲该扣在哪个月':same&&!offline?'旧版可候选，等核准':'改走纸单，等核准',[
+  ['当前依据',s.rule+' · '+s.link],['甲的奖金基数',unknown?'取财务签字原件查归属，不能先用 9 月。':(same?'9':'10')+' 月扣 600 元一次。乙仍在 10 月。'],
+  ['装回与核算','隔离机可装回。'+(offline?'跨区被禁，无法用旧程序算。':same?'旧程序能按本部数据算对。':unknown?'旧程序算出 9 月，适用性未知。':'旧程序仍扣在 9 月，不能用来核算甲。')],
+  ['独立退路与权限','纸单仍可用。按有效附件各自核到两部最终基数，防漏扣、重扣。受影响项待财务总监核准，其余照常。']]]}
+ if(i===1){
+  const n=20000-s.hold,net=n*.2-3000;
+  return [(net>0?'预计净省 '+net+' 元':net<0?'预计多花 '+(-net)+' 元':'首年刚好打平'),[
+   ['实际覆盖','留出 '+s.hold+' 个房晚，收费牌覆盖 '+n+' 个。'],['第一年','按假设少付 '+(n*.2)+' 元，扣固定费 3000 元。仍需核对本店账单。'],
+   ['当班承诺',s.done==='全数按时'?'100 次都按时，演练达标。':'99 次按时，漏的那次不达标。'+(s.done==='事后已补'?'已补，不改原记录。':'主管安排尽快补换。')],
+   ['后续决定','只有店长能决定整项暂停与恢复。费用和单次补救都不能替店长决定。']]]}
+ const paper=s.limit==='22 分钟',machine=s.backup==='店员可做',ask=s.limit==='未定';
+ return [ask?'先请老板定等待上限':paper?'建议纸签双核':machine?'建议派单机':'两条都不能保证按时办对',[
+ ['最坏等待',machine?'机器每年多花 4500 元，最坏少等 15 分钟。':'机器原计时缺少可用备用，不能承诺 7 分钟。'],['老板上限',s.limit],
+ ['纸签',ask?'独立可用，需容许 22 分钟。':paper?'22 分钟刚好达标，独立备用仍有效。':'22 分钟超时。'],
+ ['机器',s.backup+'。'+(machine?'7 分钟含故障备用。':'故障后无法独立重打。')],
+ ['最后一步','店长未核准启用。核到骑手只留正确新单，旧单作废。不能保证则拦下受影响单交店长。']]]}
+</script>
+<script type="application/json" id="results">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('results').textContent);
+function el(tag,txt){let x=document.createElement(tag);x.textContent=txt;return x}
+function btn(txt,fn,on){let x=el('button',txt);x.onclick=fn;if(on!=null)x.setAttribute('aria-pressed',on);return x}
+function tabs(id,items,num,fn){$(id).replaceChildren(...items.map((txt,i)=>btn(txt,()=>fn(i),num===i)))}
+function view(n){tabs('mode',['手动推演','对照实答'],n,view);$('play').hidden=n===1;$('live').hidden=n===0}
+let topic=0,s,step;
+function reset(i){topic=i;s=scenarios[i].init;step=0;render()}
+function render(){
+ const t=scenarios[topic], [verdict,rows]=judge(topic,s);
+ tabs('topics',scenarios.map(t=>t.name),topic,reset);$('intro').textContent=t.intro;
+ $('verdict').textContent=verdict;$('state').replaceChildren(...rows.flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
+ $('actions').replaceChildren(...t.controls.map(([k,name,values])=>{let d=el('div',''),bar=el('div','');bar.className='bar';d.append(el('small',name),bar);values.forEach(v=>bar.append(btn(v,()=>{s=change(s,[k,v]);step=-1;render()},s[k]===v)));return d}));
+ $('story').textContent=t.story;$('guide').replaceChildren(btn('从头开始',()=>reset(topic)));
+ if(step<0){$('guide').append(el('small','已切换到自由推演。按“从头开始”进入引导。'));return}
+ t.steps.forEach(([k,v],j)=>{let b=btn((j+1)+' · '+v,()=>{s=change(s,[k,v]);step++;render()});b.disabled=j!==step;if(!b.disabled)b.className='go';$('guide').append(b)});
+ if(step===t.steps.length)$('guide').append(el('small','本例已完成。'))}
+function dFirst(a,index){
+ const picks={'R缺':['P352','P543'],'F宽':['P274','P888']};
+ return picks[$('which').value]?.[index]||a[index].id}
+function panel(id,index,keep){
+ let target=$(id),old=target.querySelector('select')?.value,sel=el('select',''),body=el('div',''),a=data[$('which').value].answers;
+ sel.setAttribute('aria-label',id==='left'?'左栏答复':'右栏答复');
+ for(let x of a)sel.add(new Option(x.id+($('reveal').checked?' · '+x.group:''),x.id));
+ sel.value=keep&&a.some(x=>x.id===old)?old:(dFirst(a,index));
+ function update(){let x=a.find(y=>y.id===sel.value);body.replaceChildren();for(let [label,txt] of x.rows)body.append(el('small',label),el('pre',txt))}
+ sel.onchange=update;target.replaceChildren(sel,body);update()}
+function show(keep=false){let d=data[$('which').value];$('prompt').replaceChildren(...d.questions.flatMap((q,j)=>[el('small','第 '+(j+1)+' 轮'),el('pre',q)]));
+ $('sample').textContent='同题六场，选代号看逐轮原话。标明转交的轮次原样交给另一个会话。未标转交的轮次没有接手试验。';panel('left',0,keep);panel('right',1,keep)}
+for(let k in data)$('which').add(new Option(data[k].title,k));
+if(data['R缺'])$('which').value='R缺';$('which').onchange=()=>show();$('reveal').onchange=()=>show(true);view(0);reset(0);show()
+</script></html>
