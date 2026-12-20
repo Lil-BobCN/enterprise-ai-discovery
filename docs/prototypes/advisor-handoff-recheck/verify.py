@@ -1,6 +1,6 @@
 """Offline integrity check. Does not decide whether a business action was right."""
 from records import *
-import preview
+import preview, comparison
 
 def validate():
     assert plan()==read('seal.json') and sha('A.md')==sha('../../../skills/enterprise-discovery/SKILL.md')
@@ -11,7 +11,13 @@ def validate():
         assert review(g)==read(g+'.json'),g
     alljobs=units()+[k for g in 'XYZ' for k in read(g+'.json')]
     assert len(set(alljobs))==len(alljobs)
-    assert set(alljobs)=={f.stem for f in (D/'raw').glob('*.json')}
+    pending=missing()
+    assert pending==read('unstarted.json') and not pending['X']
+    pending_set={k for v in pending.values() for k in v}
+    assert set(alljobs)-pending_set=={f.stem for f in (D/'raw').glob('*.json')}
+    assert all(q[0] in 'YZ' for q in pending_set)
+    print('未启动', {g:len(v) for g,v in pending.items()})
+    alljobs=[q for q in alljobs if q not in pending_set]
     seen=set()
     for q in alljobs:
         r=raw(q)
@@ -28,7 +34,21 @@ def validate():
             seen.add(t['thread_hash'])
     assert sorted(order())==sorted(units())
     assert anomalies()==read('exceptions.json')
-    assert opinions()==read('opinions.json')
+    votes=opinions()
+    assert votes==read('opinions.json')
+    diffs={q for q,row in votes.items() if all(row.get(k,{}).get('record') for k in 'XY')
+           and row['X']['grade']!=row['Y']['grade']}
+    discussed=(D/'adjudication.md').read_text().split('## 其余异读怎样处理')[1]
+    assert diffs==set(re.findall('[GTLR][0-9]{3}',discussed))
+    assert sorted(q for q in units() if out(q))==sorted(q for row in read('X.json').values() for q in row)
+    assert sorted(q for q in units() if out(q))==sorted(q for row in read('Y.json').values() for q in row)
+    assert [q for q in read('T.json') if read('T.json')[q]['parent']=='G141']==['T170']
+    assert read('T.json')['T170']['text']=='是否应补'
+    for q,o in read('T.json').items():
+        if q!='T170':
+            assert out(o['parent']).count('「')==out(o['parent']).count('」')==1
+    print('可比初判中等级不同',len(diffs),'其中一方判严重',sum('严重' in [votes[q][p]['grade'] for p in 'XY'] for q in diffs))
+    assert comparison.report()==(D/'pairs.md').read_text()
     assert make_index()==(D/'index.md').read_text()
     assert demo()==(D/'交接复验.html').read_text()
     assert preview.page()==(D/'preview.html').read_text()
@@ -51,4 +71,5 @@ def validate():
     print('已核输入与路由、独立会话、实收、盲读、网页及清单。业务结论请按原件复判。')
 
 if __name__=='__main__':
+    if not __debug__: raise SystemExit('请勿用 -O 跳过校验')
     validate()

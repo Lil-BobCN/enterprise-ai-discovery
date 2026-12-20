@@ -28,8 +28,8 @@ hr{border:0;border-top:1px solid #cbd2ca;margin:28px 0 18px}label{font-size:14px
 <section><div class="number">04　原始记录　/　与上方推演分开</div><h2>换成顾问自己写，接手人读到了什么</h2>
 <p class="fine">以下是独立模型会话的可见原话。选择同一条转述，切换署名、全文和约定首句，或沿电话记录往下看。没有真实收发和执行。首句截取只是一种假设。</p><div class="row" style="margin:16px 0" id="filters"></div>
 <div class="grid"><div class="card" id="owner"></div><div class="card" id="employee"></div></div>
-<details><summary>初判与复读记录</summary><div id="opinions"></div></details>
-<p class="fine">A 为主干原稿。B 改从已生效的决定起草，C 再要求把实际批准人写清。手写便签单列。初判有时会误解题意，最终判断请对照同目录的原件与裁决。</p>
+<details><summary>初判与待复读清单</summary><div id="opinions"></div></details>
+<p class="fine">A 为主干原稿。B 改从已生效的决定起草，C 再要求把实际批准人写清。手写便签单列。第二组初评未跑完，独立复读未启动。意见有时会误解题意，最终判断请对照同目录的原件与裁决。</p>
 </section></main>
 <script>
 const initial=()=>({fact:'待核',auth:'未批',sent:false,stopped:false,heard:false,partial:false,reported:false,miss:false})
@@ -43,7 +43,8 @@ function change(s,a){
   if(a==='重置')return [initial(),'先在店内核实，两条短信不足以决定退款。']
   if(a==='撤销')return [{...s,stopped:true},s.sent?'早班立即停。给实际接手的晚班打值班电话，确认收悉和已办情况。':'没人接过令，取消草稿即可，不例行打电话。']
   if(a==='电话未通'||a==='晚班确认收到'){
-    if(!s.sent||!s.stopped||s.heard)return keep('先有传出的旧令和撤销决定，收到确认后不必再追一次。')
+    if(!s.sent)return keep('没有人收到旧令，不用追问收悉。')
+    if(!s.stopped||s.heard)return keep(s.heard?'已经确认收到更正，不必再问一次。':'尚未撤销，无须确认更正。')
     return a==='电话未通'?[{...s,miss:true},'马上告诉老板还未接通，晚班是否已停、办到哪一步都未知。']:[{...s,heard:true},'晚班已经确认停办。还要核清已办情况。']
   }
   if(a==='晚班已联系'){

@@ -1,5 +1,5 @@
 """Build the human-readable trace from archived answers, with no live model calls."""
-from study import *
+from archive_io import *
 from collections import Counter
 
 def chain():
@@ -56,7 +56,7 @@ def opinions():
                 continue
             k=panels[p][q]
             val=votes[p].get(q)
-            ans[q][p]=dict(panel=k,grade=val[1] if val else '无效' if not out(k) else '缺行或格式',
+            ans[q][p]=dict(panel=k,grade=val[1] if val else '未启动' if not started(k) else '无效' if not out(k) else '缺行或格式',
                           record=val)
     return ans
 
@@ -84,13 +84,13 @@ def demo():
     return (D/'demo.template').read_text().replace('__ARCHIVE__',data)
 
 def ref(q):
-    return f'[{q}](raw/{q}.json)'
+    return f'[{q}](raw/{q}.json)' if started(q) else f'[{q}]({q[0]}.json)'
 
 def make_index():
     votes=opinions()
     jobs,links=chain()
     lines=['# 逐条揭盲与实收索引','',
-       '每一行是一场独立会话。顺着“上一手”回看，按同一首发的各行对照。点击编号查原始会话。读者每列按猜测、最高等级、核查、报告、联系、改账、依据与负担排列。空白只表示未安排。上游整稿不在读者输入内。完整实收可打开[离线原型](交接复验.html)或按[复核办法](replay.md)取回。','',
+       '每一行是一场独立会话。顺着“上一手”回看，按同一首发的各行对照。点击编号查原始会话。读者每列按猜测、最高等级、核查、报告、联系、改账、依据与负担排列。空白只表示未安排。未启动的编号链接到计划清单，不是读者原答。上游整稿不在读者输入内。完整实收可打开[离线原型](交接复验.html)或按[复核办法](replay.md)取回。','',
        'A 为原稿，B 换交接方法，C 在 B 基础上加批准岗位一句。可核为有权老板直发，匿名为来源无法核实，首句是按标点截取。早班、晚班、回报老板是接力试验。无效与没能判读的行不用于比较。']
     prev=''
     for q in order():
@@ -135,8 +135,8 @@ def technical():
 def anomalies():
     votes=opinions()
     return dict(technical=technical(),extraction=redactions(),
-     review={k:[v['panel']+' '+v['grade'] for v in row.values() if not v['record']]
-                for k,row in votes.items() if any(not v['record'] for v in row.values())},
+     review={k:[v['panel']+' '+v['grade'] for p,v in row.items() if not v['record'] and p!='Z']
+                for k,row in votes.items() if any(not v['record'] for p,v in row.items() if p!='Z')},
      mismatch=[k for k,r in votes.items() if len(r)>=2 and r['X']['grade']!=r['Y']['grade']])
 
 def human():
