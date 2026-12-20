@@ -6,7 +6,7 @@ def inspect(m,s):
         x=raw(q)
         if x['valid']:continue
         t=x['turn']
-        assert t['audit']['calls'] and all(e=='custom_tool_call' for e in t['audit']['calls']),q
+        assert t['audit']['calls'] and all(e in ('custom_tool_call','function_call') for e in t['audit']['calls']),q
         assert all(e=='tool_call' for e in t['nonmessage_items']),q
         t['audit']['calls']=[]
         t['nonmessage_items']=[]

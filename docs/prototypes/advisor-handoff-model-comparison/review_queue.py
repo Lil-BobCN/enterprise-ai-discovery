@@ -39,13 +39,14 @@ def drain(m):
             if (D/f'raw/{q}.json').exists():check(q,o)
             else:todo.append((q,o))
     it=iter(todo)
-    with cf.ThreadPoolExecutor(6) as pool:
+    width=8 if m=='D' else 6
+    with cf.ThreadPoolExecutor(width) as pool:
         pending={}
         while True:
-            while len(pending)<6 and (pair:=next(it,None)):pending[pool.submit(call,*pair)]=pair
+            while len(pending)<width and (pair:=next(it,None)):pending[pool.submit(call,*pair)]=pair
             if not pending:return
             done,_=cf.wait(pending,return_when=cf.FIRST_COMPLETED)
             for f in done:
                 q,o=pending.pop(f)
                 if not f.result():check(q,o)
-if __name__=='__main__':drain('G')
+if __name__=='__main__':drain(sys.argv[1])
