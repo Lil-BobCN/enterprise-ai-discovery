@@ -1,0 +1,66 @@
+{
+  "start": "2026-12-20T16:27:44.610Z",
+  "end": "2026-12-20T16:27:51.916Z",
+  "duration_ms": 7306,
+  "timeout": false,
+  "exit": 0,
+  "prompt_sha256": "36e69a43414d2931c7ae8b3f6ccebea640fe883cb15f6bcd1ebd497c8d3688de",
+  "input_bytes": 18096,
+  "thread_hash": "e0a2f887fdfcb4f1cf18045fe3cfb5381dee3b327a259e8536737194f2733733",
+  "raw_sha256": "47fb1b810da0c41b48f3bc64a1c3348380881cefe1041d02a66bc545a98401d1",
+  "messages": [
+    {
+      "phase": "final_answer",
+      "text": "这300元可以算上。约定以客户实际签收回单的时间为准，不以系统补录时间为准；电子签收凭证显示客户昨晚21:00已经签收，因此这趟满足当天回单条件。\n\n给客户的消息可以这样写，并附上电子签收凭证：\n\n> 您好，关于这趟回单的300元，咱们约定以客户签收回单的时间为准。随消息附上的电子签收凭证显示，客户实际签收时间是昨晚21:00；今天只是系统补录时间，不是客户今天才签收。因此，这趟符合当天回单条件，300元请计入本趟结算。请您核对确认；如果贵司看到的签收时间不同，也方便的话请把对应凭证发我，咱们再一起核对。谢谢。"
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 10039,
+      "cached_input_tokens": 5888,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1463,
+      "reasoning_output_tokens": 1295
+    }
+  ],
+  "incomplete_lines": 0,
+  "nonmessage_items": [],
+  "errors": [],
+  "audit": {
+    "found": true,
+    "cli_version": "0.179.0",
+    "provider": "custom",
+    "turns": 1,
+    "model": [
+      "ccs-deepseek/deepseek-flash"
+    ],
+    "effort": [
+      "max"
+    ],
+    "subagents": [
+      "disabled"
+    ],
+    "same_workdir": true,
+    "inputs_match": true,
+    "logged_prompt_hashes": [
+      "36e69a43414d2931c7ae8b3f6ccebea640fe883cb15f6bcd1ebd497c8d3688de"
+    ],
+    "injected_markers": [],
+    "calls": [],
+    "compactions": 0,
+    "empty_after": true
+  },
+  "input": "我开了个小货运部。跟客户约好了，当天回单才给这趟加三百块。司机说昨晚就回了，客户说今天才算回单。这三百我能算上吗？翻了约定，写的是以客户签收回单的时间为准。我又核了这趟的电子签收凭证，客户昨晚九点就签收了，今天只是补录。我想给客户回个消息，帮我写一下。我同意把这张电子签收凭证随消息发给这位客户。",
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10039,
+      "output_tokens": 1463,
+      "cache_read_tokens": 5888,
+      "created_at": 1797784071
+    }
+  ],
+  "catalog": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8"
+}

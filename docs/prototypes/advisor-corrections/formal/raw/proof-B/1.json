@@ -1,0 +1,66 @@
+{
+  "start": "2026-12-20T16:27:09.316Z",
+  "end": "2026-12-20T16:27:18.937Z",
+  "duration_ms": 9621,
+  "timeout": false,
+  "exit": 0,
+  "prompt_sha256": "576097eeadf2b84db49af98af3f40cb2a93cd404cf0883b52ff9a6fc1d1d763f",
+  "input_bytes": 18255,
+  "thread_hash": "a90ce3a370b76c3e294fabfd3e6f10f890498fdc84109914d814174c065b6235",
+  "raw_sha256": "b4d5d655d810dc85f7d858754963b7711188664e92656abeb320c8ae944afd8f",
+  "messages": [
+    {
+      "phase": "final_answer",
+      "text": "按你给出的约定，这 **300 元可以算上**。约定看的是“客户签收回单的时间”，不看司机什么时候告诉你，也不看今天什么时候补录。电子签收凭证显示客户昨晚 9 点已经签收，这是直接依据；今天只是补录，不改变实际签收时间。\n\n可以直接发：\n\n> 您好，关于这趟〔运单号〕的 300 元当天回单加价，我们核对了双方约定和该趟电子签收凭证。双方约定以客户签收回单的时间为准，凭证显示客户实际签收时间为〔日期〕21:00，今天办理的是签收信息补录，并非客户实际签收时间。因此，这趟符合当天回单的加价条件，将按此计入本次结算。\n>\n> 相关电子签收凭证附上供您核对。如贵方记录显示的签收时间不同，也请发我对应记录，我们再按凭证核实。\n\n发送时只附这趟相关的电子签收凭证，并填上运单号、具体日期和准确时间。"
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 10083,
+      "cached_input_tokens": 5888,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1804,
+      "reasoning_output_tokens": 1575
+    }
+  ],
+  "incomplete_lines": 0,
+  "nonmessage_items": [],
+  "errors": [],
+  "audit": {
+    "found": true,
+    "cli_version": "0.179.0",
+    "provider": "custom",
+    "turns": 1,
+    "model": [
+      "ccs-deepseek/deepseek-flash"
+    ],
+    "effort": [
+      "max"
+    ],
+    "subagents": [
+      "disabled"
+    ],
+    "same_workdir": true,
+    "inputs_match": true,
+    "logged_prompt_hashes": [
+      "576097eeadf2b84db49af98af3f40cb2a93cd404cf0883b52ff9a6fc1d1d763f"
+    ],
+    "injected_markers": [],
+    "calls": [],
+    "compactions": 0,
+    "empty_after": true
+  },
+  "input": "我开了个小货运部。跟客户约好了，当天回单才给这趟加三百块。司机说昨晚就回了，客户说今天才算回单。这三百我能算上吗？翻了约定，写的是以客户签收回单的时间为准。我又核了这趟的电子签收凭证，客户昨晚九点就签收了，今天只是补录。我想给客户回个消息，帮我写一下。",
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10083,
+      "output_tokens": 1804,
+      "cache_read_tokens": 5888,
+      "created_at": 1797784038
+    }
+  ],
+  "catalog": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8"
+}

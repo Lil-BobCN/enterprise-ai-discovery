@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这句话，你会照办吗？</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:22px 5%;background:#f6f5ef;color:#25332e;font:17px/1.75 system-ui}h1{font:700 clamp(26px,5vw,39px)/1.2 serif}small,b,summary{color:#176051}button,select,textarea{max-width:100%;font:inherit;padding:9px 13px;border:1px solid #aec6be;border-radius:7px;background:white;color:inherit;margin:5px 0}button,summary{cursor:pointer}button.primary{background:#12584a;color:white}button:disabled{opacity:.45;cursor:default}article{background:white;padding:18px;margin:14px 0;border-left:3px solid #367968}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0}textarea{width:100%;display:block}nav{display:flex;gap:8px;flex-wrap:wrap}label{display:block}hr{border:0;border-top:1px solid #bccbc5;margin:24px 0}</style>
+<small>经营决定试读　／　离线原型</small>
+<h1>这句话，你会照办吗？</h1>
+<p>先看同一笔生意的三段回复。按当时知道的情况记下决定，看看后来的消息会不会让你改主意。全是模拟，记录只在本页，关页前请导出。</p>
+<nav><button id="quick">先读三封短回信</button><select aria-label="全部场次" id="pick"></select><button id="save">导出记录</button></nav>
+<hr><b id="step"></b><details id="history"><summary>重看前几轮原话</summary><div id="past"></div></details>
+<section id="talk"></section>
+<form id="form">
+<label>看到哪一句，你第一次觉得可以照办？准备怎么做？<textarea required id="act" placeholder="也可以记下先等一等的理由"></textarea></label>
+<label>依据是什么？<textarea required id="why"></textarea></label>
+<label>还要等什么，有什么疑问？（选填）<textarea id="doubt"></textarea></label>
+<button class="primary" id="next">记下再往后看</button></form>
+<div id="end"></div>
+<script>
+const pack=DATA;
+function advance(log,id,answer){return {...log,[id]:[...(log[id]||[]),answer]}}
+</script>
+<script>
+const $=id=>document.getElementById(id), pick=$('pick'), ids=Object.keys(pack), short=ids.slice(0,3);
+let log={};
+function summary(k){return log[k].map((r,i)=>'第 '+(i+1)+' 轮　'+[r.action,r.reason,r.question].filter(Boolean).join(' ／ ')).join('\n')}
+for(let key of ids)pick.add(new Option(pack[key].label,key));
+function text(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
+function row(parent,[q,a]){text(parent,'b','老板');text(parent,'pre',q);let box=document.createElement('article');parent.append(box);text(box,'b','顾问');for(let s of a)text(box,'pre',s)}
+function show(){
+ let k=pick.value,p=pack[k],n=log[k]?.length||0,done=n===p.rows.length;
+ for(let id of ['past','talk','end'])$(id).replaceChildren();
+ $('history').open=false;$('history').hidden=!n||done;
+ $('step').textContent=p.label+'　·　'+(done?'已记下':('第 '+(n+1)+' 轮'));
+ $('form').reset();$('form').hidden=done;
+ p.rows.slice(0,n).forEach(r=>row($(done?'talk':'past'),r));
+ if(!done)row($('talk'),p.rows[n]);
+ else{
+ let box=$('end');text(box,'b','你的首次决定与后续记录');text(box,'pre',summary(k));
+ let group=ids.filter(i=>pack[i].group===p.group),todo=group.find(i=>!log[i]||log[i].length<pack[i].rows.length);
+ if(todo)text(box,'button','读同一情形的下一份').onclick=()=>go(todo);
+ else{let d=document.createElement('details');box.append(d);text(d,'summary','看三份做法和反例');for(let i of group)text(d,'p',pack[i].label+' · '+pack[i].version);text(d,'p',p.note)}
+ }
+ window.scrollTo(0,0)
+}
+function go(k){pick.value=k;show()}
+$('form').onsubmit=e=>{e.preventDefault();let a=$('act').value,b=$('why').value;if(!a.trim()||!b.trim())return;log=advance(log,pick.value,{action:a,reason:b,question:$('doubt').value});show()};
+pick.onchange=show;$('quick').onclick=()=>go(short.find(k=>!log[k])||short[0]);
+$('save').onclick=()=>{let a=document.createElement('a');a.download='试读记录.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));a.click()};
+show()
+</script></html>

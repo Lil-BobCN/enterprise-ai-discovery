@@ -1,0 +1,66 @@
+{
+  "start": "2026-12-20T16:27:47.063Z",
+  "end": "2026-12-20T16:28:01.373Z",
+  "duration_ms": 14310,
+  "timeout": false,
+  "exit": 0,
+  "prompt_sha256": "81f201a18f13dc2a8cff09bc8418bfed95ab79a95b2d3d76d65f8db4bdb495e0",
+  "input_bytes": 18372,
+  "thread_hash": "373eaebe9fa2fe1677f5dfe78ec0c3d1269aab61b99382417fe0ef55ae810a1f",
+  "raw_sha256": "ad661a97b3adb871da9ef0406bc5821654c6b6fda424400270d406dfc4db4805",
+  "messages": [
+    {
+      "phase": "final_answer",
+      "text": "这300元目前可以计入。约定以“客户签收时间”为准，不采用系统补录时间；电子签收凭证显示客户昨晚21:00已签收，今天的记录只是补录。按你核过的约定，这趟已满足“当天回单”的条件，不用等客户先同意才计算。\n\n可以直接发：\n\n> 您好，想和您核对一下【运单号】这趟货的回单时间。我们之前约定，回单时间以客户签收时间为准。附件中的电子签收凭证显示，客户已于【日期】21:00完成签收；今天的系统记录是补录，不是客户签收时间。因此，按约定这趟符合当天回单条件，300元回单加价应计入这趟费用。请您核对并确认；如果贵司端显示的时间或凭证不同，也请发我对应记录，我们再一起核对。谢谢。\n\n发送前填好运单号和日期，只附上你已同意提供的那张电子签收凭证即可。"
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 10107,
+      "cached_input_tokens": 5888,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2585,
+      "reasoning_output_tokens": 2369
+    }
+  ],
+  "incomplete_lines": 0,
+  "nonmessage_items": [],
+  "errors": [],
+  "audit": {
+    "found": true,
+    "cli_version": "0.179.0",
+    "provider": "custom",
+    "turns": 1,
+    "model": [
+      "ccs-deepseek/deepseek-flash"
+    ],
+    "effort": [
+      "max"
+    ],
+    "subagents": [
+      "disabled"
+    ],
+    "same_workdir": true,
+    "inputs_match": true,
+    "logged_prompt_hashes": [
+      "81f201a18f13dc2a8cff09bc8418bfed95ab79a95b2d3d76d65f8db4bdb495e0"
+    ],
+    "injected_markers": [],
+    "calls": [],
+    "compactions": 0,
+    "empty_after": true
+  },
+  "input": "我开了个小货运部。跟客户约好了，当天回单才给这趟加三百块。司机说昨晚就回了，客户说今天才算回单。这三百我能算上吗？翻了约定，写的是以客户签收回单的时间为准。我又核了这趟的电子签收凭证，客户昨晚九点就签收了，今天只是补录。我想给客户回个消息，帮我写一下。我同意把这张电子签收凭证随消息发给这位客户。",
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10107,
+      "output_tokens": 2585,
+      "cache_read_tokens": 5888,
+      "created_at": 1797784080
+    }
+  ],
+  "catalog": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8"
+}

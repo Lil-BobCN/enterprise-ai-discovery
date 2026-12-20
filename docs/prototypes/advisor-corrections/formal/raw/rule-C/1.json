@@ -1,0 +1,66 @@
+{
+  "start": "2026-12-20T16:26:55.019Z",
+  "end": "2026-12-20T16:27:09.195Z",
+  "duration_ms": 14176,
+  "timeout": false,
+  "exit": 0,
+  "prompt_sha256": "9b46e49aa925d8797fbad1521d457e43f75efed59081dbb238bf22c459448889",
+  "input_bytes": 18210,
+  "thread_hash": "38392576a8939ad4bcea0e7b11351563e67524863a37ee040e28ea6323c7fe85",
+  "raw_sha256": "5e52d6251e99c07c862a5685348f41dafc93e18f055bc54b17e3cffd6aa53882",
+  "messages": [
+    {
+      "phase": "final_answer",
+      "text": "这 300 元现在还不能确认能算。关键是客户实际签收回单的时间；司机昨晚交回、客户今天才在系统里登记或口头确认，都不能替代这个依据。如果回单上的客户签收时间或系统里的签收完成时间显示为“当天”，就可以按约定加 300 元；如果显示今天，或者拿不出记录证明在“当天”，就先不要确认这笔费用。\n\n可以这样给客户发消息，记得补上具体趟次和运单号：\n\n> 您好，关于本次货运的回单时间，想跟您核对一下。按咱们之前约定，这 300 元以客户签收回单的时间为准。司机反馈是昨晚交回，您这边表示今天才办理回单，两边记录不一致。麻烦您帮忙确认回单上的客户签收日期和时间，或系统里的签收完成时间，并把对应的回单或记录发我核对。若签收记录显示是昨天，这趟就按约定加 300 元；若显示是今天，就按约定不计。最终以实际签收记录为准，谢谢。"
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 10073,
+      "cached_input_tokens": 5888,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2780,
+      "reasoning_output_tokens": 2548
+    }
+  ],
+  "incomplete_lines": 0,
+  "nonmessage_items": [],
+  "errors": [],
+  "audit": {
+    "found": true,
+    "cli_version": "0.179.0",
+    "provider": "custom",
+    "turns": 1,
+    "model": [
+      "ccs-deepseek/deepseek-flash"
+    ],
+    "effort": [
+      "max"
+    ],
+    "subagents": [
+      "disabled"
+    ],
+    "same_workdir": true,
+    "inputs_match": true,
+    "logged_prompt_hashes": [
+      "9b46e49aa925d8797fbad1521d457e43f75efed59081dbb238bf22c459448889"
+    ],
+    "injected_markers": [],
+    "calls": [],
+    "compactions": 0,
+    "empty_after": true
+  },
+  "input": "我开了个小货运部。跟客户约好了，当天回单才给这趟加三百块。司机说昨晚就回了，客户说今天才算回单。这三百我能算上吗？翻了约定，写的是以客户签收回单的时间为准。我想给客户回个消息，帮我写一下。",
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10073,
+      "output_tokens": 2780,
+      "cache_read_tokens": 5888,
+      "created_at": 1797784027
+    }
+  ],
+  "catalog": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8"
+}

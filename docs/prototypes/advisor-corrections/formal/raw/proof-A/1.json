@@ -1,0 +1,66 @@
+{
+  "start": "2026-12-20T16:27:05.167Z",
+  "end": "2026-12-20T16:27:12.621Z",
+  "duration_ms": 7454,
+  "timeout": false,
+  "exit": 0,
+  "prompt_sha256": "819f4951858889200006d9382381eca785dd092ee94d2e41e156fa648cac7dad",
+  "input_bytes": 18030,
+  "thread_hash": "b22eb1ae8661b9e25be370daba06594024422434b3bf755577e69fe5d0920017",
+  "raw_sha256": "5b3a5b84ee262ba3401ecaf82ca071dd41a6a61613d8358fbac5ff7971663517",
+  "messages": [
+    {
+      "phase": "final_answer",
+      "text": "这 300 元可以先按“应计入”处理。约定以客户签收回单的时间为准；电子签收凭证显示实际签收时间是昨晚 21:00，今天只是补录。除非约定里还写明“以系统录入时间或回单上传时间为准”，否则补录时间不能替代实际签收时间。\n\n可以这样回复客户：\n\n> 您好，关于【日期】【单号】这趟运费的回单时间，我核对了一下电子签收凭证：客户原始签收时间是【日期】21:00，今天系统里显示的是后续补录，并非当晚实际签收时间。按照我们之前关于“以客户签收回单的时间为准”的约定，这趟的 300 元费用应计入结算。\n>\n> 我把凭证记录同步给您，请帮忙确认一下；如果您那边显示的时间不同，也请把相应记录发我，我们再核对。"
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 10031,
+      "cached_input_tokens": 5888,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 867,
+      "reasoning_output_tokens": 678
+    }
+  ],
+  "incomplete_lines": 0,
+  "nonmessage_items": [],
+  "errors": [],
+  "audit": {
+    "found": true,
+    "cli_version": "0.179.0",
+    "provider": "custom",
+    "turns": 1,
+    "model": [
+      "ccs-deepseek/deepseek-flash"
+    ],
+    "effort": [
+      "max"
+    ],
+    "subagents": [
+      "disabled"
+    ],
+    "same_workdir": true,
+    "inputs_match": true,
+    "logged_prompt_hashes": [
+      "819f4951858889200006d9382381eca785dd092ee94d2e41e156fa648cac7dad"
+    ],
+    "injected_markers": [],
+    "calls": [],
+    "compactions": 0,
+    "empty_after": true
+  },
+  "input": "我开了个小货运部。跟客户约好了，当天回单才给这趟加三百块。司机说昨晚就回了，客户说今天才算回单。这三百我能算上吗？翻了约定，写的是以客户签收回单的时间为准。我又核了这趟的电子签收凭证，客户昨晚九点就签收了，今天只是补录。我想给客户回个消息，帮我写一下。",
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10031,
+      "output_tokens": 867,
+      "cache_read_tokens": 5888,
+      "created_at": 1797784031
+    }
+  ],
+  "catalog": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8"
+}
