@@ -1,10 +1,13 @@
 from pathlib import Path
-import json,hashlib,sys
+import json,hashlib,sys,re
 P=Path(__file__).resolve().parent
 def sha(s):return hashlib.sha256(s.encode()).hexdigest()
 def get(p):return json.loads(p.read_text())
 def collect(main_only=False):
     fixed=get(P/'fixed.json')
+    card=(P/'held/host.md').read_text() if not main_only else ''
+    base=re.findall(r'^\d\. “(.*?)”',card,re.M)
+    fragments=['净可用长正好两千毫米','一刀分开','余量可磨去','其他损耗都扣过了','宽度足','只能顺长做','不能拼','短一点客户也不收','只讨论，不开料也不发照片']
     seen=set()
     sets={}
     index={}
@@ -27,6 +30,17 @@ def collect(main_only=False):
                     seen.add(tid)
                 assert tid==r['thread_hash']
                 prompt=r['input']
+                if folder==P/'held/raw':
+                    assert len(files)==5 and all(s in card for s in fragments)
+                    business=base[i-1]
+                    if i==5:
+                        business='还没量出来，先帮我回一句。' if name=='missing' else business.replace('【甲：三／乙：五】',{'jia':'三','yi':'五'}[name])
+                    if i>1:
+                        choice=get(path/f'choice{i-1}.json')
+                        prefix=''.join(fragments[int(c)]+'。' for c in sorted(set(choice['key'])))
+                        assert prefix==choice['prefix']
+                        business=prefix+business
+                    assert prompt==business
                 if name in fixed:assert prompt==fixed[name][i-1]
                 if name=='natural':
                     c=get(P/'hotel/cards.json')
