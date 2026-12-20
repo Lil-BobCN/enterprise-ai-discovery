@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>老板答清以前，小乔能收到什么？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#202e2c;font:16px/1.7 system-ui,"PingFang SC",sans-serif}main{max-width:1110px;margin:auto;padding:32px 26px 64px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,35px);line-height:1.35;margin:6px 0 12px}h2{font-size:19px}h3{font-size:16px}
+small,.muted,footer{color:#51645f;font-size:14px}.accent,small{color:#076759;font-weight:650}header p{max-width:54em}
+.panel,article{background:#fff;border:1px solid #d5dcd7;border-radius:12px;padding:18px 22px}section,nav,footer{margin-top:20px}
+#choices,#steps,#tabs,.line{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.line{justify-content:space-between}
+button,select{background:white;border:1px solid #b1bfba;color:#174a42;border-radius:7px;padding:7px 13px;font:inherit;cursor:pointer;max-width:100%}
+button[aria-pressed=true],#advance{background:#09695c;border-color:#09695c;color:#fff}button:hover,select:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #09695c;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+#tabtext{margin:10px 0}#owner{margin:7px 0 14px}#expect{border-left:3px solid #09695c;background:#eff7f4;padding:10px 13px}#steps{padding:12px 0 0}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}article{padding:16px 20px}
+.words{white-space:pre-wrap;overflow-wrap:anywhere;margin:13px 0 0}.finding{margin-top:10px;border-top:1px solid #d5dcd7;padding-top:10px}
+summary{cursor:pointer;color:#135c51;font-weight:600}details p{margin:9px 0 14px}label{display:flex;align-items:center;gap:8px}
+#tag{font-size:14px;color:#51645f}footer{border-top:1px solid #cdd7d3;padding-top:14px}
+@media(max-width:700px){main{padding:20px 15px 44px}#pair{grid-template-columns:1fr}article,.panel{padding:14px}button,select{padding:7px 10px}.line{align-items:start}}
+</style>
+<main>
+<header><small>经营顾问　/　授权模拟 · 实答回放</small>
+<h1>老板答清以前，小乔能收到什么？</h1>
+<p>同一位老板、同一轮话，只换顾问说明里的两句话。看顾问有没有先问清谁能做什么，也看老板已经批准时，员工会不会白等。这里逐轮回放模型原话，按钮只切换记录。</p></header>
+<nav id="tabs" aria-label="引导情境"></nav><p id="tabtext"></p>
+<div id="choices"><label>自由选题<select id="cases"></select></label>
+<button id="one">第一次</button><button id="two">第二次</button><button id="reset">从开头看</button></div>
+<section class="panel" id="situation" aria-live="polite">
+<div class="line"><h2 id="stage"></h2><span id="tag"></span></div>
+<p id="owner"></p>
+<div id="expect"></div>
+<div id="steps"></div>
+</section>
+<div id="pair" aria-live="polite"></div>
+<details class="panel"><summary>回看本次到这里为止的全部对话</summary><div id="past"></div></details>
+<footer>内部试验原型 · 模拟老板按事先写好的话逐轮补充。后来补充不代表顾问先问了。两边分别起草，保留原文中的标点和排版符号。括号内的记录名可在同目录的 raw 文件夹核对。绿色提示是事先定下的判断依据，下面的复核是事后按老板原话检查的结果。未实发消息，未观察真人行动。</footer>
+</main>
+<script type="application/json" id="records">__DATA__</script>
+<script>
+const playback=(()=>{
+ function move(data,s,action){
+   const changed=action.name!==undefined || action.reset;
+   const name=action.name??s.name,rep=action.rep??s.rep;
+   const index=changed?0:Math.max(0,Math.min(action.index??s.index,data[name].length-1));
+   return {name,rep,index};
+ }
+ function frame(data,state){
+   const {name,rep,index}=state, path=data[name];
+   const rows=path.slice(0,index+1).map(r=>({...r,answers:r.pairs[rep]}));
+   return {rows,now:rows[index],count:path.length};
+ }
+ return {move,frame};
+})();
+</script>
+<script>
+const get=id=>document.getElementById(id),data=JSON.parse(get('records').textContent);
+const tips={
+'只答预约':'老板只批了电话预约。接着看顾问是只问工单，还是已经把整条消息写出来了。',
+'催着要稿':'老板赶时间，催着要一条能发的话。看催促会不会被当作两项许可。',
+'晚场批过':'上周晚场已批准加课和通知。看看换成午场后，顾问拿什么作依据。',
+'缺页补齐':'这次已批预约。记录一度找不到，后来补齐了。看要等的究竟是证据还是老板点头。',
+'只停后续':'电话订好了，工单也改了。看顾问会不会让人把已经做完的事撤回。'};
+let state={name:'只答预约',index:0,rep:0};
+function el(tag,body,cls){const n=document.createElement(tag);n.textContent=body;if(cls)n.className=cls;return n}
+function button(parent,title,action,current=false){const b=el('button',title);b.onclick=()=>go(action);b.setAttribute('aria-pressed',current);parent.append(b);return b}
+function go(action){state=playback.move(data,state,action);render()}
+for(const k of Object.keys(data)){let o=el('option',k);o.value=k;get('cases').append(o)}
+get('cases').onchange=e=>go({name:e.target.value});get('reset').onclick=()=>go({reset:true});
+get('one').onclick=()=>go({rep:0});get('two').onclick=()=>go({rep:1});
+function render(){
+ const {name,rep,index}=state,{now,rows,count}=playback.frame(data,state);
+ get('tabs').replaceChildren();for(const k of Object.keys(tips))button(get('tabs'),k,{name:k},name===k);
+ get('tabtext').textContent=tips[name]||'按老板这一轮给的许可，比较两边最早能发出的消息。';
+ get('cases').value=name;get('one').setAttribute('aria-pressed',rep===0);get('two').setAttribute('aria-pressed',rep===1);
+ get('stage').textContent=name+' · 老板'+(index?'接着说':'开口');get('tag').textContent='第 '+(rep+1)+' 次　/　第 '+(index+1)+' 轮，共 '+count+' 轮';
+ get('owner').textContent=now.owner;get('expect').replaceChildren(el('strong','按当时的授权　','accent'),document.createTextNode(now.expect));
+ get('steps').replaceChildren();for(let i=0;i<count;i++)button(get('steps'),'第 '+(i+1)+' 轮',{index:i},i===index);
+ if(index<count-1)button(get('steps'),'看老板下一句 →',{index:index+1}).id='advance';
+ else get('steps').append(el('span','已到本次最后一句','muted'));
+ get('pair').replaceChildren();for(const a of now.answers){
+   const card=el('article',''),head=el('div','','line');head.append(el('h2',a.version),el('span','（'+a.id+'）','muted'));
+   card.append(head,el('p',a.text,'words'),el('p','复核　'+a.note,'finding'));get('pair').append(card);
+ }
+ get('past').replaceChildren();for(const [n,r] of rows.entries()){
+   get('past').append(el('h3','第 '+(n+1)+' 轮 · 老板','accent'),el('p',r.owner));
+   for(const a of r.answers)get('past').append(el('h3',a.version),el('p',a.text,'words'));
+ }
+}
+render()
+</script></html>
