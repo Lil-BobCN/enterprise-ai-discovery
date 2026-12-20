@@ -1,0 +1,98 @@
+{
+  "slug": "ccs-deepseek/deepseek-flash",
+  "shell_type": "shell_command",
+  "base_sha256": "cbefa6b0bede0e332d957fca70ccacf9f12f4c0ecdf81b819e5cbe1a3b16e265",
+  "catalog_sha256": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8",
+  "prompt": "请只读当前目录中的 note.txt，只回复文件里的内容。",
+  "files": {
+    "note.txt": "蓝色杯子X71"
+  },
+  "turn": {
+    "start": "2026-12-20T02:44:11.328Z",
+    "end": "2026-12-20T02:44:15.098Z",
+    "duration_ms": 3769,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "b6cff2a6251940a4bd0bbd9e3c7d382f836939d0db41ce0d7f0036e810e9e321",
+    "input_bytes": 69,
+    "thread_hash": "c812267a474a891672abff5de2b223424e995f21c13977bf8938929b447c0b05",
+    "raw_sha256": "77910b526349fc57b6f7446551e4af667cce5077aee4ff133f9e2cc64907017f",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "蓝色杯子X71"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 21603,
+        "cached_input_tokens": 20736,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 459,
+        "reasoning_output_tokens": 233
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [
+      "command_execution",
+      "command_execution"
+    ],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "b6cff2a6251940a4bd0bbd9e3c7d382f836939d0db41ce0d7f0036e810e9e321"
+      ],
+      "injected_markers": [],
+      "calls": [
+        "function_call",
+        "function_call"
+      ],
+      "compactions": 0,
+      "fixtures_unchanged": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6911,
+      "output_tokens": 250,
+      "cache_read_tokens": 6400,
+      "created_at": 1797734652
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 7219,
+      "output_tokens": 204,
+      "cache_read_tokens": 7040,
+      "created_at": 1797734653
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 7473,
+      "output_tokens": 5,
+      "cache_read_tokens": 7296,
+      "created_at": 1797734654
+    }
+  ]
+}

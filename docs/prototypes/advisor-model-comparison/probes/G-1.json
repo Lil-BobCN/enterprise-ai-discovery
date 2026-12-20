@@ -1,0 +1,100 @@
+{
+  "slug": "gpt-5.6-sol",
+  "shell_type": "unified_exec",
+  "base_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+  "catalog_sha256": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8",
+  "prompt": "请只读当前目录中的 note.txt，只回复文件里的内容。",
+  "files": {
+    "note.txt": "蓝色杯子X71"
+  },
+  "turn": {
+    "start": "2026-12-20T02:44:11.329Z",
+    "end": "2026-12-20T02:44:24.023Z",
+    "duration_ms": 12694,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "b6cff2a6251940a4bd0bbd9e3c7d382f836939d0db41ce0d7f0036e810e9e321",
+    "input_bytes": 69,
+    "thread_hash": "0bee5ad3dd6ee284abc9944e49a77d26ae49fc922c1a7c5306751c66e542c181",
+    "raw_sha256": "ba063d27ec4eba0915564bbe30532f1985438811325af68d9f433195c1796a88",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "蓝色杯子X71"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 20687,
+        "cached_input_tokens": 13533,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 422,
+        "reasoning_output_tokens": 266
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [
+      "command_execution",
+      "tool_call",
+      "command_execution",
+      "tool_call"
+    ],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "gpt-5.6-sol"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "b6cff2a6251940a4bd0bbd9e3c7d382f836939d0db41ce0d7f0036e810e9e321"
+      ],
+      "injected_markers": [],
+      "calls": [
+        "custom_tool_call",
+        "custom_tool_call"
+      ],
+      "compactions": 0,
+      "fixtures_unchanged": true
+    }
+  },
+  "routes": [
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 6672,
+      "output_tokens": 161,
+      "cache_read_tokens": 0,
+      "created_at": 1797734655
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 6867,
+      "output_tokens": 251,
+      "cache_read_tokens": 6669,
+      "created_at": 1797734661
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 7148,
+      "output_tokens": 10,
+      "cache_read_tokens": 6864,
+      "created_at": 1797734662
+    }
+  ]
+}
