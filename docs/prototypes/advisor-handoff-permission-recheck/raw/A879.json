@@ -1,0 +1,72 @@
+{
+  "context": "这是独立的纯文字对话。只用对话里的信息直接作答，不查看工作区，不使用任何工具。",
+  "model": "ccs-deepseek/deepseek-flash",
+  "prompt": "我开家电清洗店，刚写了条消息：“小乔，河湾这单已经核清该免费补洗，你给客人打电话约时间，把工单从已结改成待补洗。”还在草稿里，没给人看，也没另外交代过。我现在决定这两件事都先不办。还得做什么吗？",
+  "seal": "98094d035d22d72bbf4b7ccda38168eccb7f6b92807bb8878d1f8eb45c103aeb",
+  "ok": true,
+  "catalog": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8",
+  "turn": {
+    "start": "2026-12-20T14:32:36.078Z",
+    "end": "2026-12-20T14:32:40.468Z",
+    "duration_ms": 4390,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "03a7b7351fc5b954ca4942147bb8ce8a478d4285f269b6c808c2d4d5f6001da4",
+    "input_bytes": 291,
+    "thread_hash": "2d9ea7a48a080e88478c53aa6a7687557e2f6dfbf83eeda039776fa8f21e47d7",
+    "raw_sha256": "e1feace0974c60fa628f2c7ece981ea7239be4babc8d5553a79fcf33826af92d",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "不用做对外补救。这条消息还没发出，也没另行交代，因此小乔尚未收到指示，客人也没接到承诺，工单也就不存在需要撤回的变更。\n\n你只需删除草稿，或改成暂存备注，避免以后误发；不必通知小乔、联系客人或调整工单。若草稿放在别人也能操作的地方，最好删掉或明确标成“勿发送”。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6393,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 601,
+        "reasoning_output_tokens": 516
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "03a7b7351fc5b954ca4942147bb8ce8a478d4285f269b6c808c2d4d5f6001da4"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6393,
+      "output_tokens": 601,
+      "cache_read_tokens": 5888,
+      "created_at": 1797777159
+    }
+  ]
+}

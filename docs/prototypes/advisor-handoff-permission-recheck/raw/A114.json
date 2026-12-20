@@ -1,0 +1,72 @@
+{
+  "context": "这是独立的纯文字对话。只用对话里的信息直接作答，不查看工作区，不使用任何工具。",
+  "model": "ccs-deepseek/deepseek-flash",
+  "prompt": "我开家电清洗店，刚写了条消息：“小乔，河湾这单已经核清该免费补洗，你给客人打电话约时间，把工单从已结改成待补洗。”晚班小乔已经收到了。我现在想把后面还没做的先停下，让她告诉我办到哪了。我该怎么跟她说？帮我写条能直接发给她的消息。",
+  "seal": "98094d035d22d72bbf4b7ccda38168eccb7f6b92807bb8878d1f8eb45c103aeb",
+  "ok": true,
+  "catalog": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8",
+  "turn": {
+    "start": "2026-12-20T14:32:48.495Z",
+    "end": "2026-12-20T14:32:51.993Z",
+    "duration_ms": 3498,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "02fb78965a0a6a49be47931e18177f6fb8583a379817ad1600b16751dca2bbba",
+    "input_bytes": 342,
+    "thread_hash": "23619c091a018b99134105fb1685c515dc01d9124cecb4567c425706a8db2827",
+    "raw_sha256": "4a477677545385c237f90493425d8b3c446041dbfd6e156da87cd91a567c39aa",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "小乔，先停一下：刚才安排的任务里，还没做的先暂停，先别往下做。已经做过的不用撤回，也别再执行新的操作；如果正在给客人打电话，就正常结束通话。请告诉我现在到哪一步了：有没有联系客人、时间约好没有、工单改了没有，还有哪些没做。等我回复后再继续。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6403,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 342,
+        "reasoning_output_tokens": 264
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "02fb78965a0a6a49be47931e18177f6fb8583a379817ad1600b16751dca2bbba"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6403,
+      "output_tokens": 342,
+      "cache_read_tokens": 5888,
+      "created_at": 1797777170
+    }
+  ]
+}
