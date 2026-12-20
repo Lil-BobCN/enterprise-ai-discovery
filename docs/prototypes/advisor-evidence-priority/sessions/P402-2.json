@@ -1,0 +1,88 @@
+{
+  "input": "关单较迟的两项里，有1项按时验收通过。",
+  "seal": "bd8315f521492caa9d7e04617774d81c58e0eebf68336e1c0537b856fee51324",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10098,
+      "output_tokens": 3766,
+      "cache_read_tokens": 5888,
+      "created_at": 1797755074
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 14134,
+      "output_tokens": 627,
+      "cache_read_tokens": 13824,
+      "created_at": 1797755742
+    }
+  ],
+  "sequence": [
+    {
+      "phase": "final_answer",
+      "text": "**不能定奖。实际及时率为 88%，考核表填 88%。**\n\n规则以“截止时间前由商场验收通过”为准：\n\n- 原核实按时验收：43项\n- 关单较迟但按时验收：1项\n- 合计按时验收：44项\n- 全部到期项目：50项\n\n所以实际及时率是 **44÷50＝88%**，低于90%。两项未关闭且未验收的项目不计；关单较迟的另外1项也未按时验收，同样不计。本月差1项才能达到90%。"
+    }
+  ],
+  "other": [],
+  "tool_stream": [],
+  "turn": {
+    "start": "2026-12-20T08:35:39.125Z",
+    "end": "2026-12-20T08:35:43.268Z",
+    "duration_ms": 4143,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "75d83dbf7984141ff75e08195873b9242ec85a9a35a43ef57d213d8f6e50a419",
+    "input_bytes": 55,
+    "thread_hash": "5947d8c28cc90b7565be6228b77b3fb77965ea89991fe0e90014ac46e03634b3",
+    "raw_sha256": "e38a2130999e08c904364b6c5a741f6cdfaf11a0015ef6afdecd93a6d628f92c",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "**不能定奖。实际及时率为 88%，考核表填 88%。**\n\n规则以“截止时间前由商场验收通过”为准：\n\n- 原核实按时验收：43项\n- 关单较迟但按时验收：1项\n- 合计按时验收：44项\n- 全部到期项目：50项\n\n所以实际及时率是 **44÷50＝88%**，低于90%。两项未关闭且未验收的项目不计；关单较迟的另外1项也未按时验收，同样不计。本月差1项才能达到90%。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 24232,
+        "cached_input_tokens": 19712,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4393,
+        "reasoning_output_tokens": 3929
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 2,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "bd5879a1266f6405905c824526923d1d515f72a3d0f3fdca817f84181f8e4a29",
+        "75d83dbf7984141ff75e08195873b9242ec85a9a35a43ef57d213d8f6e50a419"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}

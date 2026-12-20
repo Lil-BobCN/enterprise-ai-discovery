@@ -42,6 +42,11 @@ def inspect_all(final=True):
         threads.add(a['turn']['thread_hash'])
     assert len(threads)==4
     recovery=[max(get(p)['turn']['end'] for p in d.glob('D-*.json')) for d in D.glob('rechecks/*/probes') if ready(d)]
+    assert len(recovery)==1 and ready(D/'rechecks/check4/probes')
+    for label in ('check1','check2','check3'):
+        for i in (0,1):
+            row=get(D/f'rechecks/{label}/probes/D-{i}.json')
+            assert {r['status_code'] for r in row['routes']}=={402} and not row['turn']['messages']
     def examine(p,model,texts,files,prior=None):
         row=get(p);t=row['turn']
         assert p not in pool and row['seal']==digest(seal) and row['input']==texts[-1]
@@ -59,6 +64,10 @@ def inspect_all(final=True):
         assert [x for x in row['sequence'] if 'command' in x]==row['commands']
         assert len(row['commands'])==t['nonmessage_items'].count('command_execution')
         if not files:assert not row['commands']
+        else:
+            tools={i['name'] for i in row['tool_stream'] if 'name' in i}
+            assert tools<=({'exec_command'} if model==MODELS['D'] else {'exec','wait'})
+            assert bool(tools)==bool(row['commands'])
         return t
     for q,(k,m,v,i) in order.items():
         last=None;latest=start;prompts=[]
@@ -86,6 +95,10 @@ def inspect_all(final=True):
             assert t2['start']>latest,p
             latest=t2['end']
             if not get(p)['interrupted']:blind(q,n,'G')
+            elif get(p)['sequence']:
+                assert t2['timeout'] and t2['messages'][-1]['phase']=='final_answer',p
+                blind(q,n,'G')
+                counters['interrupted_with_text']+=1
             counters['reviews']+=1
     assert pool=={p for g in ('sessions','reviews') for p in (D/g).glob('*.json')}
     original=set(pool)
@@ -109,16 +122,30 @@ def inspect_all(final=True):
                     assert bool(codes)==path(q,n+1).exists()
         from report import build
         from counts import summarize
+        from comparison import summary
+        assert summary()==(D/'comparison.md').read_text()
         assert summarize()==(D/'counts.md').read_text()
-        assert counters['sessions_G']==110 and counters['waiting_D']==110
-        assert counters['reviews']==110 and counters['supplement']==len(list(missing()))
-        assert counters['interrupted']==counters['supplement'] and counters['full']==10
+        for m in MODELS:
+            end=start
+            for keys in groups.values():
+                turns=[get(path(q,1))['turn'] for q,(k,a,*_) in order.items() if a==m and k in keys]
+                assert end<min(t['start'] for t in turns)
+                end=max(t['end'] for t in turns)
+        assert counters['sessions_G']==counters['sessions_D']==110
+        assert counters['reviews']==counters['turns'] and counters['supplement']==len(list(missing()))
+        assert counters['interrupted']==counters['supplement']+counters['interrupted_with_text']
+        assert counters['full']==29 and counters['turns']==221
+        assert [(q,rounds(q)) for q in order if rounds(q)>1]==[('P402',2)]
+        assert get(path('P402',2))['routes'][:len(get(path('P402',1))['routes'])]==get(path('P402',1))['routes']
+        for m,total in [('D',187),('G',142)]:
+            assert sum(len(get(path(q,rounds(q)))['routes']) for q,(_,model,*_) in order.items() if model==m)==total
         assert all(not get(p)['interrupted'] for p in D.glob('sessions/*.json'))
         assert all(not get(p)['interrupted'] for p in D.glob('supplement/*.json'))
         check=get(D/'providers.json')
         assert set(check)=={str(p.relative_to(D)) for p in pool}
         for p in pool:
-            assert check[str(p.relative_to(D))]==[1]*len(get(p)['routes']),p
+            expected=2 if p.parent.name=='sessions' and order[p.stem.split('-')[0]][1]=='D' else 1
+            assert check[str(p.relative_to(D))]==[expected]*len(get(p)['routes']),p
         peak=active=0
         for _,delta in sorted((get(p)['turn'][key],value) for p in pool for key,value in [('start',1),('end',-1)]):
             active+=delta
@@ -127,11 +154,11 @@ def inspect_all(final=True):
         counters['peak']=peak
         for k in ['file44','file45']:
             for q,(condition,m,*_) in order.items():
-                if k!=condition or m!='G':continue
+                if k!=condition:continue
                 count,failed,cmd,seen=brief(q)
                 assert cmd==seen and (seen==3 or count==0)
-        assert all(not get(path(q,1))['commands'] for q,(k,m,*_) in order.items() if m=='G' and k not in groups['files'])
-        assert all(not get(path(q,1))['turn']['errors'] for q,(k,m,*_) in order.items() if m=='G')
+        assert all(not get(path(q,1))['commands'] for q,(k,m,*_) in order.items() if k not in groups['files'])
+        assert all(not get(path(q,1))['turn']['errors'] for q,(k,m,*_) in order.items() if m in MODELS)
         for name,content in build().items():assert content==(D/name).read_text(),name
         assert checksums()==(D/'SHA256SUMS').read_text()
     return dict(counters)

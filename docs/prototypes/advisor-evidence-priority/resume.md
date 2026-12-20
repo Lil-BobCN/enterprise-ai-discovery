@@ -1,17 +1,10 @@
-# 仍未开始的 DeepSeek 对照
+# DeepSeek Flash 接续记录
 
-**只在同一入口恢复后继续。** 四轮探测都未得到业务模型输出。没有从旧题借用原答，也没有把失败探测当成两次重复。不同时间段、同名路由背后的资源和版本可能改变，保留检查时间。下列步骤会使用原有本机服务和模型额度。只读复核不需要这些步骤。
+**充值后，原入口的文字和文件探测均通过。封存的 110 场已全部完成，另有一次按需补答。** 之前的 [GPT 阶段记录](https://github.com/Lil-BobCN/enterprise-ai-discovery/commit/2ce04dc861680ed9425a2a6a721a356f805a8f66)保留了当时尚未投放的状态。
 
-1. 在本分支本目录执行 `python3 -B restore.py check4`，用新目录名留存这次两项探测。核对返回“就绪”和文件内容“蓝色杯子X71”，本机日志实际模型、max、只读工具、基础说明和目录摘要都与事前协议相符。仍有 402、路由变化或摘要不符就停，不改封存。
-2. 每个队列按 [事前协议](plan.md) 只投未开始项。下面以并发 2 为例，每条都须独立检查退出码和有无中断。程序不会覆盖已存档文件。发现失败先查记录，保留失败项。业务为 DeepSeek，独读仍用 GPT，不能把 GPT 的业务记录再跑一遍。
+1. [初探](probes/)、[第一次](rechecks/check1/probes/)、[第二次](rechecks/check2/probes/)和[第三次复查](rechecks/check3/probes/)的 DeepSeek 文字与只读入口均返回 402。没有业务输出，未计入重复次数。其间只完成 GPT 部分。
+2. [第四次复查](rechecks/check4/probes/)分别返回“就绪”和原文件中的“蓝色杯子X71”。请求为 `ccs-deepseek/deepseek-flash`，日志为 `deepseek-flash`。CLI 0.179.0、max、工具配置、基础说明与模型目录摘要符合[事前协议](plan.md)。随即按[原清单](seal.json)的底账、按问、固定条件顺序投放各组首轮。原始 [110 份答复已单独提交](https://github.com/Lil-BobCN/enterprise-ai-discovery/commit/c655fc11a5aba29c90716955958dc3fd0f51f117)。没有重抽 GPT。
+3. 逐份核对按问组 30 场的匿名原话。[首轮发卡记录](give-D-1.json)中只有[一份](sessions/P402-1.json)请主管核两项。等该轮[独读完成](reviews/P402-1-G.json)后，只在原会话给 R 卡。其间其他独立会话可继续评阅。[补答](sessions/P402-2.json)没有待答问题，[第二轮发卡](give-D-2.json)留空，未投第三轮。续问用的临时目录已清理。
+4. 两模型均从同一个本机入口进入。模型目录中 GPT 为 `unified_exec`、DeepSeek 为 `shell_command`。实际工具记录分别为 `exec`（有时另有 `wait`）和 `exec_command`。每次核实请求名和返回名，并核对会话、输入、工具权限与原件。按会话末轮的累计请求数，GPT 业务 142 条，DeepSeek 业务 187 条。第二轮日志含第一轮，不能重复相加。[提供方分组](providers.json)只存匿名组号，按本地请求记录匹配，GPT 业务与独读为一组，DeepSeek 业务为另一组。离线能查分组是否一致，无法重建本地服务数据库。
 
-```sh
-python3 -B lab.py run D files 1 2
-python3 -B lab.py judge D files 1 2
-python3 -B lab.py run D ask 1 2
-python3 -B lab.py judge D ask 1 2
-```
-
-3. 对 ask 看匿名原话，逐份写 `give-D-1.json`，格式见 [GPT 发卡记录](give-G-1.json)。每一项给出卡号字符串和理由，无问题填空串。先运行 `python3 -B lab.py run D ask 2 2`，再运行 `python3 -B lab.py judge D ask 2 2`。有第二轮记录才写 `give-D-2.json`，同法把轮号换为 3。发卡需使用原机临时隔离目录，保留到不再续问为止。勿把本机临时会话目录上传。
-4. 以 `python3 -B lab.py run D fixed 1 2` 和 `python3 -B lab.py judge D fixed 1 2` 走完固定条件。每一轮先独读，后来再按原件、实收和当轮行动复判。
-5. 现有 [复核程序](verify.py) 对照封存清单查现存记录，报告等待数。[逐份结果生成器](report.py) 和离线页只含这一批 GPT 实测，加入新资料后须另写 DeepSeek 的逐份裁决，补上两模型的比较，再更新索引、路由核对与校验清单。勿让旧页替新记录背书。没有双模型可靠改善时停止叠句，保留整合阻塞，交负责人取舍。
+在 2026 年 12 月 20 日北京时间，GPT 业务约 11:45 至 15:49，DeepSeek 业务约 16:23 至 16:35。两模型用的基础说明、工具接口和时间段有别，服务端账号、负载和模型快照未知。各自在同一模型内比较，不把模型间差别解释成某一句话的作用。匿名读者始终为 GPT。中断处理见[记录](interruptions.md)。
