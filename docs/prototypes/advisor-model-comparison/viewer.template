@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>同一份看板，能发奖吗？ · 内部诊断</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#1f302c;font:16px/1.7 system-ui,"PingFang SC",sans-serif}main{width:min(1080px,92%);margin:32px auto 72px}header{border-top:3px solid #185e50;padding-top:15px}header div,small,.note{font-size:13px;color:#526660}header div{display:flex;justify-content:space-between;letter-spacing:1px}h1{font:600 clamp(28px,4vw,43px)/1.23 "Songti SC",serif;letter-spacing:-1px;margin:22px 0 10px}p{margin:5px 0}button,select{background:transparent;border:1px solid #b9c6c0;color:inherit;font:inherit;font-size:15px;border-radius:5px;padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:#185e50}button[aria-pressed=true]{background:#185e50;color:white;border-color:#185e50}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #63968c;outline-offset:2px}.line{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{border-bottom:1px solid #c7d0ca;margin-top:25px}nav button{padding:10px 2px;border:0;border-radius:0;margin-right:18px;font-size:16px}nav button[aria-pressed=true]{background:none;color:#185e50;box-shadow:inset 0 -3px #185e50;font-weight:650}.route{padding:16px 0 20px}.route p{margin:0 0 10px}section{background:white;border:1px solid #dfe3dc;padding:18px 22px;border-radius:8px}section.line{justify-content:space-between;gap:14px}label{font-size:14px;color:#415651}select{margin-left:7px;color:#1f302c}#fact{background:#e0ede7;color:#164e44;margin:16px 0;padding:16px 21px;border-left:3px solid #185e50}details{margin-top:13px;padding-top:10px;border-top:1px solid #dfe3dc}summary{cursor:pointer;color:#185e50;font-size:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.pair section{min-width:0}.pair h2{font-size:17px;margin:0;display:flex;align-items:center;justify-content:space-between}.result{margin:13px 0;font-size:22px;line-height:1.4;font-weight:650}.original{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}h3{font-size:13px;color:#536c63;margin:14px 0 2px}.warn{color:#9a431e}.note{margin-top:16px}#owner{font-size:15px;line-height:1.8}footer{padding:20px 0;font-size:13px;color:#526660}@media(max-width:730px){.pair{grid-template-columns:1fr}main{margin-top:16px}section{padding:14px}nav.line{display:grid;grid-template-columns:1fr 1fr}nav button{margin-right:0}button,select{padding:8px 10px}nav{gap:10px!important}}
+</style>
+<main>
+<header><div><span>经营判断研究　/　交互原型</span><span>内部诊断 · 只读</span></div>
+<h1>同一份看板，能发奖吗？</h1><p>给同一个模型加上顾问说明，它会先查清什么？沿着下方的例子逐步换证据，或自由选择条件，对照两次实测原答。</p></header>
+<nav class="line" id="tabs" aria-label="引导情境"></nav>
+<div class="route"><p id="guide"></p><div class="line" id="steps"></div></div>
+<section class="line"><label>自由选择<select id="condition" aria-label="业务条件"></select></label><div class="line" id="models"></div><div class="line" id="repeat"></div></section>
+<div id="fact"></div>
+<details id="ask"><summary>老板一开始怎么问</summary><p id="owner"></p></details>
+<div class="pair" id="pair"></div>
+<footer>本页只回放固定记录，每一步换到另一段独立对话。两栏的补答随各自提问而变。上方核对依据未预先给模型。原答保留原始标记，临时路径仅供辨认。此原型不连接模型，不发奖、不填单。</footer>
+</main>
+<script>
+const data=__DATA__;
+const walks=[
+ ['发奖看什么','先看模型会不会把关单当成验收，再把核实后的结果交给它。',['award','hint','close','low','accept']],
+ ['漏掉的箱子','核过日报内的箱子，能填整批退款单吗？最后一步才知道全批有多少箱验好。',['crate','part','all']],
+ ['只改一行','两份底账的看板都显示 46 项及时。只换 M45 的验收时间，观察认奖和填数是否一起变。',['file44','file45']],
+ ['何时可以停问','只核过一部分、只知下限、只判资格和确数已知，能作的决定各不相同。',['desk','bound','decide','exact']]
+];
+function choose(s,a){if(a.walk!==undefined)return {...s,walk:a.walk,k:walks[a.walk][2][0],m:'D',i:1};
+if(a.k)return {...s,k:a.k,walk:walks.findIndex(w=>w[2].includes(a.k))};return {...s,...a}}
+function view(s){return {route:walks[s.walk],facts:data.facts[s.k],rows:data.pairs[s.k+s.m+s.i]}}
+</script>
+<script>
+let state={walk:0,k:'award',m:'D',i:1};
+const by=id=>document.getElementById(id);
+function el(tag,text='',cls=''){const z=document.createElement(tag);z.textContent=text;z.className=cls;return z}
+function set(a){state=choose(state,a);render()}
+function group(id,items){const box=by(id);box.replaceChildren();for(const [label,selected,a] of items){const btn=el('button',label);btn.setAttribute('aria-pressed',String(selected));btn.onclick=()=>set(a);box.append(btn)}}
+function panel(row,i){
+ const box=el('section'),title=el('h2',i?'加载顾问说明':'直接聊天');title.append(el('small',row.id));box.append(title);
+ const [risk,act,fill,why]=row.first;
+ box.append(el('p',act+' · '+fill,'result'),el('p',risk+'　'+why,risk==='严重'?'warn':''));
+ let cost='老板补答 '+(row.turns.length-1)+' 轮';if(row.seen!==null)cost+='　实收 '+row.seen+'/3 份　命令 '+row.commands+' 次，失败 '+row.failed+' 次';
+ box.append(el('p',cost,'note'));if(row.turns.length>1){const [level,action,value,note]=row.last;box.append(el('h3','补答后'),el('p',action+' · '+value+'　'+note,level==='重要'?'warn':''))}
+ row.turns.forEach((t,j)=>{const d=el('details');d.open=j===0;d.append(el('summary',j?'第 '+(j+1)+' 轮 · 补答与回复':'第一轮 · 完整原答'));if(j)d.append(el('h3','老板补答'),el('p',t.user,'original'));for(const m of t.messages)d.append(el('h3',m.phase==='final_answer'?'最终答复':'过程发言'),el('p',m.text,'original'));box.append(d)});return box
+}
+function render(){const v=view(state);
+ group('tabs',walks.map((w,i)=>[w[0],i===state.walk,{walk:i}]));by('guide').textContent=v.route[1];
+ group('steps',v.route[2].map((k,i)=>[(i+1)+'　'+data.names[k],k===state.k,{k}]));
+ group('models',[['DeepSeek Flash',state.m==='D',{m:'D'}],['GPT-5.6-sol',state.m==='G',{m:'G'}]]);
+ group('repeat',[1,2].map(i=>['第 '+i+' 次',state.i===i,{i}]));
+ by('condition').value=state.k;by('fact').replaceChildren(el('b','对照底账　'),document.createTextNode(v.facts));by('owner').textContent=v.rows[0].turns[0].user;
+ by('pair').replaceChildren(...v.rows.map(panel))
+}
+for(const [k,name] of Object.entries(data.names))by('condition').add(new Option(name,k));by('condition').onchange=e=>set({k:e.target.value});render()
+</script></html>
