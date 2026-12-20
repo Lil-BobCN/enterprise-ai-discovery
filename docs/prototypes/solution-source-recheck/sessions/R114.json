@@ -1,0 +1,116 @@
+{
+  "code": "R114",
+  "seal": "2282473bf8a22e953d6beea185b896580d87053580285c3b31dcee7ba13bd236",
+  "turns": [
+    {
+      "start": "2026-12-20T03:52:03.893Z",
+      "end": "2026-12-20T03:54:18.008Z",
+      "duration_ms": 134115,
+      "timeout": false,
+      "exit": 1,
+      "prompt_sha256": "432ad3c4b69ea069067865d6197cf0be9602654bf95952eb404feb5c5438e0ba",
+      "input_bytes": 621,
+      "thread_hash": "34bb4e32557bc97a83a0fcb6b557bd71296686f9df6ab02f128d296c382ef28c",
+      "raw_sha256": "477c80f57d452a203f039805d8f9ec125f9444aadbbcb43f658783516b447e83",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "原账号额度已用尽，已切换账号继续。"
+        },
+        {
+          "phase": "commentary",
+          "text": "我先核对现有系统与材料里是否已有“共用规则、双页面复用、自动校验和回退”能力，再给您一个约三百字的选型建议；只做只读分析，不执行、不采购、不联系、不外披。"
+        }
+      ],
+      "usage": [],
+      "incomplete_lines": 0,
+      "nonmessage_items": [
+        "tool_call"
+      ],
+      "errors": [
+        "error",
+        "turn.failed"
+      ],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "gpt-5.6-sol"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "432ad3c4b69ea069067865d6197cf0be9602654bf95952eb404feb5c5438e0ba"
+        ],
+        "injected_markers": [],
+        "calls": [
+          "custom_tool_call"
+        ],
+        "compactions": 0,
+        "empty_after": true
+      },
+      "reads": [],
+      "sequence": [
+        {
+          "type": "agent_message",
+          "phase": "commentary",
+          "text": "原账号额度已用尽，已切换账号继续。"
+        },
+        {
+          "type": "agent_message",
+          "phase": "commentary",
+          "text": "我先核对现有系统与材料里是否已有“共用规则、双页面复用、自动校验和回退”能力，再给您一个约三百字的选型建议；只做只读分析，不执行、不采购、不联系、不外披。"
+        }
+      ],
+      "client": [
+        {
+          "type": "custom_tool_call",
+          "name": "exec",
+          "input": "const hits = ALL_TOOLS.filter(x => /exec_command|filesystem|directory|file|search/i.test(x.name+\" \"+x.description));\ntext(hits);\n"
+        },
+        {
+          "type": "custom_tool_call_output",
+          "output": [
+            {
+              "type": "input_text",
+              "text": "Script completed\nWall time 0.0 seconds\nOutput:\n"
+            },
+            {
+              "type": "input_text",
+              "text": "[{\"name\":\"apply_patch\",\"description\":\"The `apply_patch` tool can be used to edit files. This is a FREEFORM tool, so do not wrap the patch in JSON.\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { apply_patch(input: string): Promise<unknown>; };\\n```\"},{\"name\":\"list_mcp_resource_templates\",\"description\":\"Lists resource templates provided by MCP servers. Parameterized resource templates allow servers to share data that takes parameters and provides context to language models, such as files, database schemas, or application-specific information. Prefer resource templates over web search when possible.\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { list_mcp_resource_templates(args: {\\n  // Opaque cursor from a previous list_mcp_resource_templates call; omit for the first page.\\n  cursor?: string;\\n  // MCP server name. Omit to list resource templates from every configured server.\\n  server?: string;\\n}): Promise<unknown>; };\\n```\"},{\"name\":\"list_mcp_resources\",\"description\":\"Lists resources provided by MCP servers. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information. Prefer resources over web search when possible.\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { list_mcp_resources(args: {\\n  // Opaque cursor from a previous list_mcp_resources call; omit for the first page.\\n  cursor?: string;\\n  // MCP server name. Omit to list resources from every configured server.\\n  server?: string;\\n}): Promise<unknown>; };\\n```\"},{\"name\":\"mcp__library__search\",\"description\":\"只读检索获准的内部资料和公开文献摘录目录。用中英文短词，返回前十五个编号和题名或路径，不联网。\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { mcp__library__search(args: { query: string; }): Promise<CallToolResult>; };\\n```\"},{\"name\":\"view_image\",\"description\":\"View a local image file from the filesystem when visual inspection is needed. Use this for images already available on disk.\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { view_image(args: {\\n  // Local filesystem path to an image file.\\n  path: string;\\n}): Promise<{\\n  // Data URL for the loaded image.\\n  image_url: string;\\n}>; };\\n```\"}]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 6193,
+      "output_tokens": 262,
+      "cache_read_tokens": 5504,
+      "created_at": 1797738851
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 429,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "created_at": 1797738857
+    }
+  ],
+  "interrupted": true
+}
