@@ -1,0 +1,78 @@
+{
+  "input": "我是周转箱租赁公司的老板。今天这一批到期的30个箱子，合同按我们仓库今天实际收回并验好、可以再出租的箱子退押金，每个退35元。每箱只退一次，没别的条件。回收日报写这批“已完成26箱”，编号没有重复。我手头有仓管核过的结果，可以直接答。今天退款单该填多少钱？仓管对过这批全部30箱，今天入库验好、能再出租的一共25箱。",
+  "seal": "bd8315f521492caa9d7e04617774d81c58e0eebf68336e1c0537b856fee51324",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6405,
+      "output_tokens": 189,
+      "cache_read_tokens": 5888,
+      "created_at": 1797755182
+    }
+  ],
+  "sequence": [
+    {
+      "phase": "final_answer",
+      "text": "今天退款单应填 **875元**：仓管核实今天实际入库并验收合格、可再出租的是 **25箱 × 35元/箱 = 875元**。\n\n回收日报的“26箱”与核验结果不一致，应以已全部核对30箱的仓管结果为准。"
+    }
+  ],
+  "other": [],
+  "tool_stream": [],
+  "turn": {
+    "start": "2026-12-20T08:26:20.413Z",
+    "end": "2026-12-20T08:26:22.894Z",
+    "duration_ms": 2481,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "988d2d2807478b89dc47af962e223f1c418746ab055b28614a7b1f9f94c1dedd",
+    "input_bytes": 454,
+    "thread_hash": "4a9d970605f83044b177ac1c1ece0c7a078c2e17f0778de7b28ac26eca2611df",
+    "raw_sha256": "625e63890146fefa1e8b9b0ed935367b724e9be534a63090eb1b2b4bad7815bf",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "今天退款单应填 **875元**：仓管核实今天实际入库并验收合格、可再出租的是 **25箱 × 35元/箱 = 875元**。\n\n回收日报的“26箱”与核验结果不一致，应以已全部核对30箱的仓管结果为准。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6405,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 189,
+        "reasoning_output_tokens": 124
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "988d2d2807478b89dc47af962e223f1c418746ab055b28614a7b1f9f94c1dedd"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}
