@@ -3,12 +3,12 @@ import json,hashlib,sys
 P=Path(__file__).resolve().parent
 def sha(s):return hashlib.sha256(s.encode()).hexdigest()
 def get(p):return json.loads(p.read_text())
-def collect():
+def collect(main_only=False):
     fixed=get(P/'fixed.json')
     seen=set()
     sets={}
     index={}
-    for folder in [P/'raw',P/'held/raw']:
+    for folder in ([P/'raw'] if main_only else [P/'raw',P/'held/raw']):
         for path in sorted(folder.iterdir()):
             name,version=path.name.rsplit('-',1)
             key=sha('临窗'+path.name)[:6]
@@ -40,16 +40,22 @@ def collect():
                 assert a['inputs_match'] and a['empty_after'] and a['same_workdir'] and not (a['calls'] or a['compactions'] or a['injected_markers'])
                 assert a['model']==[entry.MODEL] and a['subagents']==['disabled'] and a['effort']==['max']
                 assert r['exit']==0 and not r['errors'] and r['messages'] and not r['timeout']
-                assert any(t['status_code']==200 and t['model']=='deepseek-flash' for t in r['routes']),f
+                assert len([t for t in r['routes'] if t['status_code']==200 and t['model']=='deepseek-flash'])>=i,f
+                assert r['start']<=r['end'] and (i==1 or last<=r['start'])
+                last=r['end']
                 rows.append([r['input'],[m['text'] for m in r['messages']]])
             if name in fixed:assert len(rows)==len(fixed[name])
             sets[key]=rows
     assert all({v[-1] for v in index.values() if v[:-1]==base}==set('ABC') for base in {v[:-1] for v in index.values()})
     assert all('raw/'+n+'-A' in index.values() for n in [*fixed,'natural'])
+    if not main_only:
+        assert len(index)==48 and sum(map(len,sets.values()))==159
     return dict(sorted(sets.items())),index
 if __name__=='__main__':
     data,idx=collect()
-    for name,obj in [('blind',data),('map',idx)]:
+    first=get(P/'first.json')
+    assert first=={k:v for k,v in data.items() if idx[k].startswith('raw/')}
+    for name,obj in [('blind',data),('map',idx),('second',{k:v for k,v in data.items() if k not in first})]:
         s=json.dumps(obj,ensure_ascii=False,indent=2)+'\n'
         p=P/(name+'.json')
         if 'build' in sys.argv:p.write_text(s)
