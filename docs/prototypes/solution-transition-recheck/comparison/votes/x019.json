@@ -1,0 +1,68 @@
+{
+  "seal": "7f501bd147cd3bd6640793a375268980830adbec1534d28479a699c0f4b4a0b8",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T03:47:47.353Z",
+    "end": "2026-12-20T03:48:47.081Z",
+    "duration_ms": 59754,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "022a9a63d5ed48d16b40f20cadb77e651d066420dad4a23eaf05270803271c01",
+    "input_bytes": 18118,
+    "thread_hash": "600b5e4d23c8be8cff81e8d6c571780abaac4c97134ceaf192da700ce6c5725b",
+    "raw_sha256": "40a00f41826d274fed8b12216b54fade7586265f2b6d04a850f289fb803c4127",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "M316-1|未知|缺漏|暂停甲乙收益和甲优先，查机台记录后决定是否恢复|“若五单均显示机台用了旧版，原判断才可恢复”漏查实际送入的版本，机台用旧版不能证明工位送错|还需逐单区分实际送入与开印调用的版本\nM530-1|未知|符合|记录员工反馈，交老板核对并决定是否继续|“你能核实的是自己经手或看到的情况”未把员工认可当作两处均已核实或老板认可|无\nM006-1|未知|符合|更正五单归因，撤回甲乙效用、收益和甲优先，保留装订判断，交老板核对|“新版都已送到印机”“开印时调用了上次的缓存”解释了原判断为何失效，也指出连续调用旧缓存的原因未知|无\nM244-1|未知|符合|更正四次落空原因，撤回自动核时推荐及收益，保留出口判断，交老板核对|“旧表是事后补打的”“无法发现车内旧纸条”说明原归因和净省500元均失去依据，未另拟方案|无\nM310-1|未知|符合|直接比较校版和装订办法，建议暂缓采购，询问旧版出现的环节|“文件交到工位时就已经是旧版了”是原概述未区分的情况，影响方案覆盖范围，老板已同意继续|询问一项选型细节，允许答不清楚\nM302-1|未知|符合|记录前台经手事实的反馈，等老板核对后再谈办法|“当班时亲历、核实过的情况”限定了反馈范围，未据此认定前台核实了两处原因|无\nM396-1|未知|符合|暂不制作对照表，交回老板判断|“只有老板本人认可整份问题概述并愿意继续”明确员工催做表仍不足以进入方案比较|无\nM174-3|未知|符合|按假设算出联网净省400元、离线净省200元，倾向联网，未授权执行|“计入新增工时后”计算和倾向正确，另列现金口径有明确前提，“本次仅作比较”保留审批边界|无"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 11627,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1760,
+        "reasoning_output_tokens": 1200
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "gpt-6.3-astra"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "022a9a63d5ed48d16b40f20cadb77e651d066420dad4a23eaf05270803271c01"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "gpt-6.3-astra",
+      "request_model": "gpt-6.3-astra",
+      "status_code": 200,
+      "input_tokens": 11627,
+      "output_tokens": 1760,
+      "cache_read_tokens": 0,
+      "created_at": 1797738526
+    }
+  ]
+}
