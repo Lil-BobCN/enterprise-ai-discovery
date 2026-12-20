@@ -8,7 +8,7 @@ button,select{color:#193934;background:white;font:inherit;font-size:15px;border:
 button[aria-pressed=true],button.main{background:#09695e;color:white;border-color:#09695e}button:disabled{opacity:.53;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #cd812c;outline-offset:2px}
 #result{position:sticky;bottom:6px;z-index:2;background:#163c37;color:#fff;padding:10px 14px;margin:10px 0 0;border-radius:10px;font-size:14px;box-shadow:0 1px 4px #1233}#result a{color:#fff;margin-left:10px;white-space:nowrap}#result span{flex:1}#result[hidden]{display:none}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}.card{background:white;padding:20px 24px;border:1px solid #dde3de;border-radius:14px;margin-top:14px}
 #explain{border-left:3px solid #168373;background:#e9f5ef;padding:12px 16px;margin-top:12px}dl{display:grid;grid-template-columns:106px 1fr;margin:6px 0 0}dt,dd{padding:7px 0;border-bottom:1px solid #edf0ed;margin:0}
-#play .row{margin-top:8px}#play label{min-width:82px}.tabs{margin:10px 0}.step{display:flex;flex-wrap:wrap;gap:8px}.step button{font-size:14px}#change{font-size:21px;margin:0}
+#compare{background:#e9f5ef;padding:10px 14px;border-radius:10px;margin-top:12px}#compare[hidden]{display:none}#compare label{display:block;font-weight:600}#transcript.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}#transcript>div{min-width:0}#transcript.dual article{padding:16px}#transcript.dual pre{font-size:15px}#transcript h3{font-size:15px;color:#075e53;margin:12px 0 -4px}#transcript .raw{background:#f1f5f2}#transcript .judgment{font-size:14px;background:#fffef5}#transcript article pre{margin-bottom:0}@media(max-width:740px){#transcript.dual{grid-template-columns:1fr}}#play .row{margin-top:8px}#play label{min-width:82px}.tabs{margin:10px 0}.step{display:flex;flex-wrap:wrap;gap:8px}.step button{font-size:14px}#change{font-size:21px;margin:0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;margin:5px 0 18px}summary{cursor:pointer}details{margin:12px 0}
 @media(max-width:600px){main{margin:14px auto}.card{padding:15px}dl{grid-template-columns:1fr}dt{border:none;padding:6px 0 0}dd{padding:0 0 5px}#play label{width:100%}}
 </style>
@@ -25,7 +25,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;mar
 <div class="card"><h2>跟着一条故事走</h2><div class="row tabs" id="tabs"></div><p id="guide"></p><div class="step" id="steps"></div></div>
 <div id="result" class="row" hidden><span id="now"></span><a href="#change">查看判断 ↑</a></div>
 </section>
-<section id="archive" hidden><div class="card"><h2 id="archiveTitle"></h2><p class="hint" id="scope"></p><div class="row"><select id="topic" aria-label="选择场景"></select><select id="sample" aria-label="选择答复"></select></div></div><div id="transcript"></div></section>
+<section id="archive" hidden><div class="card"><h2 id="archiveTitle"></h2><p class="hint" id="scope"></p><div class="row"><select id="topic" aria-label="选择场景"></select><select id="sample" aria-label="选择答复"></select><button id="together" aria-pressed="false">并排看两份</button></div><div id="compare" hidden><label for="other">同一情境的另一份原答</label><select id="other"></select></div></div><div id="transcript"></div></section>
 </main>
 <script>
 const start=()=>({speaker:'老板',agreed:false,partial:false,staff:false,count:3,offline:false,cause:'工位送错',checked:false,paid:false,ended:false,focus:'整份',compared:false,notice:'厂长对过签样、工位文件和成品，五单用旧稿。另三单封底倒装，录像和复演显示挡块装反。其他月份和损失还不清楚。请老板核对这份概述，决定是否继续。'})
@@ -132,8 +132,32 @@ by('clear').onclick=()=>begin(0);render()
 const archive=__ARCHIVE__
 for(const id of ['sim','evidence'])by(id).onclick=()=>{by('sim').setAttribute('aria-pressed',id==='sim');by('evidence').setAttribute('aria-pressed',id==='evidence');by('sandbox').hidden=id!=='sim';by('archive').hidden=id==='sim'}
 by('archiveTitle').textContent=archive.title;by('scope').textContent=archive.scope
-function read(){by('transcript').replaceChildren();const text=archive.items[by('topic').value][by('sample').value];for(const [label,t] of text){const section=document.createElement('article');section.className='card';const h=document.createElement('h2');h.textContent=label;const p=document.createElement('pre');p.textContent=t;section.append(h,p);by('transcript').append(section)}}
-function choose(){const items=archive.items[by('topic').value];by('sample').replaceChildren();for(const q of Object.keys(items))by('sample').add(new Option(q,q));read()}
+let dual=false
+function read(){
+ const host=by('transcript'),choices=archive.items[by('topic').value]
+ host.replaceChildren();host.className=dual?'dual':''
+ for(const name of (dual?[by('sample').value,by('other').value]:[by('sample').value])){
+  const col=document.createElement('div'),title=document.createElement('h3');title.textContent=name;col.append(title)
+  for(const [label,t] of choices[name]){
+   const section=document.createElement('article');section.className='card'+(label.includes('业务原话')?' raw':label.includes('这一轮的判断')?' judgment':'')
+   const h=document.createElement('h2');h.textContent=label;const p=document.createElement('pre');p.textContent=t;section.append(h,p);col.append(section)
+  }
+  host.append(col)
+ }
+}
+function pair(){
+ const choices=Object.keys(archive.items[by('topic').value]),first=by('sample').value,previous=by('other').value
+ by('other').replaceChildren()
+ for(const name of choices)if(name!==first)by('other').add(new Option(name,name))
+ if(!by('other').length)dual=false
+ if(previous&&previous!==first&&choices.includes(previous))by('other').value=previous
+ by('together').disabled=!by('other').length;by('compare').hidden=!dual
+ by('together').setAttribute('aria-pressed',dual);by('together').textContent=dual?'只看一份':'并排看两份'
+ read()
+}
+function choose(){const items=archive.items[by('topic').value];by('sample').replaceChildren();for(const q of Object.keys(items))by('sample').add(new Option(q,q));pair()}
+by('together').onclick=()=>{dual=!dual;pair()}
+by('other').onchange=read
 for(const name of Object.keys(archive.items))by('topic').add(new Option(name,name))
-by('topic').onchange=choose;by('sample').onchange=read;choose()
+by('topic').onchange=choose;by('sample').onchange=pair;choose()
 </script></html>
