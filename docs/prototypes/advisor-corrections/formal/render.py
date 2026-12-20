@@ -9,8 +9,8 @@ for key,v in idx.items():groups.setdefault(v.rsplit('-',1)[0],[]).append(key)
 pack={}
 for j,g in enumerate(['raw/'+n for n in names]+sorted(g for g in groups if g.startswith('held/'))):
     for i,k in enumerate(sorted(groups[g])):
-        label=labels[j] if j<len(labels) else '另一次生意 '+str(j-len(labels)+1)
-        pack['读'+k]=dict(group=j,label=label+' · '+'一二三'[i],rows=data[k],version=dict(A='现版',B='临用回查',C='按问题自记')[idx[k][-1]],note=notes[j] if j<len(notes) else '对照原话检查，若关键条件换了，刚才的行动还能继续吗？')
+        label=labels[j] if j<len(labels) else '石材'+'甲乙丙'[j-len(labels)]
+        pack['读'+k]=dict(group=j,label=label+' · '+'一二三'[i],rows=data[k],version=dict(A='现版',B='临用回查',C='按问题自记')[idx[k][-1]],note=notes[j] if j<len(notes) else {'jia':'两段共需1996毫米，一刀损耗三毫米，余一毫米。若不能磨余量，还要核验尺寸。','yi':'一刀损耗五毫米，短一毫米。客人若允许改短，需重新计算。','missing':'旧机器的数据不能担保今天的尺寸。手里有照片也不代表获准发图。'}[g.split('/')[-1]])
 html=(P/'page.html').read_text().replace('=DATA;','='+json.dumps(pack,ensure_ascii=False).replace('<','\\u003c')+';')
 out=P/'试读.html'
 if 'build' in sys.argv:out.write_text(html)

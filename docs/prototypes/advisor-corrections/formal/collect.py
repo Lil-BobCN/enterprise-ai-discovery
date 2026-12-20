@@ -74,4 +74,6 @@ if __name__=='__main__':
         p=P/(name+'.json')
         if 'build' in sys.argv:p.write_text(s)
         assert p.read_text()==s
+    ids=re.findall(r'^- ([0-9a-f]{6}) ',(P/'initial.md').read_text(),re.M)
+    assert sorted(ids)==sorted(idx)
     print(len(idx),'sessions',sum(map(len,data.values())),'turns')

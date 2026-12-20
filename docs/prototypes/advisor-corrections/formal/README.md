@@ -18,3 +18,9 @@ node browser.cjs
 ## 原始依据
 
 [付款调查](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/127#issuecomment-7889846921)只凭贴回的付款断言就诱发履约，不能按那批数推连续咨询。[原话与业务复算](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/a81e94b78bf79ad6866e0301ec99a8f24b212acc/docs/research/advisor-prior-claims/trace.md)区分不买、取消及不重复扣款。[共用主持材料](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/129#issuecomment-7889992077)的 hotel 已原样存入本目录，controls 贴回旧答的题未用。[日常改稿约定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/113#issuecomment-7885971109)只给改稿人读，未进入顾问输入。已曝光材料全部排除出交付新题。
+
+[正式报告](report.md) · [独立初判](initial.md) · [留用主持](held/plan.md) · [揭晓判据](held/reveal.md)
+
+主测 39 场加留用 9 场，共 159 轮。first.json、second.json 为评阅者分批所见，blind.json 为合并匿名原文。初判保存后才开启判据。主测封存时未读留用内容，留用主持独立封存于 7a60c75。整批均为合成模拟，稿件没有发出。页面记录只存在内存，浏览器导出测试用合成占位文字，未保存到仓库。
+
+本次运行用 Codex CLI 0.179.0 与 DeepSeek Flash，159 轮均留有成功路由、独立场次内的累计输入摘要和可见答复，未见超时、调用工具、压缩、残行或失败事件。Chrome 159.0.8154.108 实测输出为 `48 159 file offline 360px export OK`。这是浏览器直接打开本地文件的测试，未操作系统文件管理器。校验覆盖全部消息文字和顺序，不证明真人会在何时停读。可在本目录运行 `shasum -a 256 -c SHA256SUMS` 复查文件完整性。
