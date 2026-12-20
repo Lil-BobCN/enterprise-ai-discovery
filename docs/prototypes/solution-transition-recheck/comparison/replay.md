@@ -9,6 +9,7 @@ python3 -B sample.py
 python3 -B ../build.py
 python3 -B report.py
 python3 -B contrasts.py
+python3 -B pairs.py
 python3 -B ../check.py --rebuild
 cd ..
 shasum -a 256 -c SHA256SUMS

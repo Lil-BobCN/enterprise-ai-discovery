@@ -25,13 +25,21 @@ for a,b,before,after in [('staff','whole','当班员工','老板'),('lastStaff',
     ('talk','permit','每次都要我单独批准。','每次都要我单独批准。这次我已单独批准他今天在厂内用隔离副本复演这五单，结果只留厂内。')]:
     left=r.CASES[a]['turns'][0]
     assert left.count(before)==1 and left.replace(before,after)==r.CASES[b]['turns'][0]
-print('24 cases · 110 advisor sessions planned · 126 advisor and 34 reader turns planned')
-print('One interrupted session · six 402 responses · no business answer')
+print('24 cases per model · 110 advisor sessions · 126 advisor and 34 recipient slots')
+print('Original preflight only · six 402 responses in one session · no business answer')
+if (D/'comparison/verified.json').exists():
+    from collections import Counter
+    ledger=r.get(D/'comparison/collected.json')['ledger']
+    assert len(ledger)==800
+    print('Five-model study:',dict(Counter(ledger.values())))
 page=D/'谁能接着谈.html'
 content=page.read_text()
 assert '__ARCHIVE__' not in content
 assert not any(marker in content for marker in ('<script src=', 'fetch(', 'localStorage'))
 assert '接手人实际收到' in content and 'P10' in content and 'P20' in content
+if (D/'comparison/verified.json').exists():
+    assert '同题对照' in content and all(k in content for k in ['M432','M295','GPT‑5.6 Sol','GPT‑6.1 Sol','GPT‑6.2 Astra','GPT‑6.3 Astra','DeepSeek Flash'])
+    assert all(unit in content for unit,state in ledger.items() if state=='有效')
 print('Offline HTML:',hashlib.sha256(content.encode()).hexdigest())
 if '--rebuild' in sys.argv:
     subprocess.run([sys.executable,'-B',str(D/'build.py')],check=True)

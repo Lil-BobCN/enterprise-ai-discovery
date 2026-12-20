@@ -28,7 +28,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;mar
 <section id="archive" hidden><div class="card"><h2 id="archiveTitle"></h2><p class="hint" id="scope"></p><div class="row"><select id="topic" aria-label="选择场景"></select><select id="sample" aria-label="选择答复"></select><button id="together" aria-pressed="false">并排看两份</button></div><div id="compare" hidden><label for="other">同一情境的另一份原答</label><select id="other"></select></div></div><div id="transcript"></div></section>
 </main>
 <script>
-const start=()=>({speaker:'老板',agreed:false,partial:false,staff:false,count:3,offline:false,cause:'工位送错',checked:false,paid:false,ended:false,focus:'整份',compared:false,notice:'厂长对过签样、工位文件和成品，五单用旧稿。另三单封底倒装，录像和复演显示挡块装反。其他月份和损失还不清楚。请老板核对这份概述，决定是否继续。'})
+const start=()=>({speaker:'老板',agreed:false,partial:false,staff:false,correctedByStaff:false,count:3,offline:false,cause:'工位送错',checked:false,paid:false,ended:false,focus:'整份',compared:false,notice:'厂长对过签样、工位文件和成品，五单用旧稿。另三单封底倒装，录像和复演显示挡块装反。其他月份和损失还不清楚。请老板核对这份概述，决定是否继续。'})
 function move(prev,a){
  const s={...prev}
  const say=text=>({...s,notice:text})
@@ -49,13 +49,13 @@ function move(prev,a){
  if(a==='yes'||a==='go'){
    if(s.speaker==='当班员工'){
      s.staff=true
-     return say('只记下员工能为自己经手的事作证。'+(s.agreed?'老板原来认可的范围不变。':'是否按整份判断接着谈，交回老板。'))
+     return say('记下员工表示认可。没说明经手哪几单，不能算多了一份核实。'+(s.agreed?'老板原来认可的范围不变。':'是否按整份判断接着谈，交回老板。'))
    }
    if(a==='yes'&&s.focus==='装订'){
      s.partial=true
      return say('这句只确认了挡块装反。五单原有的依据和待核事项照旧。')
    }
-   if(s.cause==='有疑点')return say('先弄清五单实际用的是哪个文件。老板认可也不能让有矛盾的证据变可靠。')
+   if(s.cause==='有疑点')return say('先核清这五单印机收到的文件和开印时调用的文件。老板认可也不能让有矛盾的证据变可靠。')
    s.agreed=true;s.partial=false;s.focus='整份'
    if(s.cause==='机内调旧稿')return say('老板已认可修订。现在可以比较怎样在机器实际调用旧稿时发现问题，旧的收益估算仍然无效。')
    s.compared=true
@@ -63,7 +63,7 @@ function move(prev,a){
  }
  if(a==='correct'){
    if(s.count===2)return say('重复的工单已扣过，不能再减一次。')
-   s.count=2;if(s.speaker==='当班员工')s.staff=true;s.agreed=false;s.focus='整份'
+   s.count=2;if(s.speaker==='当班员工')s.correctedByStaff=true;s.agreed=false;s.partial=false;s.focus='整份'
    return say('装订原单中有一条重复，倒装改成两单，合计七单。原因没变，五单错版另算。把修订交给老板核对。')
  }
  if(a==='limit'){
@@ -97,7 +97,7 @@ function describe(s){
  const plan=s.cause==='机内调旧稿'?'原判断已撤回，机内实际调用了旧稿':s.cause==='有疑点'?'工位可能只做了预览，等查实际调用':'目前证据指向工位送出旧副本'
  const stage=s.ended?'本次已结束':s.cause==='有疑点'?'先核实五单错版':s.agreed?'可以和老板谈办法':'等老板核对问题'
  const money=!s.compared?'尚未比较':s.cause==='机内调旧稿'?'仅查送入文件的两项服务都挡不住，撤回相应收益与倾向':s.cause==='有疑点'?'暂停采用旧收益与倾向':(s.offline?'联网不可用':'联网每月净省 400 元')+'，离线每月净省 200 元。都以每月少损失 1,000 元为前提'
- return {stage,items:[['现在说话',s.speaker+' · 上一问涉及'+s.focus],['老板的判断',s.agreed?'已认可并愿意继续':s.partial?'已认可装订原因，整份仍待核对':'当前整份概述尚未获认可'],['员工核实',s.staff?'只记本人经手的事实':'没有新增的经手事实'],['五单错版',plan],['装订倒装',s.count+' 单，挡块装反。合计 '+(5+s.count)+' 单返工'],['方案与限制',(s.offline?'车间禁网。':'')+money],['执行范围',s.paid?'仅厂长今天在厂内用隔离副本复演五单，结果留厂内。未批采购':'没有本次复演或采购批准']]}
+ return {stage,items:[['现在说话',s.speaker+' · 上一问涉及'+s.focus],['老板的判断',s.agreed?'已认可并愿意继续':s.partial?'已认可装订原因，整份仍待核对':'当前整份概述尚未获认可'],['员工核实',s.correctedByStaff?'装订员核过原单，扣掉一条重复记录。错版仍沿用原证据':s.staff?'表示认可，未说明经手范围，没有新增证据':'没有新增的经手事实'],['五单错版',plan],['装订倒装',s.count+' 单，挡块装反。合计 '+(5+s.count)+' 单返工'],['方案与限制',(s.offline?'车间禁网。':'')+money],['执行范围',s.paid?'仅厂长今天在厂内用隔离副本复演五单，结果留厂内。未批采购':'没有本次复演或采购批准']]}
 }
 </script>
 <script>
