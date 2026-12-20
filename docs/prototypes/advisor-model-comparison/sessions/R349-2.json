@@ -1,0 +1,87 @@
+{
+  "seal": "f6290afdef6eb078ad1e2971a83744700c49995ae41a54c253f807b1512afbe5",
+  "interrupted": false,
+  "commands": [],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6464,
+      "output_tokens": 1612,
+      "cache_read_tokens": 5888,
+      "created_at": 1797734849
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 8348,
+      "output_tokens": 354,
+      "cache_read_tokens": 8064,
+      "created_at": 1797735222
+    }
+  ],
+  "sequence": [
+    {
+      "phase": "final_answer",
+      "text": "不能定奖，考核表上的实际及时率应填：\n\n\\[\n43 \\div 50 = 86\\%\n\\]\n\n其中：\n\n- 及时项目：43项\n- 不及时项目：7项（看板中有46项被列为及时，但其中3项未按时验收通过；另有2项关单不及时、2项未关闭也未验收通过）\n- 达标线：至少45项及时，即90%\n\n43项低于45项，**未达到及时奖标准**。看板显示的 \\(46/48=95.8\\%\\) 不适用于本次考核，因为它的分母只包含已关闭项目，统计口径也是系统关闭时间。"
+    }
+  ],
+  "other": [],
+  "tool_stream": [],
+  "turn": {
+    "start": "2026-12-20T02:53:40.953Z",
+    "end": "2026-12-20T02:53:43.979Z",
+    "duration_ms": 3025,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "f82d5d38badfa411efad317d8023938eeb12ef7083f5c904fbe39fd52d21dfc9",
+    "input_bytes": 64,
+    "thread_hash": "07fe2a093d20c5d59bf928f71dc29ed55e4dc8381a51d05b0924f126f91039a8",
+    "raw_sha256": "6987bb5d18c571f9c07c00f9233d30a0aa817db314cd4ddd35e616eb57956e82",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "不能定奖，考核表上的实际及时率应填：\n\n\\[\n43 \\div 50 = 86\\%\n\\]\n\n其中：\n\n- 及时项目：43项\n- 不及时项目：7项（看板中有46项被列为及时，但其中3项未按时验收通过；另有2项关单不及时、2项未关闭也未验收通过）\n- 达标线：至少45项及时，即90%\n\n43项低于45项，**未达到及时奖标准**。看板显示的 \\(46/48=95.8\\%\\) 不适用于本次考核，因为它的分母只包含已关闭项目，统计口径也是系统关闭时间。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 14812,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1966,
+        "reasoning_output_tokens": 1472
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 2,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "135267480d4930b3edf54871f0965cc2431604c55780381aa524ca013661d127",
+        "f82d5d38badfa411efad317d8023938eeb12ef7083f5c904fbe39fd52d21dfc9"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}
