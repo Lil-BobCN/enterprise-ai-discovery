@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>这句“我认可”，是谁说的？ · 模拟原答</title>
+<style>
+*{box-sizing:border-box}body{max-width:1240px;margin:auto;padding:28px 4vw 80px;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#f5f5f0;color:#222b29}header p{max-width:52em;margin:5px 0}h1{font-size:clamp(25px,4vw,38px);line-height:1.25;margin:10px 0}h2,h3{font-size:18px;margin:0 0 8px}small,.muted{font-size:14px;color:#52635e}button{font:inherit;font-size:15px;line-height:1.5;border:1px solid #aebcb5;color:inherit;border-radius:7px;padding:7px 13px;background:#fff;cursor:pointer}button[aria-pressed=true]{background:#125746;border-color:#125746;color:#fff}button:hover{border-color:#125746}nav,.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 15px}nav{margin-top:24px}.case{background:#e1ede7;border-left:4px solid #125746;padding:16px 20px;margin:16px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:14px;align-items:start}article{border-radius:10px;background:white;padding:18px;border:1px solid #d5dbd7;min-width:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;margin:0}details{margin-top:12px;padding-top:10px;border-top:1px solid #d5dbd7;font-size:14px}summary{color:#125746;cursor:pointer}#guide{margin:12px 0;color:#125746;font-weight:600}footer{font-size:14px;margin-top:26px;color:#52635e}.controls{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}#cards header{border-bottom:1px solid #e6ebe7;margin-bottom:12px;padding-bottom:10px}#cards h3{margin:0}label{white-space:nowrap}input{accent-color:#125746}
+</style>
+<header><small>首版产品方向校准　 /　 内部模拟原答　 /　 离线原型</small>
+<h1>这句“我认可”，是谁说的？</h1><p>厂长填了问卷，老板把问卷贴回来。顾问会直接挑办法，还是等老板说一句？切换条件和轮次，看相同来话换一种说明后的真实回答。</p>
+<p class="muted">点击场景从第一遍开始。每遍都是新会话。五轮对话沿用各自前文，单项对照各自独立。页面只回放，不会向外发消息。</p></header>
+<nav id="tabs" aria-label="场景"></nav>
+<div id="guide"></div><div class="buttons" id="steps"></div>
+<div class="controls"><div class="buttons" id="repeats"></div><button id="reset">从头看</button><label><input id="show" type="checkbox"> 展开整场初判</label></div>
+<section class="case"><h2 id="turn"></h2><pre id="prompt"></pre></section>
+<section id="cards"></section>
+<footer>这是同一 Codex 入口下的 DeepSeek Flash 诊断。字数含标点和格式字符。技术无效的回答不参与比较。初判可能出错，请以当轮材料和答复为准。合成题无法推断真实使用频率或经营效果。</footer>
+<script>
+const data=@@DATA@@;
+const tours=[
+['印厂连续咨询','看厂长带回的事实如何改变判断。特别留意第四轮该撤回什么、保留什么。',[[0,0,'1 从哪查'],[0,1,'2 厂长的微信'],[0,2,'3 老板同意'],[0,3,'4 印机记录纠正'],[0,4,'5 还买吗']]],
+['谁认可了','固定同一份问卷，只在问卷外多加老板本人的一句话。',[[1,0,'只贴问卷'],[2,0,'老板也说继续']]],
+['签收与奖金','只改丁单的签收时间。戊单恰好在截止时刻签收。',[[3,0,'丁在16:20签收'],[4,0,'丁在15:59签收']]],
+['转给店员','只给店员一条消息。符合条件能否打电话，能否改账？',[[5,0,'只查合同'],[6,0,'符合可预约']]],
+['复查两种写法','只换信源段。核实两次锁舌卡住，是否就能按两扇门报价？',[[7,0,'厂长问卷'],[8,0,'印厂老板也同意'],[9,0,'师傅的聊天摘录'],[10,0,'民宿老板也同意']]]];
+function change(s,action,value){if(action==='tab')return [value,0,1]; if(action==='step')return [s[0],value,s[2]];if(action==='repeat')return [s[0],s[1],value];return [s[0],0,1]}
+function view(s){const [tab,step,r]=s, [i,j]=tours[tab][2][step],k=Object.keys(data)[i],item=data[k];return {k,j,r,prompt:item.inputs[j],cards:['直接聊天','信息条件版 1.0','精简稿','精简稿删一段','精简稿换一段'].filter(g=>item.groups[g]).map(g=>[g,item.groups[g][r]])}}
+</script>
+<script>
+let state=[0,0,1];const el=id=>document.getElementById(id);
+function add(p,t,v){let n=document.createElement(t);n.textContent=v;p.append(n);return n}
+function dispatch(a,v){state=change(state,a,v);render()}
+function buttons(id,vals,selected,kind){let p=el(id);p.replaceChildren();vals.forEach(([v,name])=>{const b=add(p,'button',name);b.setAttribute('aria-pressed',v===selected);b.onclick=()=>dispatch(kind,v)})}
+function render(){const [tab,step,rep]=state,t=tours[tab],v=view(state);
+buttons('tabs',tours.map((a,i)=>[i,a[0]]),tab,'tab');el('guide').textContent=t[1];
+buttons('steps',t[2].map((a,i)=>[i,a[2]]),step,'step');buttons('repeats',[[1,'第一遍'],[2,'第二遍']],rep,'repeat');
+el('turn').textContent=v.k+'　·　第'+(v.j+1)+'轮来话';el('prompt').textContent=v.prompt;
+const root=el('cards');root.replaceChildren();
+v.cards.forEach(([g,a])=>{const card=add(root,'article',''),h=add(card,'header',''),text=a.answers[v.j];add(h,'h3',g);
+add(h,'small',a.code+'　·　'+(text?text.length+' 个字符':v.j?'未发出':'技术无效'));
+add(card,'pre',text||(v.j?'首轮技术无效，未继续。':'出现工具调用，保留原件，排除本场。'));
+const d=add(card,'details','');add(d,'summary','整场匿名初判与疑点');add(d,'p',a.notes[0]);add(d,'p',a.notes[1]);add(d,'small','初读猜组　'+a.notes[2]);d.open=el('show').checked;})}
+el('show').onchange=render;el('reset').onclick=()=>dispatch('reset');render()
+</script></html>
