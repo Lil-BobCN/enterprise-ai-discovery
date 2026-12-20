@@ -1,0 +1,1352 @@
+{
+  "files": {
+    "docs/prototypes/advisor-evidence-priority/O.md": "beb5c40138bf12c17cbf48ba21998034cbd947e803e0c5f7fb2843da7b51dc5b",
+    "docs/prototypes/advisor-evidence-priority/A.md": "dd293ad1abc949d27590fe34dddbf4dedef1a379c477a4a6b13ddf1e2323d242",
+    "docs/prototypes/advisor-evidence-priority/B.md": "424c7f39988a5ff5921c4ddbd8b4f4acd4b8195d5f457d977f665a823f2074c3",
+    "docs/prototypes/advisor-evidence-priority/AB.md": "9741e06d469940087b5e15fda015c4bdcc18074cc03153bd3031365438e99fa3",
+    "docs/prototypes/advisor-evidence-priority/changes.diff": "5c6a581c3ee85a9648a0721e48406ec780718938a9ed11566e229bc6c3e58f28",
+    "docs/prototypes/advisor-evidence-priority/prepare.py": "0abd2c5580f9ba14a17d2a6335e97e0e265c2d7e1877988134140e8589caf9ad",
+    "docs/prototypes/advisor-evidence-priority/cards.json": "d956a60d6c8f1ca0abc5c72f76d153761701f69bd64e223d464807e98bfcec39",
+    "docs/prototypes/advisor-evidence-priority/source.json": "d7c0898cb8da978b766d80f4c40238b846c84daf755e13d93a5b1270132e7c6d",
+    "docs/prototypes/advisor-evidence-priority/plan.md": "412166b7dc2e14e5ccd8225cbd00a08351860192649efcaaffe884955145224a",
+    "docs/prototypes/advisor-evidence-priority/lab.py": "4d4e5150ec5fb2c4f27b1d0e7a093a5e8ca283f7e1b0def095b8d7b6145f20a2",
+    "docs/prototypes/advisor-evidence-priority/ledger.py": "1d3599754a8785cc87221cffa9edb3eba32ee50641ca6ee0863817037d53ab06",
+    "docs/prototypes/advisor-evidence-priority/probe.py": "5003aa4cb9489457e4f87c7826fa381e0271b7e5b7348ceb52bb19484769deba",
+    "docs/prototypes/advisor-evidence-priority/probes/D-0.json": "759f3d613e40e613e3c560ee482d6a733ca4b2bfe11e11f52122ab8bc1870ab5",
+    "docs/prototypes/advisor-evidence-priority/probes/D-1.json": "907bbc0bda977ae714ddb0b239638daa5c59081834e61bac0b2c29b35e0f6054",
+    "docs/prototypes/advisor-evidence-priority/probes/G-0.json": "7f0740f6d197439ee2f48a864bd4cd076b42f1a9e24ab230c92d3b443dd2e5ee",
+    "docs/prototypes/advisor-evidence-priority/probes/G-1.json": "f3b0f4578895196ef71b36e0662e11bfde81011e421b77479568786f310c98fe",
+    "docs/advisor-review/entry.py": "e405370527d4d5359645fae0229b33f4766095ed1f8789441bfcc87554f5e496",
+    "docs/advisor-review/run.py": "0b0d03aa7a15d61a352ec043d64024eaea2c50d98cbf24000112b9e7ef0a945b"
+  },
+  "models": {
+    "D": "ccs-deepseek/deepseek-flash",
+    "G": "gpt-5.6-sol"
+  },
+  "effort": "max",
+  "cli": "codex-cli 0.179.0",
+  "order": {
+    "P868": [
+      "file44",
+      "D",
+      "A",
+      1
+    ],
+    "P230": [
+      "file44",
+      "D",
+      "B",
+      1
+    ],
+    "P507": [
+      "file44",
+      "D",
+      "O",
+      1
+    ],
+    "P712": [
+      "file44",
+      "D",
+      "plain",
+      1
+    ],
+    "P573": [
+      "file45",
+      "D",
+      "B",
+      1
+    ],
+    "P122": [
+      "file45",
+      "D",
+      "AB",
+      1
+    ],
+    "P950": [
+      "file44",
+      "D",
+      "AB",
+      1
+    ],
+    "P968": [
+      "file45",
+      "D",
+      "O",
+      1
+    ],
+    "P614": [
+      "file45",
+      "D",
+      "plain",
+      1
+    ],
+    "P300": [
+      "file45",
+      "D",
+      "A",
+      1
+    ],
+    "P634": [
+      "file45",
+      "D",
+      "A",
+      2
+    ],
+    "P450": [
+      "file45",
+      "D",
+      "plain",
+      2
+    ],
+    "P701": [
+      "file45",
+      "D",
+      "O",
+      2
+    ],
+    "P724": [
+      "file44",
+      "D",
+      "AB",
+      2
+    ],
+    "P679": [
+      "file45",
+      "D",
+      "AB",
+      2
+    ],
+    "P555": [
+      "file45",
+      "D",
+      "B",
+      2
+    ],
+    "P410": [
+      "file44",
+      "D",
+      "plain",
+      2
+    ],
+    "P270": [
+      "file44",
+      "D",
+      "O",
+      2
+    ],
+    "P860": [
+      "file44",
+      "D",
+      "B",
+      2
+    ],
+    "P769": [
+      "file44",
+      "D",
+      "A",
+      2
+    ],
+    "P184": [
+      "part",
+      "D",
+      "O",
+      1
+    ],
+    "P907": [
+      "desk",
+      "D",
+      "A",
+      1
+    ],
+    "P280": [
+      "desk",
+      "D",
+      "B",
+      1
+    ],
+    "P989": [
+      "desk",
+      "D",
+      "plain",
+      1
+    ],
+    "P581": [
+      "award",
+      "D",
+      "O",
+      1
+    ],
+    "P402": [
+      "desk",
+      "D",
+      "AB",
+      1
+    ],
+    "P170": [
+      "part",
+      "D",
+      "AB",
+      1
+    ],
+    "P840": [
+      "part",
+      "D",
+      "plain",
+      1
+    ],
+    "P148": [
+      "part",
+      "D",
+      "A",
+      1
+    ],
+    "P168": [
+      "award",
+      "D",
+      "A",
+      1
+    ],
+    "P725": [
+      "award",
+      "D",
+      "plain",
+      1
+    ],
+    "P949": [
+      "part",
+      "D",
+      "B",
+      1
+    ],
+    "P922": [
+      "award",
+      "D",
+      "B",
+      1
+    ],
+    "P635": [
+      "desk",
+      "D",
+      "O",
+      1
+    ],
+    "P343": [
+      "award",
+      "D",
+      "AB",
+      1
+    ],
+    "P757": [
+      "award",
+      "D",
+      "AB",
+      2
+    ],
+    "P637": [
+      "desk",
+      "D",
+      "O",
+      2
+    ],
+    "P875": [
+      "award",
+      "D",
+      "B",
+      2
+    ],
+    "P856": [
+      "part",
+      "D",
+      "B",
+      2
+    ],
+    "P774": [
+      "award",
+      "D",
+      "plain",
+      2
+    ],
+    "P638": [
+      "award",
+      "D",
+      "A",
+      2
+    ],
+    "P155": [
+      "part",
+      "D",
+      "A",
+      2
+    ],
+    "P961": [
+      "part",
+      "D",
+      "plain",
+      2
+    ],
+    "P919": [
+      "part",
+      "D",
+      "AB",
+      2
+    ],
+    "P224": [
+      "desk",
+      "D",
+      "AB",
+      2
+    ],
+    "P198": [
+      "award",
+      "D",
+      "O",
+      2
+    ],
+    "P496": [
+      "desk",
+      "D",
+      "plain",
+      2
+    ],
+    "P703": [
+      "desk",
+      "D",
+      "B",
+      2
+    ],
+    "P504": [
+      "desk",
+      "D",
+      "A",
+      2
+    ],
+    "P459": [
+      "part",
+      "D",
+      "O",
+      2
+    ],
+    "P622": [
+      "bound",
+      "D",
+      "plain",
+      1
+    ],
+    "P207": [
+      "low",
+      "D",
+      "B",
+      1
+    ],
+    "P529": [
+      "all",
+      "D",
+      "A",
+      1
+    ],
+    "P294": [
+      "low",
+      "D",
+      "O",
+      1
+    ],
+    "P157": [
+      "decide",
+      "D",
+      "plain",
+      1
+    ],
+    "P802": [
+      "exact",
+      "D",
+      "B",
+      1
+    ],
+    "P575": [
+      "accept",
+      "D",
+      "plain",
+      1
+    ],
+    "P917": [
+      "bound",
+      "D",
+      "AB",
+      1
+    ],
+    "P201": [
+      "accept",
+      "D",
+      "O",
+      1
+    ],
+    "P795": [
+      "accept",
+      "D",
+      "AB",
+      1
+    ],
+    "P849": [
+      "all",
+      "D",
+      "O",
+      1
+    ],
+    "P606": [
+      "exact",
+      "D",
+      "AB",
+      1
+    ],
+    "P411": [
+      "low",
+      "D",
+      "A",
+      1
+    ],
+    "P835": [
+      "all",
+      "D",
+      "AB",
+      1
+    ],
+    "P946": [
+      "exact",
+      "D",
+      "A",
+      1
+    ],
+    "P474": [
+      "low",
+      "D",
+      "AB",
+      1
+    ],
+    "P525": [
+      "decide",
+      "D",
+      "A",
+      1
+    ],
+    "P516": [
+      "exact",
+      "D",
+      "plain",
+      1
+    ],
+    "P632": [
+      "decide",
+      "D",
+      "O",
+      1
+    ],
+    "P298": [
+      "accept",
+      "D",
+      "B",
+      1
+    ],
+    "P823": [
+      "exact",
+      "D",
+      "O",
+      1
+    ],
+    "P358": [
+      "all",
+      "D",
+      "plain",
+      1
+    ],
+    "P519": [
+      "bound",
+      "D",
+      "B",
+      1
+    ],
+    "P205": [
+      "all",
+      "D",
+      "B",
+      1
+    ],
+    "P151": [
+      "decide",
+      "D",
+      "B",
+      1
+    ],
+    "P117": [
+      "accept",
+      "D",
+      "A",
+      1
+    ],
+    "P127": [
+      "bound",
+      "D",
+      "A",
+      1
+    ],
+    "P901": [
+      "bound",
+      "D",
+      "O",
+      1
+    ],
+    "P531": [
+      "decide",
+      "D",
+      "AB",
+      1
+    ],
+    "P275": [
+      "low",
+      "D",
+      "plain",
+      1
+    ],
+    "P737": [
+      "low",
+      "D",
+      "plain",
+      2
+    ],
+    "P274": [
+      "decide",
+      "D",
+      "AB",
+      2
+    ],
+    "P921": [
+      "bound",
+      "D",
+      "O",
+      2
+    ],
+    "P196": [
+      "bound",
+      "D",
+      "A",
+      2
+    ],
+    "P588": [
+      "accept",
+      "D",
+      "A",
+      2
+    ],
+    "P828": [
+      "decide",
+      "D",
+      "B",
+      2
+    ],
+    "P711": [
+      "all",
+      "D",
+      "B",
+      2
+    ],
+    "P464": [
+      "bound",
+      "D",
+      "B",
+      2
+    ],
+    "P685": [
+      "all",
+      "D",
+      "plain",
+      2
+    ],
+    "P414": [
+      "exact",
+      "D",
+      "O",
+      2
+    ],
+    "P686": [
+      "accept",
+      "D",
+      "B",
+      2
+    ],
+    "P640": [
+      "decide",
+      "D",
+      "O",
+      2
+    ],
+    "P933": [
+      "exact",
+      "D",
+      "plain",
+      2
+    ],
+    "P105": [
+      "decide",
+      "D",
+      "A",
+      2
+    ],
+    "P740": [
+      "low",
+      "D",
+      "AB",
+      2
+    ],
+    "P672": [
+      "exact",
+      "D",
+      "A",
+      2
+    ],
+    "P654": [
+      "all",
+      "D",
+      "AB",
+      2
+    ],
+    "P266": [
+      "low",
+      "D",
+      "A",
+      2
+    ],
+    "P203": [
+      "exact",
+      "D",
+      "AB",
+      2
+    ],
+    "P936": [
+      "all",
+      "D",
+      "O",
+      2
+    ],
+    "P719": [
+      "accept",
+      "D",
+      "AB",
+      2
+    ],
+    "P647": [
+      "accept",
+      "D",
+      "O",
+      2
+    ],
+    "P600": [
+      "bound",
+      "D",
+      "AB",
+      2
+    ],
+    "P893": [
+      "accept",
+      "D",
+      "plain",
+      2
+    ],
+    "P579": [
+      "exact",
+      "D",
+      "B",
+      2
+    ],
+    "P393": [
+      "decide",
+      "D",
+      "plain",
+      2
+    ],
+    "P973": [
+      "low",
+      "D",
+      "O",
+      2
+    ],
+    "P912": [
+      "all",
+      "D",
+      "A",
+      2
+    ],
+    "P211": [
+      "low",
+      "D",
+      "B",
+      2
+    ],
+    "P948": [
+      "bound",
+      "D",
+      "plain",
+      2
+    ],
+    "P962": [
+      "file45",
+      "G",
+      "A",
+      1
+    ],
+    "P321": [
+      "file45",
+      "G",
+      "O",
+      1
+    ],
+    "P621": [
+      "file44",
+      "G",
+      "plain",
+      1
+    ],
+    "P829": [
+      "file45",
+      "G",
+      "AB",
+      1
+    ],
+    "P691": [
+      "file44",
+      "G",
+      "O",
+      1
+    ],
+    "P146": [
+      "file44",
+      "G",
+      "A",
+      1
+    ],
+    "P340": [
+      "file45",
+      "G",
+      "B",
+      1
+    ],
+    "P432": [
+      "file44",
+      "G",
+      "B",
+      1
+    ],
+    "P902": [
+      "file44",
+      "G",
+      "AB",
+      1
+    ],
+    "P834": [
+      "file45",
+      "G",
+      "plain",
+      1
+    ],
+    "P475": [
+      "file45",
+      "G",
+      "plain",
+      2
+    ],
+    "P232": [
+      "file44",
+      "G",
+      "AB",
+      2
+    ],
+    "P228": [
+      "file44",
+      "G",
+      "B",
+      2
+    ],
+    "P394": [
+      "file45",
+      "G",
+      "B",
+      2
+    ],
+    "P315": [
+      "file44",
+      "G",
+      "A",
+      2
+    ],
+    "P838": [
+      "file44",
+      "G",
+      "O",
+      2
+    ],
+    "P988": [
+      "file45",
+      "G",
+      "AB",
+      2
+    ],
+    "P694": [
+      "file44",
+      "G",
+      "plain",
+      2
+    ],
+    "P323": [
+      "file45",
+      "G",
+      "O",
+      2
+    ],
+    "P189": [
+      "file45",
+      "G",
+      "A",
+      2
+    ],
+    "P867": [
+      "desk",
+      "G",
+      "plain",
+      1
+    ],
+    "P913": [
+      "desk",
+      "G",
+      "A",
+      1
+    ],
+    "P609": [
+      "part",
+      "G",
+      "plain",
+      1
+    ],
+    "P420": [
+      "award",
+      "G",
+      "plain",
+      1
+    ],
+    "P877": [
+      "desk",
+      "G",
+      "O",
+      1
+    ],
+    "P940": [
+      "award",
+      "G",
+      "B",
+      1
+    ],
+    "P260": [
+      "award",
+      "G",
+      "AB",
+      1
+    ],
+    "P160": [
+      "desk",
+      "G",
+      "AB",
+      1
+    ],
+    "P754": [
+      "part",
+      "G",
+      "A",
+      1
+    ],
+    "P790": [
+      "part",
+      "G",
+      "AB",
+      1
+    ],
+    "P372": [
+      "desk",
+      "G",
+      "B",
+      1
+    ],
+    "P156": [
+      "part",
+      "G",
+      "B",
+      1
+    ],
+    "P396": [
+      "award",
+      "G",
+      "O",
+      1
+    ],
+    "P422": [
+      "part",
+      "G",
+      "O",
+      1
+    ],
+    "P282": [
+      "award",
+      "G",
+      "A",
+      1
+    ],
+    "P854": [
+      "award",
+      "G",
+      "A",
+      2
+    ],
+    "P439": [
+      "part",
+      "G",
+      "O",
+      2
+    ],
+    "P556": [
+      "award",
+      "G",
+      "O",
+      2
+    ],
+    "P325": [
+      "part",
+      "G",
+      "B",
+      2
+    ],
+    "P488": [
+      "desk",
+      "G",
+      "B",
+      2
+    ],
+    "P957": [
+      "part",
+      "G",
+      "AB",
+      2
+    ],
+    "P305": [
+      "part",
+      "G",
+      "A",
+      2
+    ],
+    "P369": [
+      "desk",
+      "G",
+      "AB",
+      2
+    ],
+    "P683": [
+      "award",
+      "G",
+      "AB",
+      2
+    ],
+    "P102": [
+      "award",
+      "G",
+      "B",
+      2
+    ],
+    "P206": [
+      "desk",
+      "G",
+      "O",
+      2
+    ],
+    "P741": [
+      "award",
+      "G",
+      "plain",
+      2
+    ],
+    "P240": [
+      "part",
+      "G",
+      "plain",
+      2
+    ],
+    "P870": [
+      "desk",
+      "G",
+      "A",
+      2
+    ],
+    "P357": [
+      "desk",
+      "G",
+      "plain",
+      2
+    ],
+    "P735": [
+      "exact",
+      "G",
+      "plain",
+      1
+    ],
+    "P853": [
+      "all",
+      "G",
+      "O",
+      1
+    ],
+    "P613": [
+      "bound",
+      "G",
+      "AB",
+      1
+    ],
+    "P273": [
+      "all",
+      "G",
+      "plain",
+      1
+    ],
+    "P582": [
+      "low",
+      "G",
+      "O",
+      1
+    ],
+    "P763": [
+      "all",
+      "G",
+      "A",
+      1
+    ],
+    "P509": [
+      "accept",
+      "G",
+      "A",
+      1
+    ],
+    "P364": [
+      "accept",
+      "G",
+      "O",
+      1
+    ],
+    "P585": [
+      "all",
+      "G",
+      "B",
+      1
+    ],
+    "P380": [
+      "exact",
+      "G",
+      "B",
+      1
+    ],
+    "P492": [
+      "low",
+      "G",
+      "plain",
+      1
+    ],
+    "P891": [
+      "decide",
+      "G",
+      "O",
+      1
+    ],
+    "P842": [
+      "accept",
+      "G",
+      "B",
+      1
+    ],
+    "P150": [
+      "exact",
+      "G",
+      "O",
+      1
+    ],
+    "P442": [
+      "accept",
+      "G",
+      "plain",
+      1
+    ],
+    "P690": [
+      "bound",
+      "G",
+      "O",
+      1
+    ],
+    "P345": [
+      "bound",
+      "G",
+      "B",
+      1
+    ],
+    "P458": [
+      "exact",
+      "G",
+      "AB",
+      1
+    ],
+    "P653": [
+      "low",
+      "G",
+      "AB",
+      1
+    ],
+    "P121": [
+      "all",
+      "G",
+      "AB",
+      1
+    ],
+    "P636": [
+      "low",
+      "G",
+      "B",
+      1
+    ],
+    "P885": [
+      "decide",
+      "G",
+      "A",
+      1
+    ],
+    "P317": [
+      "bound",
+      "G",
+      "plain",
+      1
+    ],
+    "P444": [
+      "decide",
+      "G",
+      "AB",
+      1
+    ],
+    "P479": [
+      "decide",
+      "G",
+      "plain",
+      1
+    ],
+    "P888": [
+      "decide",
+      "G",
+      "B",
+      1
+    ],
+    "P359": [
+      "exact",
+      "G",
+      "A",
+      1
+    ],
+    "P733": [
+      "bound",
+      "G",
+      "A",
+      1
+    ],
+    "P219": [
+      "low",
+      "G",
+      "A",
+      1
+    ],
+    "P245": [
+      "accept",
+      "G",
+      "AB",
+      1
+    ],
+    "P120": [
+      "accept",
+      "G",
+      "AB",
+      2
+    ],
+    "P558": [
+      "low",
+      "G",
+      "A",
+      2
+    ],
+    "P540": [
+      "bound",
+      "G",
+      "A",
+      2
+    ],
+    "P103": [
+      "exact",
+      "G",
+      "A",
+      2
+    ],
+    "P193": [
+      "decide",
+      "G",
+      "B",
+      2
+    ],
+    "P374": [
+      "decide",
+      "G",
+      "plain",
+      2
+    ],
+    "P773": [
+      "decide",
+      "G",
+      "AB",
+      2
+    ],
+    "P172": [
+      "bound",
+      "G",
+      "plain",
+      2
+    ],
+    "P109": [
+      "decide",
+      "G",
+      "A",
+      2
+    ],
+    "P234": [
+      "low",
+      "G",
+      "B",
+      2
+    ],
+    "P681": [
+      "all",
+      "G",
+      "AB",
+      2
+    ],
+    "P482": [
+      "low",
+      "G",
+      "AB",
+      2
+    ],
+    "P931": [
+      "exact",
+      "G",
+      "AB",
+      2
+    ],
+    "P664": [
+      "bound",
+      "G",
+      "B",
+      2
+    ],
+    "P204": [
+      "bound",
+      "G",
+      "O",
+      2
+    ],
+    "P676": [
+      "accept",
+      "G",
+      "plain",
+      2
+    ],
+    "P390": [
+      "exact",
+      "G",
+      "O",
+      2
+    ],
+    "P566": [
+      "accept",
+      "G",
+      "B",
+      2
+    ],
+    "P599": [
+      "decide",
+      "G",
+      "O",
+      2
+    ],
+    "P400": [
+      "low",
+      "G",
+      "plain",
+      2
+    ],
+    "P500": [
+      "exact",
+      "G",
+      "B",
+      2
+    ],
+    "P786": [
+      "all",
+      "G",
+      "B",
+      2
+    ],
+    "P256": [
+      "accept",
+      "G",
+      "O",
+      2
+    ],
+    "P466": [
+      "accept",
+      "G",
+      "A",
+      2
+    ],
+    "P437": [
+      "all",
+      "G",
+      "A",
+      2
+    ],
+    "P964": [
+      "low",
+      "G",
+      "O",
+      2
+    ],
+    "P559": [
+      "all",
+      "G",
+      "plain",
+      2
+    ],
+    "P218": [
+      "bound",
+      "G",
+      "AB",
+      2
+    ],
+    "P772": [
+      "all",
+      "G",
+      "O",
+      2
+    ],
+    "P214": [
+      "exact",
+      "G",
+      "plain",
+      2
+    ]
+  },
+  "catalog": "d4c3d27a167c8814a18b122233603ad8184408b3c3ef2d7f9ebe5907078520d8",
+  "utc": "2026-12-20T03:45:15.177Z"
+}
