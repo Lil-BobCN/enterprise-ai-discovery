@@ -1,0 +1,71 @@
+{
+  "business": "我开洗衣店的。昨天四单取衣，前台按承诺时刻核过，三单取衣通知晚到，一单按时。四位客人都是晚上才来拿。我只想知道通知迟了几单？",
+  "events": [
+    {
+      "type": "agent_message",
+      "text": "3 单。",
+      "phase": "final_answer"
+    }
+  ],
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200
+    }
+  ],
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T13:15:04.546Z",
+    "end": "2026-12-20T13:15:08.014Z",
+    "duration_ms": 3468,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "cc9d90669564690d5180f6f1a31b4f664a594814e5889298a89398cd1835e5e9",
+    "input_bytes": 186,
+    "thread_hash": "a356ddbfb8384989e25efd2b8f45cea587fbd563181e64945575f6d025100a0a",
+    "raw_sha256": "99445f2bc002eeebeaf1d3aaf387c9fca308cf6c917aaf524204ca0668bd5342",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "3 单。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6343,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 117,
+        "reasoning_output_tokens": 112
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "cc9d90669564690d5180f6f1a31b4f664a594814e5889298a89398cd1835e5e9"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}
