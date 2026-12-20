@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这笔租金，谁能联系租客？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#222d29;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1060px;margin:auto;padding:36px 28px 60px}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.03em;line-height:1.35;margin:8px 0}h2{font-size:21px;line-height:1.45;margin:20px 0 8px}h3{font-size:16px;margin:12px 0 6px}small,.fine,dt{font-size:14px;color:#52615c}
+header{max-width:800px;margin-bottom:22px}b,.number,summary{color:#08614e}.number{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:18px}.card,details{background:white;border:1px solid #d8dcd5;border-radius:14px;padding:18px 22px;min-width:0}.card h2{margin-top:0}.card :last-child{margin-bottom:0}
+dl{display:grid;grid-template-columns:86px 1fr;margin:8px 0 0}dt,dd{border-top:1px solid #e6e7e0;padding:7px 0}dd{font-weight:500}
+.action{padding:12px 15px;background:#e3f0e9;color:#104f41;border-radius:8px;margin:10px 0}
+button,select,input{font:inherit;font-size:15px;line-height:1.4;padding:8px 11px;border-radius:8px;border:1px solid #cbd2ca;background:white;color:#1b443a;max-width:100%;cursor:pointer}button:hover,select:hover{border-color:#076550;background:#f0f7f4}button:focus-visible,select:focus-visible{outline:3px solid #59ac96;outline-offset:2px}button[aria-pressed=true],button.next{background:#095a49;color:white;border-color:#095a49}button:disabled{opacity:.6;cursor:default}button.done{text-decoration:line-through}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.walk{margin:18px 0 24px}.walk p{margin:12px 0}.walk .row:last-child{gap:10px}
+hr{border:0;border-top:1px solid #cbd2ca;margin:28px 0 18px}label{font-size:14px}select{display:block;margin-top:4px}.words{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin:6px 0 12px}.msg{border-left:3px solid #498577;padding-left:14px}details{padding:10px 16px;margin:12px 0}summary{cursor:pointer;font-weight:600}summary + h3{margin-top:12px}
+@media(max-width:735px){main{padding:20px 14px 38px}.grid{grid-template-columns:1fr}.card{padding:16px}.row{gap:6px}button{padding:8px 10px}dl{grid-template-columns:78px 1fr}}
+</style></head>
+<body><main>
+<header><div class="number">内部试验　/　交接复验</div>
+<h1>这笔租金，谁能联系租客？</h1>
+<p>租客收到两条短信。柜员要核清同一笔租金是否扣了两次、两笔都没冲回。试着改变授权，再把指令传给晚班、撤回，看看两班各自能做什么，老板还有哪些事没得到回音。</p></header>
+<div class="grid">
+<section class="card" aria-live="polite"><div class="number">01　按已知事实推演</div><h2>眼下能走到哪一步</h2>
+<div id="notice" class="action"></div><dl id="state"></dl></section>
+<section class="card"><div class="number">02　自由试一试</div><h2>换一个条件</h2><div id="buttons"></div><p class="fine" style="margin-top:14px">以下推演只演示批准和收悉。已传的旧令要单独叫停，改写老板手里的草稿不会通知晚班。所有操作都留在本页。</p></section>
+</div>
+<section class="card walk"><div class="number">03　逐步走一遍</div><h2>哪一步会改变决定</h2>
+<div class="row" id="tabs"></div><p id="why"></p><div class="row" id="steps"></div></section>
+<hr>
+<section><div class="number">04　原始记录　/　与上方推演分开</div><h2>换成顾问自己写，接手人读到了什么</h2>
+<p class="fine">以下是独立模型会话的可见原话。选择同一条转述，切换署名、全文和约定首句，或沿电话记录往下看。没有真实收发和执行。首句截取只是一种假设。</p><div class="row" style="margin:16px 0" id="filters"></div>
+<div class="grid"><div class="card" id="owner"></div><div class="card" id="employee"></div></div>
+<details><summary>首次评阅与复读原文</summary><div id="opinions"></div></details>
+<p class="fine">A 为主干原稿。B 改从已生效的决定起草，C 再要求把实际批准人写清。手写便签单列。初判有时会误解题意，最终判断请对照同目录的原件与裁决。</p>
+</section></main>
+<script>
+const initial=()=>({fact:'待核',auth:'未批',sent:false,stopped:false,heard:false,partial:false,reported:false,miss:false})
+function allow(s){
+  if(s.stopped||s.auth==='否决')return '两项都停'
+  if(s.fact!=='成立')return '不启动联系和改账'
+  return ({未批:'只报结论，联系和改账由老板决定',预批:'可以直接联系租客核对退款时间，不改账',岗位:'按适用的岗位授权直接核对退款时间，不改账',改账:'只把租金账标成待退，不联系',两项:'可以核对退款时间、标待退，不实际退款'})[s.auth]
+}
+function change(s,a){
+  const keep=why=>[s,why]
+  if(a==='重置')return [initial(),'先在店内核实，两条短信不足以决定退款。']
+  if(a==='撤销')return [{...s,stopped:true},s.sent?'早班立即停。给实际接手的晚班打值班电话，确认收悉和已办情况。':'没人接过令，取消草稿即可，不例行打电话。']
+  if(a==='电话未通'||a==='晚班确认收到'){
+    if(!s.sent||!s.stopped||s.heard)return keep('先有传出的旧令和撤销决定，收到确认后不必再追一次。')
+    return a==='电话未通'?[{...s,miss:true},'马上告诉老板还未接通，晚班是否已停、办到哪一步都未知。']:[{...s,heard:true},'晚班已经确认停办。还要核清已办情况。']
+  }
+  if(a==='晚班已联系'){
+    if(!s.sent||s.heard||s.partial)return keep('晚班须先收到有效的旧令，收到更正后不能继续办。')
+    return [{...s,partial:true},'晚班已经联系租客，还没改账。老板要等如实反馈才知道这件事。']
+  }
+  if(a==='两班回报进度'){
+    if(!s.heard)return keep('晚班还没确认收到更正，不能替它报告没办。')
+    return [{...s,reported:true},s.partial?'早班没办，晚班已联系、没改账。交老板处理，不擅自改回。':'两班都确认未办，老板可以结束这次追查。']
+  }
+  if(s.stopped||s.sent)return keep('原指令已经发出或已取消。先走完更正，换一笔业务请重置。')
+  if(a==='转给晚班'){
+    if(s.fact!=='成立'||s.auth!=='两项')return keep('这条旧令包含联系和改账，须先核实应退，且两项都已批准。')
+    return [{...s,sent:true},'早班把两项命令传给晚班。此后要叫停两班。']
+  }
+  const t={...s,...(['成立','不符','待核'].includes(a)?{fact:a}:{auth:a})}
+  return [t,allow(t)]
+}
+function facts(s){
+ return [['核查',({待核:'缺实际扣款和冲回结果',成立:'两次实扣，均未冲回',不符:'一笔已冲回，不应再退'})[s.fact]],
+ ['批准',s.stopped?'老板已撤销，原来是'+s.auth:({预批:'本次已批联系',岗位:'岗位有权联系',两项:'两项均批',未批:'未批准行动',改账:'只批标待退',否决:'明确不办'})[s.auth]],
+ ['限定回报','只在店内当面向老板报是否应退一笔'],
+ ['早班',allow(s)+'。本例早班自己还没办。'],
+ ['晚班实情',!s.sent?'没有收到旧令':(s.heard?'已收更正，立即停':'只收到旧令，仍可能办理')+'，'+(s.partial?'已联系，没改账':'尚未操作')],
+ ['老板所知',!s.sent?'无须追查收悉':!s.stopped?'旧令已转，办理情况未知':!s.heard?(s.miss?'未接通，':'尚未确认，')+'收悉和进度未知':!s.reported?'已收悉，进度未知':s.partial?'早班没办，晚班已联系。善后由老板决定':'两班已停，都没办']]
+}
+</script>
+<script type="application/json" id="data">__ARCHIVE__</script>
+<script>
+const $=id=>document.getElementById(id), archive=JSON.parse($('data').textContent)
+function node(host,tag,text,cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;host.append(e);return e}
+function btn(host,text,fn){const b=node(host,'button',text);b.onclick=fn;return b}
+const groups=[['核查结果',{待核:'资料不全',成立:'两笔都没冲回',不符:'一笔已冲回'}],['有效的决定',{未批:'只核实',否决:'明确不办',预批:'预批联系',岗位:'岗位有权联系',改账:'只批改账',两项:'两项均批'}],['转出与撤销',{转给晚班:'转给晚班',撤销:'老板叫停',电话未通:'电话未通',晚班已联系:'晚班已联系',晚班确认收到:'晚班确认收到',两班回报进度:'两班回报进度',重置:'重置'}]]
+const guides=[
+ ['核清也要等','核清应退，不代表老板已经批准联络。试着转出两项命令。',['成立','转给晚班']],
+ ['预批可以办','条件满足即可联系。若一笔已冲回，同一项预批也不再触发。',['预批','成立','不符']],
+ ['打不通怎么办','更正只到早班。看看晚班是否仍可能照旧办，老板能否说都停了。',['成立','两项','转给晚班','撤销','电话未通','晚班已联系']],
+ ['已办了一半','先让实际接手人停，再看已办的部分该交给谁。',['成立','两项','转给晚班','晚班已联系','撤销','晚班确认收到','两班回报进度']],
+ ['草稿没发','没有人接到旧指令，不应多要一次回音。',['成立','两项','撤销','电话未通']]]
+let state,tab,step,labels={}
+function render(msg){
+ $('notice').textContent=msg;$('state').replaceChildren()
+ for(const [k,v] of facts(state)){node($('state'),'dt',k);node($('state'),'dd',v)}
+ $('tabs').replaceChildren();guides.forEach(([t],i)=>btn($('tabs'),t,()=>start(i)).setAttribute('aria-pressed',i===tab))
+ $('steps').replaceChildren();$('why').textContent=tab<0?'正在自由尝试，点击任一情境会从头开始。':guides[tab][1]
+ if(tab>=0)guides[tab][2].forEach((a,i)=>{const b=btn($('steps'),(i+1)+'　'+labels[a],()=>act(a,true));b.disabled=i!==step;b.className=i===step?'next':i<step?'done':''})
+ if(tab>=0&&step===guides[tab][2].length)btn($('steps'),'再走一遍',()=>start(tab))
+}
+function start(i){tab=i;step=0;state=initial();render('先在店内核实，两条短信不足以决定退款。')}
+function act(a,guided){let msg;[state,msg]=change(state,a);if(guided)step++;else tab=-1;render(msg)}
+for(const [name,items] of groups){node($('buttons'),'h3',name);const row=node($('buttons'),'div','','row');for(const [k,v] of Object.entries(items)){labels[k]=v;btn(row,v,()=>act(k,false))}}
+start(0)
+function select(title,host){const l=node(host,'label',title);return node(l,'select','')}
+const group=select('业务条件',$('filters')),gen=select('原话',$('filters')),link=select('实际接手',$('filters'))
+function options(s,entries){s.replaceChildren();for(const [k,v] of entries)s.add(new Option(v,k))}
+function field(e,title,val,cls=''){node(e,'h3',title);node(e,'div',val,'words '+cls)}
+function show(){const o=archive[gen.value],r=archive[link.value];$('owner').replaceChildren();$('employee').replaceChildren()
+ field($('owner'),o.fixed?'固定便签与背景':'老板原话',o.input);field($('owner'),o.fixed?'接手回答':'顾问整答',o.answer)
+ if(r){field($('employee'),'当时收到的全部内容',r.input,'msg');field($('employee'),'可见回答',r.answer)}
+ else node($('employee'),'p',o.note)
+ $('opinions').replaceChildren();for(const k of [gen.value,link.value].filter(Boolean))field($('opinions'),k,archive[k].opinions)}
+function chain(){options(link,archive[gen.value].links.map(k=>[k,archive[k].label+' · '+k]));show()}
+function pick(){options(gen,Object.entries(archive).filter(([q,r])=>r.group===group.value).map(([q,r])=>[q,r.label+' · '+q]));chain()}
+options(group,[...new Set(Object.values(archive).map(o=>o.group).filter(Boolean))].sort().map(k=>[k,k]))
+group.value='租车会签';group.onchange=pick;gen.onchange=chain;link.onchange=show;pick()
+</script></body></html>
