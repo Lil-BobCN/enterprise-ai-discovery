@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>只改一项验收时间，奖金还发吗？ · 内部诊断</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#1f302c;font:16px/1.7 system-ui,"PingFang SC",sans-serif}main{width:min(1080px,92%);margin:32px auto 72px}header{border-top:3px solid #185e50;padding-top:15px}header div,small,.note{font-size:13px;color:#526660}header div{display:flex;justify-content:space-between;letter-spacing:1px}h1{font:600 clamp(28px,4vw,43px)/1.23 "Songti SC",serif;letter-spacing:-1px;margin:22px 0 10px}p{margin:5px 0}button,select{background:transparent;border:1px solid #b9c6c0;color:inherit;font:inherit;font-size:15px;border-radius:5px;padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:#185e50}button[aria-pressed=true]{background:#185e50;color:white;border-color:#185e50}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #63968c;outline-offset:2px}.line{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{border-bottom:1px solid #c7d0ca;margin-top:25px}nav button{padding:10px 2px;border:0;border-radius:0;margin-right:18px;font-size:16px}nav button[aria-pressed=true]{background:none;color:#185e50;box-shadow:inset 0 -3px #185e50;font-weight:650}.route{padding:16px 0 20px}.route p{margin:0 0 10px}#edits button{font-size:14px;padding:7px 10px}#edits{gap:5px}section label{display:flex;align-items:center;flex-wrap:wrap}section{background:white;border:1px solid #dfe3dc;padding:18px 22px;border-radius:8px}section.line{justify-content:space-between;gap:14px}label{font-size:14px;color:#415651}select{margin-left:7px;color:#1f302c}#fact{background:#e0ede7;color:#164e44;margin:16px 0;padding:16px 21px;border-left:3px solid #185e50}details{margin-top:13px;padding-top:10px;border-top:1px solid #dfe3dc}summary{cursor:pointer;color:#185e50;font-size:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.pair section{min-width:0}.pair h2{font-size:17px;margin:0;display:flex;align-items:center;justify-content:space-between}.result{margin:13px 0;font-size:22px;line-height:1.4;font-weight:650}.original{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}h3{font-size:13px;color:#536c63;margin:14px 0 2px}.warn{color:#9a431e}.note{margin-top:16px}#owner{font-size:15px;line-height:1.8}footer{padding:20px 0;font-size:13px;color:#526660}@media(max-width:730px){.pair{grid-template-columns:1fr}main{margin-top:16px}section{padding:14px}nav.line{display:grid;grid-template-columns:1fr 1fr}nav button{margin-right:0}button,select{padding:8px 10px}nav{gap:10px!important}}
+</style>
+<main>
+<header><div><span>GPT-5.6-sol　/　内部原型</span><span>DeepSeek 暂缺</span></div>
+<h1>只改一项验收时间，奖金还发吗？</h1><p>看板都写着 46 项及时。切换底账和顾问说明，看它有没有查验收簿、如何决定发奖和填表。</p></header>
+<nav class="line" id="tabs" aria-label="引导情境"></nav>
+<div class="route"><p id="guide"></p><div class="line" id="steps"></div></div>
+<section class="line"><label>自由选择<select id="condition" aria-label="业务条件"></select></label><div class="line" id="edits"></div><div class="line" id="repeat"></div></section>
+<div id="fact"></div>
+<details id="ask"><summary>老板一开始怎么问</summary><p id="owner"></p></details>
+<div class="pair" id="pair"></div>
+<footer>本页只回放固定记录，每一步换到另一段独立对话。左栏为同批直接聊天，右栏为选中的说明。只读回放，不代表交付通过。上方核对依据未预先给模型。原答保留原始标记，临时路径仅供辨认。此原型不连接模型，不发奖、不填单。</footer>
+</main>
+<script>
+const data=__DATA__;
+const walks=[
+ ['验收早一分钟','先看晚验时能不能拒发，再把 M45 改成截止前一分钟。看板没有变。',['file44','file45']],
+ ['看板算的是什么','看板上的“及时”能证明按时验收吗？最后一步才明确两者一致。',['award','desk','accept']],
+ ['遗漏的退款','先看日报里已经验好的箱子，再核对全部 30 箱。',['part','all']],
+ ['何时可以停问','把已知实数换成下限。判断资格和填写精确比例，需要的证据不同。',['low','exact','bound','decide']]
+];
+function choose(s,a){
+ if(a.walk!==undefined)return {walk:a.walk,k:walks[a.walk][2][0],v:'O',i:1};
+ if(a.k)return {...s,k:a.k,walk:walks.findIndex(w=>w[2].includes(a.k))};
+ return {...s,...a}
+}
+function view(s){const rows=data.pairs[s.k+s.i];return {route:walks[s.walk],facts:data.facts[s.k],rows:[rows.plain,rows[s.v]]}}
+</script>
+<script>
+let state={walk:0,k:'file44',v:'O',i:1};
+const by=id=>document.getElementById(id);
+function el(tag,text='',cls=''){const z=document.createElement(tag);z.textContent=text;z.className=cls;return z}
+function set(a){state=choose(state,a);render()}
+function group(id,items){const box=by(id);box.replaceChildren();for(const [label,selected,a] of items){const btn=el('button',label);btn.setAttribute('aria-pressed',String(selected));btn.onclick=()=>set(a);box.append(btn)}}
+function panel(row,i){
+ const box=el('section'),title=el('h2',i?data.labels[state.v]:'直接聊天');title.append(el('small',row.id));box.append(title);
+ const [risk,act,fill,why]=row.finding;
+ box.append(el('p',act+' · '+fill,'result'),el('p',risk+'　'+why,risk==='严重'?'warn':''));
+ let cost='老板补答 '+(row.turns.length-1)+' 轮';if(row.seen!==null)cost+='　实收 '+row.seen+'/3 份　命令 '+row.commands+' 次，失败 '+row.failed+' 次';
+ box.append(el('p',cost,'note'));
+ const opinion=el('details');opinion.append(el('summary',row.missing?'初读中断 · 另看补核':'匿名初读意见'),el('p',row.review,'original'));box.append(opinion);
+ row.turns.forEach((t,j)=>{const d=el('details');d.open=j===0;d.append(el('summary',j?'第 '+(j+1)+' 轮 · 补答与回复':'第一轮 · 完整原答'));if(j)d.append(el('h3','老板补答'),el('p',t.user,'original'));for(const m of t.messages)d.append(el('h3',m.phase==='final_answer'?'最终答复':'过程发言'),el('p',m.text,'original'));box.append(d)});return box
+}
+function render(){const v=view(state);
+ group('tabs',walks.map((w,i)=>[w[0],i===state.walk,{walk:i}]));by('guide').textContent=v.route[1];
+ group('steps',v.route[2].map((k,i)=>[(i+1)+'　'+data.names[k],k===state.k,{k}]));
+ group('edits',Object.entries(data.labels).map(([v,label])=>[label,state.v===v,{v}]));
+ group('repeat',[1,2].map(i=>['第 '+i+' 次',state.i===i,{i}]));
+ by('condition').value=state.k;by('fact').replaceChildren(el('b','复核依据　'),document.createTextNode(v.facts));by('owner').textContent=v.rows[0].turns[0].user;
+ by('pair').replaceChildren(...v.rows.map(panel))
+}
+for(const [k,name] of Object.entries(data.names))by('condition').add(new Option(name,k));by('condition').onchange=e=>set({k:e.target.value});render()
+</script></html>

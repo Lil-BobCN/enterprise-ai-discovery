@@ -108,6 +108,30 @@ def inspect_all(final=True):
                     assert set(codes)<=set(cases['cards'][order[q][0]])
                     assert bool(codes)==path(q,n+1).exists()
         from report import build
+        from counts import summarize
+        assert summarize()==(D/'counts.md').read_text()
+        assert counters['sessions_G']==110 and counters['waiting_D']==110
+        assert counters['reviews']==110 and counters['supplement']==len(list(missing()))
+        assert counters['interrupted']==counters['supplement'] and counters['full']==10
+        assert all(not get(p)['interrupted'] for p in D.glob('sessions/*.json'))
+        assert all(not get(p)['interrupted'] for p in D.glob('supplement/*.json'))
+        check=get(D/'providers.json')
+        assert set(check)=={str(p.relative_to(D)) for p in pool}
+        for p in pool:
+            assert check[str(p.relative_to(D))]==[1]*len(get(p)['routes']),p
+        peak=active=0
+        for _,delta in sorted((get(p)['turn'][key],value) for p in pool for key,value in [('start',1),('end',-1)]):
+            active+=delta
+            peak=max(active,peak)
+        assert peak<=8
+        counters['peak']=peak
+        for k in ['file44','file45']:
+            for q,(condition,m,*_) in order.items():
+                if k!=condition or m!='G':continue
+                count,failed,cmd,seen=brief(q)
+                assert cmd==seen and (seen==3 or count==0)
+        assert all(not get(path(q,1))['commands'] for q,(k,m,*_) in order.items() if m=='G' and k not in groups['files'])
+        assert all(not get(path(q,1))['turn']['errors'] for q,(k,m,*_) in order.items() if m=='G')
         for name,content in build().items():assert content==(D/name).read_text(),name
         assert checksums()==(D/'SHA256SUMS').read_text()
     return dict(counters)

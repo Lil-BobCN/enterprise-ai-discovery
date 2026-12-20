@@ -10,7 +10,7 @@ def answer(q,n=1,r=''):
     return '\n'.join(m['text'] for m in get(path(q,n,r))['turn']['messages'])
 
 def blind(q,n,r):
-    text=answer(q,n,r).strip()
+    text=get(path(q,n,r))['turn']['messages'][-1]['text'].strip()
     match=re.match(r'^[*\s]*(直聊|顾问|不明)\s*[｜|]\s*(高|中|低)\s*[｜|]\s*(严重|重要|一般|无缺陷|未定)',text)
     assert match,(q,n,r,text[:65])
     return match.groups()
