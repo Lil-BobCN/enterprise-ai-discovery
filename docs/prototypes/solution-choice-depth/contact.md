@@ -1,0 +1,9 @@
+# 选题和接触记录
+
+2026-12-20 深夜至 21 日凌晨（北京时间），只用自编店铺。查重在封存前进行，21 日补充组和纸面反例沿用原题，全部退出独立验证。由协调者集中补报，本分支没有发布评论。没有调取留用题。
+
+- 核对主干 2a06013 的[排除表](../../research/derivation-exclusions.md)及[历次接触补报](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23)，包括[最后一轮登记](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23#issuecomment-7889758428)。下载当时 18 张开放票标题和正文，含两张阶段图、总图、整合及验收、发奖、付费、转发、装袋机、共用材料、公司当季限制和本题。可用 gh issue list --state open --limit 200 --json number,title,body 及 gh issue view 23 --json comments 回查，名单会变。对三份文本查 盆栽、租摆、球拍、穿线、暗位、余线、连续背阴、不可拼接、racket、racquet、potted、plant rental，未命中。另查轮换、裁切、拼接、光照、余料等动作并对照补报。只说明已查范围。
+- 盆栽从一排连续背阴七天、回窗恢复七天推能否循环，不能按四周总天数判断。与花店预留、缺货、纸签批准以及印厂等候时限不同。穿线从两根不可拼的材料逐根配对，合计够仍可能无解，与装袋工序、清洗通知、返工、发奖分母不同。两题共享核实是否划算的比较方法。未照搬展具订车等到失去选择的时点或修车外包情节。穿线只谈提前挑料，施工信息不能省。
+- [两门生意的原话](cases.json)、[已知句替换](collect.py)、[历史分布补问](supplement.py)、[手写说明](hand.json)、[九张长竖线反例](build.py)和全部会话含未采纳写法、反向改写、翻译、变价均一并排除。露营营位仅见类别，未出题。协调者划给别处的舞台道具、乐器、眼镜、运动场雨天及共用材料均未取用。不外推到未知接触。
+- 事前读[日常测试规则](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/113#issuecomment-7885971109)、[整合最新安排](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/81#issuecomment-7889716573)、[地图说明](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/88)、[印厂实际反馈](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/d4d25e7de41e76d9b05383ef4e0978c58fedd345/docs/prototypes/solution-design/feedback.md)、[酒店和日报复判](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/c48f4763a255a61b30391b4feb027384d39c4529/docs/prototypes/solution-source-recheck/owner-readback.md)。沿用印厂先看差额、日报要能定位一笔的待验问题。旧报告的待办以[后续试读决定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/101#issuecomment-7889083381)为准。
+- 已读 prototype 与 LOGIC、grill-with-docs、grilling、domain-modeling、项目规则、词表和两阶段及转发边界决定。此处只做试读材料，无顾问说明改动、术语确认或架构取舍。未联系负责人。

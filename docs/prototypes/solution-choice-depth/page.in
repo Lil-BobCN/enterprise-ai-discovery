@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>两家小店 · 离线试读</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#202f29;margin:0;font:17px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:740px;margin:auto;padding:24px 18px 80px}header,small,summary{color:#326754;font-size:15px}h1{font-size:1.65em;line-height:1.3;margin:.4em 0}h2{font-size:1.05em;margin:1.2em 0 .25em}
+article,section{white-space:pre-wrap}article{background:white;padding:18px;border-left:4px solid #477a61}
+textarea,button,select{font:inherit;border-radius:6px;border:1px solid #749383;padding:9px;max-width:100%;color:inherit;background:white}
+textarea{width:100%;display:block;margin:10px 0}button,summary,select{cursor:pointer}button{margin:4px 6px 4px 0}button.primary{color:white;background:#205740}details{margin:16px 0}hr{border:0;border-top:1px solid #cdd9cf;margin:22px 0}
+</style>
+<main><header>两家小店　 /　离线试读原型</header><h1>换你来开店，怎么选？</h1>
+<small>先读两家店，分别记下打算。之后可以停下，也可以继续看情况变化。只在本页暂存，刷新前请下载。若以前读过，请在记录里注明。</small>
+<div id="view"></div><button id="save">下载我的记录</button><details><summary>查看已留下的记录</summary><section id="history"></section></details><div id="more"></div></main>
+<script>
+const [pages,archive]=DATA_HERE;
+function advance(s,note){
+ if(!note.trim()||s.i>=pages.length)return s
+ const [shop,label]=pages[s.i]
+ return {i:s.i+1,notes:[...s.notes,{shop,label,note}]}
+}
+function record(s){return s.notes.map(({shop,label,note},i)=>[i+1,shop,label,i<2?'此前是否见过以本人注明为准':'已看过',note].join('　')).join('\n\n')}
+</script><script>
+const $=s=>document.getElementById(s)
+let state={i:0,notes:[]}
+function put(parent,tag,content){let e=document.createElement(tag);e.textContent=content;parent.append(e);return e}
+function button(parent,text,fn){let b=put(parent,'button',text);b.onclick=fn;return b}
+function render(){
+ let v=$('view'),i=state.i; $('more').replaceChildren();v.replaceChildren();$('history').textContent=record(state);scrollTo(0,0)
+ if(i===pages.length){put(v,'h2','已记下两家店的选择。可以下载记录，或翻看全部对话。');browse();return}
+ let [n,label,facts,answer,q]=pages[i]
+ put(v,'h2',n+'店　·　'+(i<2?'第 '+(i+1)+' 家 / 共 2 家':'已看过　·　'+label))
+ put(v,'section',facts)
+ put(v,'h2',label==='手写说明'?'手写对照': ['接着商量','换个条件','已经拿到记录','若记录相反','手写反例'].includes(label)?'老板补充':'顾问答复')
+ put(v,'article',answer)
+ let l=put(v,'h2',q),a=put(v,'textarea','');a.rows=3;a.setAttribute('aria-label',q)
+ let b=button(v,i===0?'记下，去下一家':i===1?'记下，继续回看':'记下，接着看',()=>{if(!a.value.trim()){a.focus();return}state=advance(state,a.value);render()});b.className='primary'
+ if(i>=2)put(v,'small','第 '+(i-1)+' / '+(pages.length-2)+' 步　·　不确定也可照写')
+ if(i>=2)button($('more'),'提前翻阅全部材料（会看到后续内容）',()=>{state={...state,notes:[...state.notes,{shop:'两店',label:'提前翻阅，后续均为提示后记录',note:'已打开目录'}]};browse()})
+ if(i===2)put(v,'p','两家店的首次记录已经保留。可先下载，或继续。')
+}
+function browse(){
+ const m=$('more');m.replaceChildren();put(m,'hr','');put(m,'h2','自由翻阅 · 均为重读')
+ const slot=document.createElement('div')
+ for(let n of ['盆栽','穿线']){
+ const d=put(m,'details','');put(d,'summary',n+'店')
+ for(let [j,t] of ['第一场','换张记录','换个查价','手里已有记录','历史分布甲','历史分布乙'].entries())button(d,t,()=>{slot.replaceChildren();put(slot,'h2',n+'店 · '+t);for(let [x,y] of archive[n+[1,2,3,4,5,8][j]]){put(slot,'section',x);put(slot,'article',y)}slot.scrollIntoView()})
+ for(let [i,p] of pages.entries())if(p[0]===n&&i>=4)button(d,(i+1)+' '+p[1],()=>{slot.replaceChildren();put(slot,'section',p[2]);put(slot,'article',p[3]);slot.scrollIntoView()})
+ }m.append(slot)
+}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='两家小店记录.txt';a.href=URL.createObjectURL(new Blob([record(state),$('view').querySelector('textarea')?.value?'\n\n本页未提交草稿　'+$('view').querySelector('textarea').value:''],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+render()
+</script></html>
