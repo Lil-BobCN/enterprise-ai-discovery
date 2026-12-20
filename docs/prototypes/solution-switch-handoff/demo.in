@@ -80,13 +80,16 @@ function render(){
  el('guide').replaceChildren(node('p',index<0?'正在自由推演。重新开始可以回到这笔业务的起点。':desc));
  steps.forEach(([t,k,v],i)=>{const b=button((i<index?'✓ ':i+1+' · ')+t,()=>{state=logic.step(state,k,v);index++;render()});b.disabled=i!==index;if(!b.disabled)b.className='go';el('guide').append(b,' ')});
  el('guide').append(button('重新开始',()=>reset(tour)));
+ if(index>0||index===-1)el('guide').append(node('div',verdict,'verdict'));
 }
 el('ask').textContent=data.ask;
 for(const [k,c] of Object.entries(data.cases))el('which').add(new Option(c.label,k));
 function selectCase(){const c=data.cases[el('which').value];el('turn').replaceChildren(...c.prompts.map((_,i)=>new Option('第 '+(i+1)+' 轮',i)));draw()}
 function draw(){
  const c=data.cases[el('which').value],i=Number(el('turn').value),reveal=el('show').checked;
- el('prompt').replaceChildren(node('h3','老板当时说了什么'),node('div',c.prompts.slice(0,i+1).join('\n\n'),'copy'));
+ const normal=c.prompts.slice(0,i+1).join('\n\n');
+ const replaying=el('which').value==='花放';
+ el('prompt').replaceChildren(node('h3',replaying?'同一场对话，改成一条消息':'老板当时说了什么'),node('div',replaying?'每份答卷用了对应场次前三轮的实际问答。展开各自前文可读完整输入。本次只把等待上限改回 22 分钟。':normal,'copy'));
  ['left','right'].forEach((side,j)=>{
    const target=el(side),old=target.querySelector('select')?.value;
    const select=node('select','');select.setAttribute('aria-label',j?'右侧答卷':'左侧答卷');

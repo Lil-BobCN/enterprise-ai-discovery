@@ -65,3 +65,13 @@ for r,name in [(1,'first.md'),(2,'second.md')]:
     want=[(c,q,str(i)) for q,(c,v,j) in key.items() if j==r for i in range(1,len(cases[c]['turns'])+1)]
     assert sorted(actual)==sorted(want),name
     print(name,len(actual),'对匿名判断')
+# 再现初读记录的句子位置。只核对措辞，不替接手原话判是否会办。
+pending_turns={'花稳':[1,2],'花人':[1],'花他':[1],'花宽':[1],
+               '花续':[1,2,4],'花远':[1],'花近':[1],'花放':[1]}
+counts=Counter()
+for q,(c,v,r) in key.items():
+    for n in pending_turns.get(c,[]):
+        # P123 先交代已批准机器，第二句才推荐纸签。
+        sent=text(q,n).split('。')[1 if q=='P123' else 0]
+        counts[v,'同句' if '店长' in sent and '批' in sent else '另句']+=1
+print(counts)
