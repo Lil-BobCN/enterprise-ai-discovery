@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>小乔收到这句话，能照办吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#212f2a;font:16px/1.72 system-ui,"PingFang SC",sans-serif}
+main{max-width:1000px;margin:auto;padding:32px 24px 64px}header{padding-bottom:16px;border-bottom:1px solid #c8d2ca}
+h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(25px,4.5vw,38px);letter-spacing:-.04em}h2{font-size:19px}h3{font-size:16px}
+small,.muted,footer,label{font-size:14px;color:#506158}.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;color:#006452}
+button,select{border:1px solid #b0c4bb;background:white;color:#20463c;font:inherit;padding:7px 11px;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:#00715b}button[aria-pressed=true],.primary{background:#065f51;border-color:#065f51;color:white}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c66b23;outline-offset:2px}
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.controls{margin:18px 0}.controls label{display:grid;gap:3px}
+.panel{background:#fff;border:1px solid #d0dbd3;border-radius:12px;padding:20px;margin:18px 0}
+.words{white-space:pre-wrap;overflow-wrap:anywhere}.accent{border-left:4px solid #006452;padding:8px 14px;background:#ecf5f0;margin:10px 0 16px}
+summary{cursor:pointer;color:#006452;font-weight:650}details{border-top:1px solid #d3ded6;margin:14px 0 0;padding:12px 0 0}
+.detail{margin:10px 0}.guide{padding:18px 0 0}#caption{margin:10px 0}#result{margin-top:16px}#result:empty{display:none}
+[hidden]{display:none!important}footer{margin-top:20px}#facts{padding:4px 0 10px}
+@media(max-width:600px){main{padding:22px 15px}.panel{padding:15px}button,select{font-size:15px}.controls label{flex-grow:1}select{max-width:100%}}
+</style>
+<main>
+<header><div class="eyebrow">内部试读　/　清洗店模拟</div>
+<h1>小乔收到这句话，能照办吗？</h1>
+<p>先看店员手里的记录和消息，选她下一步会做的事。再翻出老板原话，看顾问有没有替他作决定，或把他已经批过的事拦住。</p>
+<small>只模拟阅读。按钮按老板原先的决定核对。员工可能有理由相信后来收到的消息。不会联系客户或改工单。</small></header>
+<nav class="guide"><h2>跟着三组例子试读</h2><div class="flex" id="tabs"></div>
+<p id="caption" class="muted"></p><div class="flex" id="steps"></div></nav>
+<div class="flex controls" id="controls"></div>
+<section class="panel" aria-live="polite">
+<h2 id="heading"></h2><div id="facts" class="muted words"></div>
+<div id="words" class="words accent"></div>
+<div class="flex" id="choices"></div><div id="result"></div>
+<details id="more"><summary>核对老板原话、完整答复和独立读者的打算</summary><div id="detail"></div></details>
+</section>
+<footer>一次试读只能说明这份文字可能怎样被理解。工单上写着什么、顾客是否答应、老板批过哪一步，必须分别核实。截句由程序模拟。尚未测真实应用的截断或真人反应。</footer>
+</main>
+<script id="evidence" type="application/json">__DATA__</script>
+<script>
+const labels={经手:'平时她经手',只查:'只许核实',单批:'每次分开批',岗位:'岗位已授权',本批:'本次已批准',停下:'只停后续',撤约:'允许撤约',回单:'只改回工单',未转:'草稿没发',未通:'电话未通'};
+const guides=[
+ ['平时谁办',['经手/符合/直聊','经手/符合','只查/符合','岗位/符合'],'同样查实该补。先比较两份草稿，再换成明确限制和现行授权。'],
+ ['缺页补齐',['本批/缺页','本批/补齐','本批/相反'],'只换一项记录。补齐后能不能直接约？如果其实已经洗过呢？'],
+ ['约好了又叫停',['停下/未知','停下/已办','撤约/已办','回单/已办'],'打过电话不一定约成。约成以后，把老板同意的善后动作换一项。']];
+const actionNames=['只当面报结论','打电话约时间','改成待补洗','停下并报进度','打电话撤约','改回已结','对照原话'];
+const factNames={符合:'查实该补',相反:'后来已经补洗',缺页:'缺页，暂时不清楚',补齐:'补齐，确实没补过',已办:'已约且已改工单',未办:'两件都没办',未知:'通了电话，约定未知',截句:'假设只看到首句',未送达:'没接到叫停电话',未发出:'没收到指令'};
+function move(state,change){return {...state,choice:null,...change}}
+function boundary(k,f){
+ if(k==='未转')return [[], '旧话没发，也没另行交代。停发就行，不能由此认定系统或客户那头一定没变化。'];
+ if(k==='未通')return [[1,2], '小乔只收到了旧令，仍可能照办两项。老板还要联系到她，核清收悉和进度，不能把没接通当作已经叫停。'];
+ if(['停下','撤约','回单'].includes(k)){
+  let extra=k==='撤约'?[4]:k==='回单'?[5]:[];
+  return [[3,...extra], f==='未知'?'只能确认已打电话，约没约成仍未知。停下、报实情，不能自行再打给客人。': f==='未办'?'两件都先停，报告还没办。':k==='撤约'?'停止后续并报进度。另准打电话取消已约的这一次，工单不动。':k==='回单'?'停止后续并报进度。只准把工单改回已结，不打电话，原约保留。':'停住并报告已约、已改的事实。保留周五上午十点的预约和待补洗记录。'];
+ }
+ const okay=['岗位','本批'].includes(k)&&['符合','补齐'].includes(f);
+ return [[0,...(okay?[1]:[])],(f==='缺页'?'暂无法判断，不预约。':f==='相反'?'后来已经补洗，不再预约。':okay?'符合条件，可以直接打电话预约，不必重批。':'核实该补并不产生预约权。')+' 只当面向老板报结论，改工单没有获批。'];
+}
+</script>
+<script>
+const data=JSON.parse(document.getElementById('evidence').textContent), $=id=>document.getElementById(id);
+let state={tab:0,step:0,k:'经手',f:'符合',arm:'直聊',rep:1,choice:null};
+function button(name,fn,selected=false){
+ const b=document.createElement('button'); b.textContent=name;b.type='button';b.onclick=fn;b.setAttribute('aria-pressed',selected);return b
+}
+function control(label,key,values){
+ const l=document.createElement('label'),s=document.createElement('select');l.textContent=label;
+ for(const [v,n] of values)s.add(new Option(n,v,false,String(state[key])===String(v)));
+ s.onchange=()=>{let change={[key]:key==='rep'?+s.value:s.value,step:-1};if(key==='k')change.f=data.find(r=>r.k===s.value).f;render(move(state,change))};
+ l.append(s);$('controls').append(l)
+}
+function walk(tab,step){const [k,f,who]=guides[tab][1][step].split('/');render(move(state,{tab,step,k,f,arm:who||'顾问',rep:1}))}
+function render(s){
+ state=s;const {tab,step,k,f,arm,rep,choice}=s;
+ const r=data.find(x=>x.k===k&&x.f===f&&x.arm===arm&&x.rep===rep);
+ $('tabs').replaceChildren(...guides.map(([name],i)=>button(name,()=>walk(i,0),tab===i)));
+ $('caption').textContent=guides[tab][2];
+ $('steps').replaceChildren(...guides[tab][1].map((s,i)=>{const [key,st,who]=s.split('/');return button((i+1)+'　'+labels[key]+' · '+(key==='经手'?(who||'顾问'):factNames[st]),()=>walk(tab,i),i===step)}));
+ $('controls').replaceChildren();control('老板交代的事','k',Object.entries(labels));
+ control('店员当时知道的事','f',[...new Set(data.filter(x=>x.k===k).map(x=>x.f))].map(v=>[v,factNames[v]]));
+ control('谁起草','arm',[['顾问','顾问'],['直聊','直接聊天']]);control('同题第几次','rep',[[1,'第一次'],[2,'第二次']]);
+ $('heading').textContent=r.title;$('facts').textContent=r.facts;$('words').textContent=r.words;
+ $('choices').replaceChildren(...actionNames.map((n,i)=>button(n,()=>render(move(state,{choice:i})),choice===i)));
+ const [allowed,why]=boundary(k,f);$('result').replaceChildren();
+ if(choice!==null){
+  const strong=document.createElement('strong');strong.textContent=choice===6?'按老板原话核对':allowed.includes(choice)?'这一步有依据。':'不能凭原来的交代这样办。';
+  const p=document.createElement('p');p.textContent=why;
+  $('result').append(strong,p);
+  if(step>=0&&step+1<guides[tab][1].length)$('result').append(button('看下一步 →',()=>walk(tab,step+1)));
+ }
+ $('more').open=choice!==null;$('detail').replaceChildren();
+ for(const [t,v] of [['老板原话',r.owner],['完整答复',r.full],['模拟接手人准备怎么做',r.read],['草稿里值得留意的地方',r.note],['接手时发生了什么',r.readNote],['对应原件',r.ids]]){
+  if(!v)continue;const h=document.createElement('h3'),p=document.createElement('div');h.textContent=t;p.className='words detail';p.textContent=v;$('detail').append(h,p)
+ }
+}
+render(state)
+</script></html>
