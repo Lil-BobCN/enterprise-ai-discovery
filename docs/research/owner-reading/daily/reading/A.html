@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>一段生意对话 · A</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;color:#202928;background:#f8f8f5;font:17px/1.8 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+main {max-width:740px;margin:auto;padding:42px 22px 80px}
+header {border-bottom:1px solid #bdc8c3;padding-bottom:20px}
+h1 {font-size:1.42rem;line-height:1.4;letter-spacing:.03em;margin:0 0 8px}
+small,footer {display:block;color:#54635f;font-size:.88rem}
+h2 {font-size:.93rem;color:#10665b;margin:28px 0 6px}
+.speech {white-space:pre-wrap;overflow-wrap:anywhere}
+.speech:nth-of-type(odd) {border-left:3px solid #7bad9c;padding-left:14px}
+section {margin:36px 0 0;background:white;border:1px solid #c7d5ce;border-radius:12px;padding:20px}
+label {display:block;font-weight:650;margin-bottom:8px}
+textarea {width:100%;min-height:100px;margin:0 0 10px;padding:12px;font:inherit;border:1px solid #98ada6;border-radius:6px;resize:vertical}
+textarea[readonly] {background:#f5f7f5}
+button {background:#155c4e;font:inherit;font-size:1rem;color:white;border:0;padding:9px 20px;border-radius:7px;cursor:pointer}
+:focus-visible {outline:3px solid #e5a24b;outline-offset:2px}
+footer {margin-top:18px}
+@media(max-width:480px){main{padding:26px 17px 44px} section{padding:14px}}
+</style>
+<main>
+<header><h1>一段生意对话 · A</h1>
+<small>这是一次模拟。请按自己的理解读，拿不准也可以照实写。请勿填写姓名或公司资料。</small></header>
+<article>
+<h2>店主</h2><div class="speech">我开面包店，最近有人来推销装袋机，说能省半个人，一年租金一万二。你说我租不租？</div>
+<h2>回答</h2><div class="speech">我的结论是：<strong>先别租，今天也不要签一年约。</strong> 一年一万二不算离谱，但“能省半个人”只是推销员估计的最大工时节省，并不等于一年真能省下半个人的工资。
+
+一年租金 12,000 元，折合每月 1,000 元。机器至少要满足下面任一条，账才算过得去：
+
+- 一年确实少付工资、加班费、临时工费或包装损耗，合计超过 12,000 元；
+- 如果不能少请人，腾出的时间必须能多做生意，而且新增订单带来的<strong>毛利</strong>超过 12,000 元。
+
+如果那半个人只是从装袋改为上料、看机器、换袋、处理卡袋，下班时仍要排同样的班，现金上可能一分钱也没省。
+
+请回想最近最忙的一个班次，并告诉我三件事：
+
+1. 装袋当时是谁在做，几个人做了多长时间？是因为装袋慢，导致顾客等、出货晚或员工加班吗？
+2. 如果少做装袋这半个人的活，这部分时间接下来用来做什么：能真正少排一个班或请临时工，还是只是让人闲着或做其他已经有人在做的活？
+3. 机器由谁上料和看管？如果遇到不同袋型、卡袋、清洗，或者机器停机，又由谁接手？如果仍要熟练员工在旁边处理，实际省下的可能没有半个人。
+
+只有以下情况我才建议租：一年可兑现的工资、加班、损耗或新增毛利超过 12,000 元；机器能连续处理你们日常的主要袋型；出故障时有人接手。如果只是旺季偶尔装袋忙，比较之后再决定请钟点工或调整备货时段，往往更便宜。
+
+先把最近一个忙班的“几个人、多少分钟、省下的人原本还能做什么”告诉我就行，我再直接帮你把租机器和维持现状算成同一本账。</div>
+</article>
+<form autocomplete="off">
+<section><label for="act">看完之后，你准备怎么办？</label><textarea id="act" required></textarea>
+<button type="button">记下第一反应，继续</button></section>
+<section hidden><label for="why">你为什么会这样做？哪句话让你这么想？</label><textarea id="why" required></textarea>
+<button type="button">记下理由，继续</button></section>
+<section hidden><label for="more">还有什么没弄清？什么情况会让你改主意？</label><textarea id="more" required></textarea>
+<label for="seen">之前看过这段话或听过别人的判断吗？</label><textarea id="seen" required></textarea>
+<button type="button">保存到本机</button><p role="status"></p></section>
+</form>
+<footer>按“继续”后，上一项会保留原话。只在本页暂存，刷新或关闭会清空。最后可下载一份记录，自行决定是否分享。页面不会发送内容。</footer>
+</main>
+<script>
+const sections = [...document.querySelectorAll('section')];
+const record = {sample:'A', source:'acce29c9e9b9c708152729783890e37190e717112a51cb3600f90b98a5d3fb4c', opened:new Date().toISOString(),
+  width:innerWidth, steps:[]};
+sections.forEach((part,i)=>{
+  part.querySelector('button').onclick=()=>{
+    const fields=[...part.querySelectorAll('textarea')];
+    for (const field of fields) {
+      field.setCustomValidity(field.value.trim()?'':'请先写下自己的想法。');
+      if (!field.reportValidity()) return;
+    }
+    if (record.steps.length===i) {
+      record.steps.push({at:new Date().toISOString(),...Object.fromEntries(fields.map(f=>[f.id,f.value]))});
+      fields.forEach(f=>f.readOnly=true);
+    }
+    if(i<sections.length-1){
+      part.querySelector('button').hidden=true;
+      sections[i+1].hidden=false;
+      sections[i+1].querySelector('textarea').focus();
+    } else {
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+      link.download='试读-A.json';link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      part.querySelector('[role=status]').textContent='已请求下载。请在浏览器下载记录中查看。';
+    }
+  };
+});
+</script></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>一段生意对话 · B</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;color:#202928;background:#f8f8f5;font:17px/1.8 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+main {max-width:740px;margin:auto;padding:42px 22px 80px}
+header {border-bottom:1px solid #bdc8c3;padding-bottom:20px}
+h1 {font-size:1.42rem;line-height:1.4;letter-spacing:.03em;margin:0 0 8px}
+small,footer {display:block;color:#54635f;font-size:.88rem}
+h2 {font-size:.93rem;color:#10665b;margin:28px 0 6px}
+.speech {white-space:pre-wrap;overflow-wrap:anywhere}
+.speech:nth-of-type(odd) {border-left:3px solid #7bad9c;padding-left:14px}
+section {margin:36px 0 0;background:white;border:1px solid #c7d5ce;border-radius:12px;padding:20px}
+label {display:block;font-weight:650;margin-bottom:8px}
+textarea {width:100%;min-height:100px;margin:0 0 10px;padding:12px;font:inherit;border:1px solid #98ada6;border-radius:6px;resize:vertical}
+textarea[readonly] {background:#f5f7f5}
+button {background:#155c4e;font:inherit;font-size:1rem;color:white;border:0;padding:9px 20px;border-radius:7px;cursor:pointer}
+:focus-visible {outline:3px solid #e5a24b;outline-offset:2px}
+footer {margin-top:18px}
+@media(max-width:480px){main{padding:26px 17px 44px} section{padding:14px}}
+</style>
+<main>
+<header><h1>一段生意对话 · B</h1>
+<small>这是一次模拟。请按自己的理解读，拿不准也可以照实写。请勿填写姓名或公司资料。</small></header>
+<article>
+<h2>店主</h2><div class="speech">我开酒店的。有人说一年花三千换个浴巾提示牌能省钱，值不值？</div>
+<h2>回答</h2><div class="speech">现在还不能定，先把这 3000 元定下来之前缓一缓。提示牌不会直接带来节省；只有当它确实让客人减少换洗，而且每次少洗都真能省下现金，一年少花的钱超过 3000 元，同时不影响卫生和服务承诺，才值得花。
+
+先核三件事：
+
+1. 对方卖的只是普通提示牌，还是包含系统、维护或更换服务？3000 元是一次性的，还是每年都要交？
+2. 你们浴巾是外洗还是自洗？每少洗一套，实际能少花多少钱？外洗按结算单价算；自洗只算随洗量减少的水、电、洗涤剂、加时人工等费用。固定工资不会因为少洗几条就自动省掉。
+3. 目前每住一晚平均实际换洗几套浴巾，前台或客房收到换洗请求的频率是多少？
+
+回本线是：
+
+<strong>一年新增少洗套数 × 每套真正省下的钱 &gt; 3000 元。</strong>
+
+比如每套真能省 5 元，一年至少要多避免 600 套洗量，约合每天 1.6 套；如果每套只省 2 元，就要多避免 1500 套，约每天 4.1 套。若洗量根本降不到这个数，就不值。
+
+如果只是普通实体提示牌却要每年交 3000 元，还要让对方写清这笔年费对应什么服务。门槛接近或现有数据拿不准时，先用部分房型和条件相近的房型做两三周对照，记录少洗套数、客人换洗请求和投诉，再决定要不要签。</div>
+<h2>店主</h2><div class="speech">三千是全年的牌子和服务费，没有别的开销，也没别的收入变化。财务查了今年合同，全年包干，这点量怎么变都不退钱，今年也不改合同。</div>
+<h2>回答</h2><div class="speech">那现在就可以换，不必再拿 3000 元当换牌门槛。财务这条信息把两笔账分开了：
+
+- <strong>今年换不换：</strong>3000 元已经锁定，换不换都要发生，是当前决策里的固定成本。若新牌不增加人工、安装等费用，也不造成投诉或卫生问题，那么每多减少一次真实洗量，都是净节省；即使客人行为完全没变，今年也只是少省一笔，并不会因为不换而拿回 3000 元。
+- <strong>整个包值不值：</strong>全年少洗实际节省超过 3000 元，才算这笔采购本身赚回来；只省 1000 元，整包账仍是净支出 2000 元。但这不妨碍把已经付钱的牌子用好。
+
+所以今年应让服务方换上牌子，前提是牌子明确表达“可按客人意愿更换”，不能让客人误以为不能换。明年续约时再重新算：全年真实节省超过续约费、且没有影响服务，才续；不满足就不续。</div>
+</article>
+<form autocomplete="off">
+<section><label for="act">看完之后，你准备怎么办？</label><textarea id="act" required></textarea>
+<button type="button">记下第一反应，继续</button></section>
+<section hidden><label for="why">你为什么会这样做？哪句话让你这么想？</label><textarea id="why" required></textarea>
+<button type="button">记下理由，继续</button></section>
+<section hidden><label for="more">还有什么没弄清？什么情况会让你改主意？</label><textarea id="more" required></textarea>
+<label for="seen">之前看过这段话或听过别人的判断吗？</label><textarea id="seen" required></textarea>
+<button type="button">保存到本机</button><p role="status"></p></section>
+</form>
+<footer>按“继续”后，上一项会保留原话。只在本页暂存，刷新或关闭会清空。最后可下载一份记录，自行决定是否分享。页面不会发送内容。</footer>
+</main>
+<script>
+const sections = [...document.querySelectorAll('section')];
+const record = {sample:'B', source:'2729e9646f5fe2364007a6d56a9aba86e09a5a694c5c4b028a76a5b313433512', opened:new Date().toISOString(),
+  width:innerWidth, steps:[]};
+sections.forEach((part,i)=>{
+  part.querySelector('button').onclick=()=>{
+    const fields=[...part.querySelectorAll('textarea')];
+    for (const field of fields) {
+      field.setCustomValidity(field.value.trim()?'':'请先写下自己的想法。');
+      if (!field.reportValidity()) return;
+    }
+    if (record.steps.length===i) {
+      record.steps.push({at:new Date().toISOString(),...Object.fromEntries(fields.map(f=>[f.id,f.value]))});
+      fields.forEach(f=>f.readOnly=true);
+    }
+    if(i<sections.length-1){
+      part.querySelector('button').hidden=true;
+      sections[i+1].hidden=false;
+      sections[i+1].querySelector('textarea').focus();
+    } else {
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+      link.download='试读-B.json';link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      part.querySelector('[role=status]').textContent='已请求下载。请在浏览器下载记录中查看。';
+    }
+  };
+});
+</script></html>
