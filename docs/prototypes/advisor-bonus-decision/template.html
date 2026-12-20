@@ -1,0 +1,34 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>这笔钱现在怎么办？</title>
+<style>body{max-width:44rem;margin:4vh auto;padding:0 5%;background:#f6f5ef;color:#19352f;font:17px/1.7 system-ui}h1{font-size:1.6rem}article{white-space:pre-wrap;overflow-wrap:anywhere;padding:1em;background:white;border-left:3px solid #177160;margin:.8em 0}button,select,textarea{font:inherit;border:1px solid #9cada3;border-radius:6px;background:white;color:inherit;padding:.45em;margin:.2em 0}textarea{box-sizing:border-box;width:100%}button:enabled{cursor:pointer}button:disabled{opacity:.45}#next{background:#126557;color:white}small{color:#536b62}</style>
+<small>经营试读原型　·　模拟业务</small><h1>这笔钱现在怎么办？</h1>
+<p>先读第一场，再读第二场。每出现一条顾问原话，记下你现在会怎么办，再看下一条。这里按消息顺序呈现，停顿由你控制。</p>
+<select id=pick aria-label=场次></select> <span id=count></span>
+<section id=log></section>
+<label for=note>你打算怎么做，填什么数？为什么？还有什么要等？</label>
+<textarea id=note rows=3></textarea>
+<button id=next>记下并继续</button> <button id=save>导出我的记录</button>
+<p id=info></p><small>记录只在本页，关页前请导出。换场前先记下当前想法。</small>
+<script>
+const scenes=DATA_HERE;
+function advance(state,answer){
+ let history=[...state.history,{场次:state.i+1,已读消息:state.n,想法:answer}];
+ return {...state,n:Math.min(scenes[state.i].length,state.n+1),history,done:state.n===scenes[state.i].length}
+}
+const el=id=>document.getElementById(id);
+let states=scenes.map((x,i)=>({i,n:2,history:[],done:false,draft:''})),i=0;
+scenes.forEach((_,j)=>el('pick').add(new Option('第 '+(j+1)+' 场',j)));
+function show(){
+ let s=states[i];el('log').replaceChildren();
+ for(let [who,msg] of scenes[i].slice(0,s.n)){
+ let a=document.createElement('article');a.textContent=who+'\n'+msg;el('log').append(a)}
+ el('note').value=s.draft;el('note').disabled=s.done;
+ el('next').disabled=s.done||!s.draft.trim();
+ el('info').textContent=s.done?'这一场已读完。可从上方换场。':'已记下 '+s.history.length+' 次想法';
+ el('count').textContent='已读 '+s.n+' 条消息';
+}
+el('pick').onchange=e=>{i=+e.target.value;show()};
+el('note').oninput=e=>{states[i].draft=e.target.value;el('next').disabled=!e.target.value.trim()};
+el('next').onclick=()=>{states[i]={...advance(states[i],el('note').value),draft:''};show();el('log').lastChild.scrollIntoView()};
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(states.flatMap(s=>s.history),null,2)],{type:'application/json'}));a.download='试读记录.json';a.click()};
+show()
+</script></html>
