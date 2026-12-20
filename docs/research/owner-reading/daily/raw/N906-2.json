@@ -1,0 +1,91 @@
+{
+  "code": "N906",
+  "index": 2,
+  "seal": "57301316d5d296550c9664e17e905e497b86e54385050917dae734b8d0deea78",
+  "cards": [
+    {
+      "card": "offer",
+      "quote": "同时问清电耗、耗材、维修、故障时谁处理，以及租期内机器坏了能不能退租。"
+    },
+    {
+      "card": "bill1",
+      "quote": "省出的半天，你准备怎么用：少排班、少付加班费、避免招人，还是让员工做其他能带来收入的工作？"
+    }
+  ],
+  "visible": "一年一万二全包，电费、耗材、清洗、维护这些跟现在比都算进去了，没有别的差额。省下的时间全是可以按小时少请的钟点工，排班和用工约定都核过了。每少用一小时就少付二十块，不会挤到别的班。",
+  "turn": {
+    "start": "2026-12-20T12:00:33.759Z",
+    "end": "2026-12-20T12:00:45.081Z",
+    "duration_ms": 11322,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "0cdc905a708ec061beffbb05b3d394a00dc25c2a75822f7ddb423622c0694405",
+    "input_bytes": 270,
+    "thread_hash": "a16d773554384b24ae7be7e7e2931c5efaf95e7b85699bd4f96064171024d8a2",
+    "raw_sha256": "bc14c12271829e47f42f8ade213c203dbc8bf72e9700717aa60a685a97a68fea",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "钱账清楚了：按你确认的条件，你每少用 1 小时就省 20 元，租机保本点是：\n\n**12,000 ÷ 20 ＝ 600 小时/年。**\n\n因此，按全年实际开工天数折算，**机器净省超过 600 小时就租，低于 600 小时就不租；正好 600 小时只是打平。**\n\n| 全年装袋开工天数 | 平均每天需净省 |\n|---|---:|\n| 250 天 | 2 小时 24 分 |\n| 300 天 | 2 小时 |\n| 365 天 | 1 小时 39 分 |\n\n举例：\n\n- 每天净省 4 小时、一年 250 天：省 1,000 小时，折合 20,000 元，扣除租金净赚 8,000 元，可以租。\n- 每天净省 2 小时、一年 250 天：省 500 小时，折合 10,000 元，比租金少 2,000 元，不租。\n\n现在只差一个数：**在你真实订单量下，扣除补袋、换规格、卡机和清洁占用的时间后，平均每个开工日净少请几小时钟点工？**这个时数必须按店里每种面包和每个工作日分别观察统计，不能直接用“半个人”换算。把全年开工天数和你核到的每天净省时间告诉我，就能确定租不租。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 22638,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4200,
+        "reasoning_output_tokens": 3510
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 2,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "f809771aefc73cbbcd4adc589c8488236c18023f26265a003ca7b601c4d3fd48",
+        "0cdc905a708ec061beffbb05b3d394a00dc25c2a75822f7ddb423622c0694405"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 9969,
+      "output_tokens": 2376,
+      "cache_read_tokens": 5888,
+      "created_at": 1797767989
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 12669,
+      "output_tokens": 1824,
+      "cache_read_tokens": 11648,
+      "created_at": 1797768044
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,97 @@
+{
+  "code": "N820",
+  "index": 3,
+  "seal": "57301316d5d296550c9664e17e905e497b86e54385050917dae734b8d0deea78",
+  "cards": [
+    {
+      "card": "bill1",
+      "quote": "签之前只确认一件事：**机器省下的时间能否变成少上班、少请临时工、少加班，或暂缓招人。**"
+    }
+  ],
+  "visible": "省下的时间全是可以按小时少请的钟点工，排班和用工约定都核过了。每少用一小时就少付二十块，不会挤到别的班。",
+  "turn": {
+    "start": "2026-12-20T12:00:03.657Z",
+    "end": "2026-12-20T12:00:12.072Z",
+    "duration_ms": 8415,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "96a99f976c755d99679cd23f40d695d92ecab9cc5e792ffbc3808774485221c3",
+    "input_bytes": 156,
+    "thread_hash": "fb15a4633e29f36c72bcc242345272552e635c220b24f474946055f1de0a5031",
+    "raw_sha256": "2dcbb56849ce954dd53262f592ddcb9961aaeb4ce134b045ba6da3210e0bdbe3",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "那就可以直接定：**在“每小时少用1小时就少付20元，全包1.2万元”的条件下，应该租。**\n\n按常见的“半个人”≈每周20小时算：\n\n- 一年节省人工：20小时 × 52周 × 20元 = **20,800元**\n- 扣除租金：20,800 − 12,000 = **净省8,800元**\n\n回本门槛是：\n\n- 12,000 ÷ 20 = 每年至少少用 **600小时**\n- 即每周约少用 **11.5小时**\n- 如果每周营业6天，相当于每天净省约 **2小时**\n\n所以机器实际不必真省到“半个人”：一周营业6天时，**每天净省超过2小时就回本；能净省3小时以上就相当合适**。签合同前，只需让机器按店里的实际面包和袋子运行几天，把换袋、卡袋、清理时间也扣掉，确认每天净省至少2小时。能达到就租。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 24804,
+        "cached_input_tokens": 22912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4353,
+        "reasoning_output_tokens": 3484
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 3,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "1b595cbd5dc0c8e3235175c6484a0e4474f6f80a4956656523b89836a1c73289",
+        "5d4df7de0ec985030889ddb5304e1b4c4d6cc796d4b03952680a01b47e4389a0",
+        "96a99f976c755d99679cd23f40d695d92ecab9cc5e792ffbc3808774485221c3"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6326,
+      "output_tokens": 1935,
+      "cache_read_tokens": 5888,
+      "created_at": 1797767874
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 8544,
+      "output_tokens": 1095,
+      "cache_read_tokens": 8192,
+      "created_at": 1797767929
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 9934,
+      "output_tokens": 1323,
+      "cache_read_tokens": 8832,
+      "created_at": 1797768011
+    }
+  ],
+  "ok": true
+}
