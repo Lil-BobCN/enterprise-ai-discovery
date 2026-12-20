@@ -99,7 +99,14 @@ def verify(key=None,partial=False):
         complete+=int(len(batch)==s.stages(job) and batch[-1]['ok'])
     assert raw=={p.name for p in (s.D/'raw').glob('*.json')}
     if not partial:assert host=={p.name for p in (s.D/'host').glob('*.json')}
-    print(len(seen),'threads;',complete,'complete;',ok,'/',turns,'valid turns;',len(host),'host responses')
+    if not partial:
+        assert (len(seen),complete,ok,turns,len(host))==(92,88,102,106,12)
+        assert {c for c in order if not s.read(s.path(c,1))['ok']}=={'V107','V283','V682','V984'}
+        singles={c for c,j in order.items() if j[1]!='reader' and j[0]!='live'}
+        for filename,expected in [('blind.md',singles),('review.md',set(order)-singles)]:
+            linked=set(re.findall(r'raw/(V[0-9]+)-[0-9].json',(s.D/filename).read_text()))
+            assert linked==expected
+    print(len(seen),'threads;' ,complete,'complete;',ok,'/',turns,'valid turns;',len(host),'host responses')
     return order
 
 if __name__=='__main__':verify()
