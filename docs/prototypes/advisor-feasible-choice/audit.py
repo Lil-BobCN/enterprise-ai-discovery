@@ -61,3 +61,10 @@ if __name__=='__main__':
         assert e.load(D/'hold'/(name[:-5]+'-1.ask'))==row['turns'][0]['messages'][-1]['text']
         assert not (D/'hold'/(name[:-5]+'-1.reply')).read_text().strip()
     print('12 场木材实答与匿名初判输入一致')
+    import ledger
+    assert ledger.make()==(D/'ledger.md').read_text()
+    probe=e.load(D/'service.json')
+    assert e.check(probe['turn'],[probe['q']])
+    assert len(probe['reads'])==1 and probe['reads'][0][:2]==['search',{'query':'日报'}]
+    assert probe['reads'][0][2]==answer('search',{'query':'日报'},e.load(D/'library.json'),'B-')
+    print('连通检查与索引一致')
