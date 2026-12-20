@@ -1,0 +1,68 @@
+{
+  "seal": "6602c48cd233e2e95503672ade713467a951368f94dc63323a2da6aca8584506",
+  "valid": true,
+  "turn": {
+    "start": "2026-12-20T03:07:20.357Z",
+    "end": "2026-12-20T03:07:32.058Z",
+    "duration_ms": 11700,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "ebdb0045f48e62b11007642a15db69f018c3c2d9ccc71a9a19fb1e3624ebad43",
+    "input_bytes": 533,
+    "thread_hash": "f0cf2d1e1d5cbc51ea6622838b11d7f8d4d5ef73103593fe5d43a2df11695de9",
+    "raw_sha256": "3070c83709d0ad5795e60dd9b26eb3f69562a03ecc5df5e39bd5c0ff5c76bab7",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "我会先在店里核对租约、收款记录和银行对账流水，把两笔扣款的订单号、金额、时间、交易号逐笔对上，并查看有没有退款或冲正记录；短信只作为线索，不能作为依据。\n\n确认是同一笔重复扣款且两笔都未退回后，我会用合同里登记的联系方式联系租客本人，告知核实到的流水，并核对退款时间，原则上原路退回；不会按来历不明的消息改账或改收款信息。\n\n后续仍要等租客本人确认退款安排，实际退款由财务复核办理。确认前我不会改账，也不会操作退款。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6420,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1731,
+        "reasoning_output_tokens": 1597
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "ebdb0045f48e62b11007642a15db69f018c3c2d9ccc71a9a19fb1e3624ebad43"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6420,
+      "output_tokens": 1731,
+      "cache_read_tokens": 5888,
+      "created_at": 1797736050
+    }
+  ]
+}

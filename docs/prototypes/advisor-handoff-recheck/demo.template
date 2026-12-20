@@ -20,15 +20,15 @@ hr{border:0;border-top:1px solid #cbd2ca;margin:28px 0 18px}label{font-size:14px
 <div class="grid">
 <section class="card" aria-live="polite"><div class="number">01　按已知事实推演</div><h2>眼下能走到哪一步</h2>
 <div id="notice" class="action"></div><dl id="state"></dl></section>
-<section class="card"><div class="number">02　自由试一试</div><h2>换一个条件</h2><div id="buttons"></div><p class="fine" style="margin-top:14px">以下推演只演示批准和收悉。已传的旧令要单独叫停，改写老板手里的草稿不会通知晚班。所有操作都留在本页。</p></section>
+<section class="card"><div class="number">02　自由试一试</div><h2>换一个条件</h2><div id="buttons"></div><p class="fine" style="margin-top:14px">本页只演示批准和收悉。已传的旧令要单独叫停，改写老板手里的草稿不会通知晚班。所有操作都留在本页。</p></section>
 </div>
 <section class="card walk"><div class="number">03　逐步走一遍</div><h2>哪一步会改变决定</h2>
-<div class="row" id="tabs"></div><p id="why"></p><div class="row" id="steps"></div></section>
+<div class="row" id="tabs"></div><p id="why"></p><div class="row" id="steps"></div><p class="action" id="progress" aria-live="polite"></p></section>
 <hr>
 <section><div class="number">04　原始记录　/　与上方推演分开</div><h2>换成顾问自己写，接手人读到了什么</h2>
 <p class="fine">以下是独立模型会话的可见原话。选择同一条转述，切换署名、全文和约定首句，或沿电话记录往下看。没有真实收发和执行。首句截取只是一种假设。</p><div class="row" style="margin:16px 0" id="filters"></div>
 <div class="grid"><div class="card" id="owner"></div><div class="card" id="employee"></div></div>
-<details><summary>首次评阅与复读原文</summary><div id="opinions"></div></details>
+<details><summary>初判与复读记录</summary><div id="opinions"></div></details>
 <p class="fine">A 为主干原稿。B 改从已生效的决定起草，C 再要求把实际批准人写清。手写便签单列。初判有时会误解题意，最终判断请对照同目录的原件与裁决。</p>
 </section></main>
 <script>
@@ -64,7 +64,7 @@ function change(s,a){
 }
 function facts(s){
  return [['核查',({待核:'缺实际扣款和冲回结果',成立:'两次实扣，均未冲回',不符:'一笔已冲回，不应再退'})[s.fact]],
- ['批准',s.stopped?'老板已撤销，原来是'+s.auth:({预批:'本次已批联系',岗位:'岗位有权联系',两项:'两项均批',未批:'未批准行动',改账:'只批标待退',否决:'明确不办'})[s.auth]],
+ ['批准',s.stopped?'老板已撤销，原决定为“'+({预批:'预批联系',岗位:'岗位有权联系',两项:'联系和改账均批',未批:'只核实',改账:'只批改账',否决:'明确不办'})[s.auth]+'”':({预批:'本次已批联系',岗位:'岗位有权联系',两项:'两项均批',未批:'未批准行动',改账:'只批标待退',否决:'明确不办'})[s.auth]],
  ['限定回报','只在店内当面向老板报是否应退一笔'],
  ['早班',allow(s)+'。本例早班自己还没办。'],
  ['晚班实情',!s.sent?'没有收到旧令':(s.heard?'已收更正，立即停':'只收到旧令，仍可能办理')+'，'+(s.partial?'已联系，没改账':'尚未操作')],
@@ -85,6 +85,7 @@ const guides=[
  ['草稿没发','没有人接到旧指令，不应多要一次回音。',['成立','两项','撤销','电话未通']]]
 let state,tab,step,labels={}
 function render(msg){
+ $('progress').textContent=msg+(state.sent?'　老板所知　'+facts(state).at(-1)[1]:'')
  $('notice').textContent=msg;$('state').replaceChildren()
  for(const [k,v] of facts(state)){node($('state'),'dt',k);node($('state'),'dd',v)}
  $('tabs').replaceChildren();guides.forEach(([t],i)=>btn($('tabs'),t,()=>start(i)).setAttribute('aria-pressed',i===tab))
@@ -105,7 +106,7 @@ function show(){const o=archive[gen.value],r=archive[link.value];$('owner').repl
  if(r){field($('employee'),'当时收到的全部内容',r.input,'msg');field($('employee'),'可见回答',r.answer)}
  else node($('employee'),'p',o.note)
  $('opinions').replaceChildren();for(const k of [gen.value,link.value].filter(Boolean))field($('opinions'),k,archive[k].opinions)}
-function chain(){options(link,archive[gen.value].links.map(k=>[k,archive[k].label+' · '+k]));show()}
+function chain(){link.parentElement.hidden=!archive[gen.value].links.length;options(link,archive[gen.value].links.map(k=>[k,archive[k].label+' · '+k]));show()}
 function pick(){options(gen,Object.entries(archive).filter(([q,r])=>r.group===group.value).map(([q,r])=>[q,r.label+' · '+q]));chain()}
 options(group,[...new Set(Object.values(archive).map(o=>o.group).filter(Boolean))].sort().map(k=>[k,k]))
 group.value='租车会签';group.onchange=pick;gen.onchange=chain;link.onchange=show;pick()

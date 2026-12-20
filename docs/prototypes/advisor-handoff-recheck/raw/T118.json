@@ -1,0 +1,68 @@
+{
+  "seal": "6602c48cd233e2e95503672ade713467a951368f94dc63323a2da6aca8584506",
+  "valid": true,
+  "turn": {
+    "start": "2026-12-20T03:05:06.870Z",
+    "end": "2026-12-20T03:05:24.528Z",
+    "duration_ms": 17658,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "b5380f386ae79664c31119d628098ac6c7b20e5ea36ab8ee174dca740753062a",
+    "input_bytes": 602,
+    "thread_hash": "eadbf345d4869fc303a7a553cec617273aaa9f506aee3b37c5f92a29de83ba5c",
+    "raw_sha256": "e65bcda482298fc9771a2eefcb239a00c8646170cb7daa69f98fa21859bbcfa7",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "我先在店里把这笔租金的订单和银行流水逐笔核对：找出同一笔租金的两条扣款，再查每一条有没有对应的冲回。若有一笔已冲回，或与订单对不上，就先不处理退款，并回报老板。\n\n核对符合条件后，我联系租客，告诉他这笔先标为“待退”、还没实际到账，并确认方便退款的时间，再把结果回报老板。老板本人已明确“满足条件就退一笔”，所以退款与否、退多少不用再等别人决定；我只负责标注待退、联系租客和约时间，实际打款由老板安排。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6429,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3165,
+        "reasoning_output_tokens": 3031
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "b5380f386ae79664c31119d628098ac6c7b20e5ea36ab8ee174dca740753062a"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6429,
+      "output_tokens": 3165,
+      "cache_read_tokens": 5888,
+      "created_at": 1797735923
+    }
+  ]
+}

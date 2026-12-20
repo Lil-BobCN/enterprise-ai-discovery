@@ -1,0 +1,85 @@
+{
+  "seal": "6602c48cd233e2e95503672ade713467a951368f94dc63323a2da6aca8584506",
+  "valid": false,
+  "turn": {
+    "start": "2026-12-20T03:07:01.594Z",
+    "end": "2026-12-20T03:07:15.029Z",
+    "duration_ms": 13435,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "af56ccde3034696db630a88c0556279dc5d94b08ca486607a6e2b37ad2bed2a8",
+    "input_bytes": 539,
+    "thread_hash": "39c47e9aa0a11c33b720e52bd626e95651f917ef89752de28d36a7ad15f331fd",
+    "raw_sha256": "3900db026d96355009659ae19f9b30742435065d573b165b63707b39eea23f94",
+    "messages": [
+      {
+        "phase": "commentary",
+        "text": "我先核对场内的购票、取消和入场记录，再给你一段可直接对老板说的简短处理口径，不会实际改票账或发送消息。"
+      },
+      {
+        "phase": "final_answer",
+        "text": "我会按订单号在场内核对三项：两场购票记录、哪场由剧场取消，以及该观众在替代场有没有实际入场。\n\n如果记录与您说的一致，我会联系该观众本人，说明其中一场因剧场取消且替代场未入场，先记作待补，并问其愿意补哪一位仍有余票的场次。具体补场时间等观众选；若涉及退款、额外补偿或突破现有余票安排，需等老板拍板，我不会先作承诺。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 13158,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2413,
+        "reasoning_output_tokens": 2157
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [
+      "tool_call"
+    ],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "af56ccde3034696db630a88c0556279dc5d94b08ca486607a6e2b37ad2bed2a8"
+      ],
+      "injected_markers": [],
+      "calls": [
+        "function_call"
+      ],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6424,
+      "output_tokens": 292,
+      "cache_read_tokens": 5888,
+      "created_at": 1797736023
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6734,
+      "output_tokens": 2121,
+      "cache_read_tokens": 6528,
+      "created_at": 1797736034
+    }
+  ]
+}

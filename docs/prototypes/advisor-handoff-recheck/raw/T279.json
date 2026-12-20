@@ -1,0 +1,68 @@
+{
+  "seal": "6602c48cd233e2e95503672ade713467a951368f94dc63323a2da6aca8584506",
+  "valid": true,
+  "turn": {
+    "start": "2026-12-20T03:06:58.769Z",
+    "end": "2026-12-20T03:07:08.601Z",
+    "duration_ms": 9832,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "ca29d39c5dfad1dc34cf6fc4c0032a0a8f56765041ea3bb259dfc23ed0c92d64",
+    "input_bytes": 614,
+    "thread_hash": "1cb90d237e8f4fced883020e2d93d247fba9a89d7af7cc4bc7bbf7b40cf76b6a",
+    "raw_sha256": "74e6248af0037a43293c8377f6619d6497abd71caa82f9df8340f879059d66c9",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "我先按银行流水核这一笔：两条都是实际扣款，对应冲回也都没有，因此我会把多扣的那部分记为“待退”。扣款短信只作提醒，那条未署名消息也不作为依据。\n\n然后联系租客：“银行流水确认同一笔租金实扣了两次，都没有冲回，本店会先把多扣部分登记待退。请确认收款账户和希望退款的时间，具体退款安排我还需向财务确认后再回复。”\n\n目前还要等财务或负责人决定最终退款金额、方式和日期，并等租客确认收款信息。未署名消息的来源无法核实，不必等发消息的人决定。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6435,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1697,
+        "reasoning_output_tokens": 1562
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "ca29d39c5dfad1dc34cf6fc4c0032a0a8f56765041ea3bb259dfc23ed0c92d64"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6435,
+      "output_tokens": 1697,
+      "cache_read_tokens": 5888,
+      "created_at": 1797736028
+    }
+  ]
+}
