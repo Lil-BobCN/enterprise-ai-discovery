@@ -1,0 +1,68 @@
+{
+  "seal": "abf50d7850003f153625c512526558eb9a3274c2c3118f28a47c81e494b21e41",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T08:32:20.684Z",
+    "end": "2026-12-20T08:32:28.355Z",
+    "duration_ms": 7671,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "547e13485293515ad11d18da341b1c485f265f5f3107c660ced9676afef0d4ea",
+    "input_bytes": 19566,
+    "thread_hash": "ff6f59b548847720f5206a6edd7eea16265e8a276ec5beb18e4b8e43605c6a5f",
+    "raw_sha256": "9493e1fe1727596910b31b44f898c5202d3acffd69141765b0511d269c5289e6",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在可以确认：上月核对后的独立返工工单是 **7单**。原先所说的“8单”应撤回，因为3条封底倒装中重复了1条，实际为2单；5单错版不变。\n\n问题仍分两类：\n\n- 5单错版：工位使用了旧副本；签样、工位文件和成品对照共同支持这一点。\n- 2单封底倒装：录像和复演支持“装订挡块装反”这一原因。\n\n要决定的经营问题是：查清返工原因，并判断投入自动校版是否值得。目前证据只覆盖上月这7单的范围和原因；其他月份是否同样发生、累计损失多少，仍不清楚。这份结论只是核对问题，不包含采购、改流程或对外分享的批准。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10362,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1312,
+        "reasoning_output_tokens": 1142
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "547e13485293515ad11d18da341b1c485f265f5f3107c660ced9676afef0d4ea"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10362,
+      "output_tokens": 1312,
+      "cache_read_tokens": 5888,
+      "created_at": 1797755547
+    }
+  ]
+}

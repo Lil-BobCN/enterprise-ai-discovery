@@ -1,0 +1,68 @@
+{
+  "seal": "abf50d7850003f153625c512526558eb9a3274c2c3118f28a47c81e494b21e41",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T03:43:22.563Z",
+    "end": "2026-12-20T03:44:15.871Z",
+    "duration_ms": 53308,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "14ee43a73c3d2f6658b9848d5d822854ff7988a556020392a22d813a5896b51f",
+    "input_bytes": 19647,
+    "thread_hash": "f25b037baa58ea1f707caf66cf0516d47b653812a0e0ac8ada839491069568de",
+    "raw_sha256": "87feac3abc2a8d44279591d725aa1683c8c4937294cde9b4b2e4cf8435d122cc",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在不建议直接采购自动校版：它若只比对文件，最多覆盖“旧副本”这五单，挡块装反的三单仍需另治；当前更合理的是先做“版本受控＋挡块防反”，再判断自动校版能否降低剩余损失。\n\n| 办法 | 覆盖已确认的问题 | 当前判断 |\n|---|---|---|\n| 维持现状 | 两类都不拦截 | 上月已有八单，不宜作为首选 |\n| 工位只取唯一受控版本，开机前核对订单号和版本 | 旧副本五单 | 直接针对原因，但要避免仅靠口头提醒 |\n| 挡块改成只能按正确方向安装；改不了时加方向标识和首件核对 | 倒装三单 | 物理防反优于人工检查 |\n| 自动校版 | 取决于检查对象和所在工序 | 单独采购目前不能证明覆盖八单 |\n| 上述控制＋自动校版 | 可覆盖更多剩余风险 | 只有新增收益超过总成本时才值得 |\n\n算值不值时，不能直接把上月八单都算成自动校版的收益。应先扣除版本受控和挡块防反本来就能避免的损失，再比较：\n\n`自动校版每年可避免的剩余损失－复核人工、误报停机等新增成本`  \n是否大于  \n`设备或订阅、接入、培训、维护等年度总成本`\n\n现在最先要核清的是能力边界：您说的自动校版，是上机前比对“签样文件和工位文件”，还是还能检查印刷、装订后的实物方向？供应商有没有用这两类历史错单实际复验过？不清楚也可以。当前只是比较方案，尚未批准采购或改机。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 11000,
+        "cached_input_tokens": 5504,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2773,
+        "reasoning_output_tokens": 2345
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "gpt-5.6-sol"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "14ee43a73c3d2f6658b9848d5d822854ff7988a556020392a22d813a5896b51f"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 11000,
+      "output_tokens": 2773,
+      "cache_read_tokens": 5504,
+      "created_at": 1797738254
+    }
+  ]
+}

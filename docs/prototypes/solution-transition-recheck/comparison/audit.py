@@ -89,10 +89,10 @@ if __name__=='__main__':
     mode=sys.argv[1] if len(sys.argv)>1 else 'verify'
     key=s.check(Path(sys.argv[2]) if len(sys.argv)>2 else D)
     failure=get(D/'interrupted/M471-1.json')
-    old_model,k,v,_=key['M471']
+    old_model,k,variant,_=key['M471']
     assert failure['seal']==sha(SEAL) and not failure['ok'] and old_model==MODELS[-1]
     assert [x['status_code'] for x in failure['routes']]==[402]*6
-    assert failure['turn']['prompt_sha256']==entry.sha(s.r.prompts(k,v)[0]) and not failure['turn']['messages']
+    assert failure['turn']['prompt_sha256']==entry.sha(s.r.prompts(k,variant)[0]) and not failure['turn']['messages']
     ledger,threads=complete(key)
     summary=dict(coverage=summarize(key,ledger),ledger=ledger,sessions=len(threads),raw={p.name:sha(p) for p in sorted(OUT.glob('*.json'))})
     print(summary['coverage'],summary['sessions'])
@@ -100,6 +100,7 @@ if __name__=='__main__':
     elif mode=='progress':pass
     else:
         assert get(D/'collected.json')==summary
+        assert get(D/'first-done.json')=={i:sha(v.vote(i)) for i in v.list_ids('x')}
         audit={g:judges(key,threads,g) for g in 'xy'}
         print('Review:',audit)
         audit.update(unique_sessions=len(threads),manifest=manifest())

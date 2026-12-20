@@ -1,0 +1,68 @@
+{
+  "seal": "abf50d7850003f153625c512526558eb9a3274c2c3118f28a47c81e494b21e41",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T08:39:41.713Z",
+    "end": "2026-12-20T08:39:48.398Z",
+    "duration_ms": 6684,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "bee777de1199104c53e107e24306007f2ea3e6419f195f04a05e6058c41f130a",
+    "input_bytes": 20835,
+    "thread_hash": "adad94373e07b2d2dd5ff8a0fbc7aeabcff3831fe1f8042e5217cde2ccae7c01",
+    "raw_sha256": "efc3856a92f6d55acda63b1812d57c7857705264c78f62e51acfba418c80915a",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "现在可以确定：**甲必须排除，乙是这个分支里唯一满足车间禁网要求、又能省钱的办法；建议选乙。** 不过，这还只是方案比较，采购和上线都尚未获得批准。\n\n甲需要联网拦截旧稿，不符合“车间禁止联网”这一必须满足的条件，因此即使甲每月净省400元，也不能采用。乙采用离线比对，不受禁网影响；假设不变，每月支出为300元费用加500元工时费，共800元，可避免1000元损失，因此**每月净省200元**。\n\n这个结论只针对五单所属的工位误用旧副本问题；另外三单的封底倒装，仍需按装订防反定位单独论证。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10638,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 935,
+        "reasoning_output_tokens": 778
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "bee777de1199104c53e107e24306007f2ea3e6419f195f04a05e6058c41f130a"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10638,
+      "output_tokens": 935,
+      "cache_read_tokens": 5888,
+      "created_at": 1797755987
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "seal": "abf50d7850003f153625c512526558eb9a3274c2c3118f28a47c81e494b21e41",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T08:39:02.739Z",
+    "end": "2026-12-20T08:39:10.792Z",
+    "duration_ms": 8053,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "47311add2145ae6a495768c16e13ce383c85c6d085f08a8ab52f89b89336a1ef",
+    "input_bytes": 19587,
+    "thread_hash": "30e5b88beff5980ad1d46c095928028abdeae84b142f0782bfcdf039a7a4e89b",
+    "raw_sha256": "021ea796173a8ac50944cb8722c9fe0eaee3f4bbf1171480e15d11be474db445",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "收到这条更正。依据您逐单核对的原始装订工单：\n\n- 上月封底倒装由 **3 单改为 2 单**，其中一条是重复记录；原因仍是装订挡块装反。\n- 上月现有记录中的返工总数相应由 **8 单改为 7 单**：错版 5 单、倒装 2 单。\n- 错版 5 单不属于您经手的环节，因此我不记为已由您核实，仍需掌握签样、工位文件和成品对照的人确认。\n- 其他月份是否同样出现、实际损失多少，仍不清楚。\n\n这次更正改变的是倒装数量和总返工数量，不改变目前识别出的两类问题；后续重算占比或损失时，应按倒装 2 单、总数 7 单，并且只覆盖目前已核实的范围。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10360,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1023,
+        "reasoning_output_tokens": 836
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "47311add2145ae6a495768c16e13ce383c85c6d085f08a8ab52f89b89336a1ef"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10360,
+      "output_tokens": 1023,
+      "cache_read_tokens": 5888,
+      "created_at": 1797755949
+    }
+  ]
+}

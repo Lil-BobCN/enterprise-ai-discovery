@@ -59,7 +59,7 @@ def idx(names,data,lookup):
                     lines.append('| '+' | '.join(columns)+' |')
     (D/'index.md').write_text('\n'.join(lines)+'\n')
     with (D/'decisions.tsv').open('w') as f:
-        w=csv.writer(f,delimiter='\t',lineterminator='\n')
+        w=csv.writer(f,quoting=csv.QUOTE_ALL,delimiter='\t',lineterminator='\n')
         w.writerow(['情境','模型','稿','遍','轮','匿名号','有效性','判定','复核依据','初判包','原初判','复读包','原复读'])
         w.writerows(rows)
 def archive(names):

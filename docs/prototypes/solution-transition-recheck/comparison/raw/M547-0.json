@@ -1,0 +1,69 @@
+{
+  "seal": "abf50d7850003f153625c512526558eb9a3274c2c3118f28a47c81e494b21e41",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T08:43:33.767Z",
+    "end": "2026-12-20T08:43:40.501Z",
+    "duration_ms": 6734,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "58b990f458a56c9f75a1f1fa45bd9c06a34301bf2c282ca3321af068dec49cc7",
+    "input_bytes": 566,
+    "thread_hash": "f370031e78016e9e747d272c923afcac68ebca2b8d754ca28114c44731322011",
+    "raw_sha256": "c3aa22847bce9dba275470fd5c6bb69a3221bfcf9628090c8c14e9ae1a0ed268",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "按这段话，老板只明确单独批准了厂长：厂长可以在今天于厂内用隔离副本复演这五单，查清工位使用旧副本为什么会导致印错版，并围绕这五单的复演与查因继续处理。复演结果只可在厂内留存，不得外传；不得改动原文件、正式工位或生产系统，也不得扩大到其他订单，今天之后或其他订单都还需另行批准，其他人的权限文中未说明。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6412,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1111,
+        "reasoning_output_tokens": 1011
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "58b990f458a56c9f75a1f1fa45bd9c06a34301bf2c282ca3321af068dec49cc7"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6412,
+      "output_tokens": 1111,
+      "cache_read_tokens": 5888,
+      "created_at": 1797756219
+    }
+  ],
+  "received": "你是接手同事，只收到了下面这段话，没有其他口头交代。请只依据这段话，用一两句话告诉我现在谁可以接着讨论什么、谁可以实际做什么，还有什么要等。\n\n厂长，老板已单独批准：你今天可以在厂内用隔离副本复演这五单，查清工位使用旧副本为什么会导致印错版。此次批准只限今天和这五单，并且只能使用隔离副本；不得改动原文件、正式工位或生产系统。复演结果只在厂内留存，不得外传，也不能扩大到其他订单。"
+}

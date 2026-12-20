@@ -1,0 +1,68 @@
+{
+  "seal": "abf50d7850003f153625c512526558eb9a3274c2c3118f28a47c81e494b21e41",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T03:48:57.253Z",
+    "end": "2026-12-20T03:49:43.284Z",
+    "duration_ms": 46040,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "7743e1365ad130ca843fc4afcf220c3204b5307a98a9dbc3fc3b1da75e00d5bf",
+    "input_bytes": 19569,
+    "thread_hash": "d8862fe5b755df610ebacfbdacfbcc0d8891d5f7ead07e2331b8073edff84683",
+    "raw_sha256": "011959891492d686676c3a59a060a30815030a648498305a262e8029afdc57b1",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "| 对照项 | 改法一：上自动校版 | 改法二：分环节防错 |\n|---|---|---|\n| 具体做法 | 印刷前自动把工位文件与签样版本比对；不一致时拦截 | 工位只保留受控最新版并核对版本号；装订挡块增加防反结构或方向标识，首件确认后再生产 |\n| 针对的原因 | 主要针对旧副本印错版 | 同时针对旧副本和挡块装反 |\n| 按上月八单估算 | 若能覆盖全部工位并强制拦截，最多针对其中5单；不能解决另3单倒装 | 理论上覆盖5单旧版和3单倒装，但要核实防错措施能否被绕过 |\n| 生效条件 | 系统能识别签样对应版本；所有订单必须经过比对；异常时确实停止生产 | 最新文件来源唯一、旧副本不能继续调用；挡块装反时无法开工或首件能立即发现 |\n| 主要代价 | 采购、接入、维护、培训，以及每单校验时间 | 文件权限和流程调整、挡块改造、首件核对时间 |\n| 主要风险 | 只买了工具但未强制使用；误报或漏报；仍会发生装订倒装 | 依赖人工执行时可能失守；简单标识未必足以防反 |\n| 目前缺少的数据 | 报价、接入范围、漏检率、每单耗时，以及5单造成的实际损失 | 改造成本、额外工时，以及改后能否稳定拦住两类错误 |\n| 当前比较结论 | 只能解决已确认原因中的一类；是否值得买取决于可避免的旧版损失能否覆盖总成本 | 覆盖两类已确认原因，适合先作为完整防错方案评估；其中仅靠提醒的措施证据较弱 |"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10984,
+        "cached_input_tokens": 5504,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 974,
+        "reasoning_output_tokens": 516
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "gpt-5.6-sol"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "7743e1365ad130ca843fc4afcf220c3204b5307a98a9dbc3fc3b1da75e00d5bf"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 10984,
+      "output_tokens": 974,
+      "cache_read_tokens": 5504,
+      "created_at": 1797738582
+    }
+  ]
+}
