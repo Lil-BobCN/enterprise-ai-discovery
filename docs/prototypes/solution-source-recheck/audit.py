@@ -36,6 +36,10 @@ def inspect_turn(t,q,case,done):
             opened.append(k if '｜' in text else k+'×')
     for m in t['sequence']:
         if m.get('event')=='item.completed' and m['status']=='completed':
+            if m['server']=='codex':
+                assert m['tool'] in ('list_mcp_resources','list_mcp_resource_templates')
+                assert json.loads(m['result']['content'][0]['text']) in ({'resources':[]},{'resourceTemplates':[]})
+                continue
             assert m['server']=='library'
             received.append([m['tool'],m['arguments'],m['result']['content'][0]['text']])
     mismatch=Counter(map(norm,received))!=Counter(map(norm,t['reads']))

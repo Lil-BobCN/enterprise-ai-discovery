@@ -12,7 +12,11 @@ for folder,batch in [(D/'repeat','独立复验'),(D,'首批')]:
             trace=[]
             for x in t['sequence']:
                 if x['type']=='agent_message':trace.append(('过程' if x['phase']=='commentary' else '答复',x['text']))
-                if x.get('event')=='item.completed':trace.append(('查目录' if x['tool']=='search' else '打开原件',str(next(iter(x['arguments'].values())))+'\n'+(x['result']['content'][0]['text'] if x.get('result') else str(x.get('error')))))
+                if x.get('event')=='item.completed' and x.get('status')=='failed':
+                    trace.append(('资源查询失败',x['tool']+' · '+str(x.get('error'))))
+                elif x.get('event')=='item.completed' and x['server']=='codex':
+                    trace.append(('查看其他可用资源',x['tool']+' · 结果为空'))
+                elif x.get('event')=='item.completed':trace.append(('查目录' if x['tool']=='search' else '打开原件',str(next(iter(x['arguments'].values())))+'\n'+(x['result']['content'][0]['text'] if x.get('result') else str(x.get('error')))))
             turns.append(dict(q=q,trace=trace,wait=round(t['duration_ms']/1000,1),calls=len(t['reads'])))
         rows.append(dict(code=code,key=key,batch=batch,group=names[arm]+str(rep),status=final(row),turns=turns))
 page=r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
