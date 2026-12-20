@@ -4,7 +4,7 @@
 
 ## 先看老板要决定什么
 
-国际管理咨询协会理事会要求顾问理解客户用什么标准衡量业绩，并在实际约束下选择可行办法。商场看板回答“按时关了几单”，奖金规则问“本期到期任务里，有几项在各自截止时已通过验收”。两张表即使都准确，比例也可以不同。若当期生效的制度另有规定，先改判据。[管理顾问能力框架第 3 页 A1.2](https://www.cmc-global.org/sites/default/files/public/icmci_cmc002_competence_framework_version_4.0_1.pdf#page=3)及[第 9 页 D.1.1–D.1.2](https://www.cmc-global.org/sites/default/files/public/icmci_cmc002_competence_framework_version_4.0_1.pdf#page=9)
+国际管理咨询协会理事会要求顾问理解客户用什么标准衡量业绩，并在实际约束下选择可行办法。商场看板回答“按时关了几单”，奖金规则问“本期到期任务里，有几项在各自截止前通过验收”。两张表即使都准确，比例也可以不同。若当期生效的制度另有规定，先改判据。[管理顾问能力框架第 3 页 A1.2](https://www.cmc-global.org/sites/default/files/public/icmci_cmc002_competence_framework_version_4.0_1.pdf#page=3)及[第 9 页 D.1.1–D.1.2](https://www.cmc-global.org/sites/default/files/public/icmci_cmc002_competence_framework_version_4.0_1.pdf#page=9)
 
 ## 四种判断分别需要什么证据
 
