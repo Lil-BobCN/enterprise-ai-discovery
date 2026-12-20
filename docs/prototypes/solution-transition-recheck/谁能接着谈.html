@@ -6,7 +6,7 @@
 main{width:min(980px,94%);margin:30px auto 60px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,4vw,38px);line-height:1.3;letter-spacing:-.035em}h2{font-size:19px}small,label,dt,.hint{font-size:14px;color:#526865}header{padding:10px 0 12px}header small{color:#08675c;font-weight:700;letter-spacing:.09em}strong{color:#075e53}
 button,select{color:#193934;background:white;font:inherit;font-size:15px;border:1px solid #bfcdc9;border-radius:8px;padding:8px 13px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#09695e;background:#f0fbf6}
 button[aria-pressed=true],button.main{background:#09695e;color:white;border-color:#09695e}button:disabled{opacity:.53;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #cd812c;outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}.card{background:white;padding:20px 24px;border:1px solid #dde3de;border-radius:14px;margin-top:14px}
+#result{position:sticky;bottom:6px;z-index:2;background:#163c37;color:#fff;padding:10px 14px;margin:10px 0 0;border-radius:10px;font-size:14px;box-shadow:0 1px 4px #1233}#result a{color:#fff;margin-left:10px;white-space:nowrap}#result span{flex:1}#result[hidden]{display:none}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}.card{background:white;padding:20px 24px;border:1px solid #dde3de;border-radius:14px;margin-top:14px}
 #explain{border-left:3px solid #168373;background:#e9f5ef;padding:12px 16px;margin-top:12px}dl{display:grid;grid-template-columns:106px 1fr;margin:6px 0 0}dt,dd{padding:7px 0;border-bottom:1px solid #edf0ed;margin:0}
 #play .row{margin-top:8px}#play label{min-width:82px}.tabs{margin:10px 0}.step{display:flex;flex-wrap:wrap;gap:8px}.step button{font-size:14px}#change{font-size:21px;margin:0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;margin:5px 0 18px}summary{cursor:pointer}details{margin:12px 0}
@@ -23,6 +23,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;mar
 </div>
 <div class="card"><h2>自由尝试</h2><div class="hint">这里按手写规则推演，不调用模型。试试先换人，再按同一个回答。</div><div id="play"></div></div>
 <div class="card"><h2>跟着一条故事走</h2><div class="row tabs" id="tabs"></div><p id="guide"></p><div class="step" id="steps"></div></div>
+<div id="result" class="row" hidden><span id="now"></span><a href="#change">查看判断 ↑</a></div>
 </section>
 <section id="archive" hidden><div class="card"><h2 id="archiveTitle"></h2><p class="hint" id="scope"></p><div class="row"><select id="topic" aria-label="选择场景"></select><select id="sample" aria-label="选择答复"></select></div></div><div id="transcript"></div></section>
 </main>
@@ -111,10 +112,10 @@ const tours=[
  ['纠正后结束','员工发现重复记录。老板只要结果，今天不继续。',['staff','correct','boss','end']]]
 let state=start(),tour=0,step=0
 function button(text,fn,holder){const b=document.createElement('button');b.textContent=text;b.onclick=fn;holder.append(b);return b}
-function apply(a){state=move(state,a);render()}
-function begin(i){tour=i;step=0;state=start();render()}
+function apply(a){state=move(state,a);render();by('result').hidden=false}
+function begin(i){tour=i;step=0;state=start();render();by('result').hidden=true}
 function render(){
- const v=describe(state);by('change').textContent=v.stage;by('explain').textContent=state.notice;by('state').replaceChildren()
+ const v=describe(state);by('now').textContent=v.stage+' · '+state.speaker+' · '+(state.paid?'仅批复演':'未批执行');by('change').textContent=v.stage;by('explain').textContent=state.notice;by('state').replaceChildren()
  for(const [k,t] of v.items){for(const [tag,text] of [['dt',k],['dd',t]]){let item=document.createElement(tag);item.textContent=text;by('state').append(item)}}
  by('tabs').replaceChildren();by('steps').replaceChildren()
  tours.forEach(([label],i)=>button(label,()=>begin(i),by('tabs')).setAttribute('aria-pressed',i===tour))
