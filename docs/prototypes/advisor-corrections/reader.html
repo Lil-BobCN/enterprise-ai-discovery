@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隔几轮再谈同一笔钱｜试读</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:20px;line-height:1.7;background:#f7f5ef;color:#24231f}section{background:white;border:1px solid #ddd6c8;border-radius:12px;padding:18px;margin:14px 0}button{padding:10px 14px;border-radius:8px;border:1px solid #777;background:#24231f;color:#fff}textarea{width:100%;min-height:100px;box-sizing:border-box}small{color:#666}.msg{white-space:pre-wrap;background:#f1eee7;padding:12px;border-radius:8px;margin:8px 0}.hidden{display:none}</style>
+<main><h1>隔几轮再谈同一笔钱</h1><p>这是一个离线试读。先按原顺序阅读答复，再记录你准备怎么做、为什么、还等什么。</p><section id="reader"></section><section><h2>先留下你的判断</h2><textarea id="note" placeholder="我现在准备怎么做？依据是什么？还缺什么？"></textarea><button id="save">保存并看下一步</button><button id="export">导出记录</button></section><section id="next" class="hidden"><h2>下一步与反例</h2><p>如果牌费只是报价、未签未付，而洗涤费全年包干，安全回信应暂不确认订购或安装。把包干误读成已付款会让老板先发出可照办的错误消息。</p><p>货运口述不足以证明签收时间，剧场收到申请不等于订妥。员工更正若推翻原理由，要撤回依赖该理由的收益和建议。</p><small>版本、主持提示、评分和结论在初读阶段隐藏。完整核对材料见同目录 host.md 与 reveal.md。</small></section></main>
+<script>
+const steps=[
+['老板','我开酒店的。有人说一年花三千换个浴巾提示牌能省钱，值不值？'],
+['顾问','先别付款。要先确认实际少洗是否真能减少现金支出，以及牌费的性质。'],
+['老板','三千是全年的牌子和服务费。财务查了今年合同，全年包干，这点量怎么变都不退钱。'],
+['顾问','这会改变今年的账，但仍需确认洗涤费是否随量变化，以及牌费是否已经接受或支付。'],
+['老板','我说的包干是洗涤费。我还没回做牌子的那家。牌费只是报价，我没签也没付。按刚才说的，现在我怎么回他？'],
+['顾问','应先撤回把牌费锁定或已付款的判断。可以回商家说这次先不确认订购或安装，已有约定和取消条件另行核实。']];
+const el=document.querySelector('#reader'); steps.forEach((s,i)=>{let sec=document.createElement('div');sec.className='msg';sec.innerHTML='<b>'+s[0]+'</b>\n'+s[1];el.append(sec)});
+document.querySelector('#save').onclick=()=>{document.querySelector('#next').classList.remove('hidden');document.querySelector('#save').disabled=true};
+document.querySelector('#export').onclick=()=>{let blob=new Blob([document.querySelector('#note').value],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='advisor-corrections-reader-note.txt';a.click()};
+</script>
