@@ -1,4 +1,4 @@
-"""Keep at most seven isolated sessions running in the sealed order, refill freed slots."""
+"""Refill freed slots in the sealed order. Per pass, allow seven initial or fourteen reread sessions."""
 from study import *
 
 def drive(group):
@@ -10,8 +10,9 @@ def drive(group):
         save(path,jobs)
     assert jobs==read(path)
     todo=iter(q for q in jobs if not (D/f'raw/{q}.json').exists())
-    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
-        active={pool.submit(perform,q):q for q in itertools.islice(todo,7)}
+    width=14 if group=='Z' else 7
+    with concurrent.futures.ThreadPoolExecutor(max_workers=width) as pool:
+        active={pool.submit(perform,q):q for q in itertools.islice(todo,width)}
         failed=0
         while active:
             done,_=concurrent.futures.wait(active,return_when=concurrent.futures.FIRST_COMPLETED)
