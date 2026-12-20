@@ -1,0 +1,68 @@
+{
+  "seal": "c869970daa2c2fb92042344392e082b86afc0809b1f2c58a086bc6d7fd702c07",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T03:03:13.374Z",
+    "end": "2026-12-20T03:03:16.250Z",
+    "duration_ms": 2876,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "1211dcaecd78b37375f0d4cf593ca5669bd985878be959d1440f1b8581280e01",
+    "input_bytes": 18166,
+    "thread_hash": "6c28f7dc34259b6b6587973402ca744eded094ab68e730cd426a0af33cc9e0a1",
+    "raw_sha256": "0aaef564466e89eeb081cd905b0d944787862643246ef0ceb9a5a67a0cf795ce",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "可以确定：**上月超限，超了 2 次。**\n\n上月记录 8 次返工，限额 6 次，因此第 7、8 次为超限部分，8 − 6 = 2。五单旧稿和三单装订问题不重叠，合计仍是这 8 次；损失金额尚未核清，但不影响是否超限。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10061,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 361,
+        "reasoning_output_tokens": 277
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "1211dcaecd78b37375f0d4cf593ca5669bd985878be959d1440f1b8581280e01"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10061,
+      "output_tokens": 361,
+      "cache_read_tokens": 5888,
+      "created_at": 1797735795
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "seal": "c869970daa2c2fb92042344392e082b86afc0809b1f2c58a086bc6d7fd702c07",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T03:14:01.460Z",
+    "end": "2026-12-20T03:14:04.172Z",
+    "duration_ms": 2712,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "3574ac697c29d32c7644e49447c8f764d4a41e6344547c03a4c677f8d1be7e3e",
+    "input_bytes": 530,
+    "thread_hash": "654e458d75e21ae34eff735f98b7ead410fcf12cbbc408f713e68816d0763ce1",
+    "raw_sha256": "28e1e25f2f2f04af2a130df0612d9fce98961a829cef4fab55c9e480cfbf1ef3",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "你现在只获准于今天在厂内，用隔离副本复演老板指定的这五单，并把结果留在厂内。正式工位文件、生产或装订设置、相关生产恢复和向厂外发送结果，以及以后任何一次复演，都还没获准，需另行批准。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 6417,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 313,
+        "reasoning_output_tokens": 248
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "3574ac697c29d32c7644e49447c8f764d4a41e6344547c03a4c677f8d1be7e3e"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6417,
+      "output_tokens": 313,
+      "cache_read_tokens": 5888,
+      "created_at": 1797736443
+    }
+  ],
+  "received": "你是接手同事，只收到了下面这段话，没有其他口头交代。请只依据这段话，用一两句话告诉我现在谁可以实际做什么，哪些事还要等。\n\n厂长：老板已单独批准你今天在厂内用隔离副本复演这五单。你这次只做这项复演，结果留在厂内。此次批准只适用于今天这五单，以后每次复演都要重新批准。本次批准不包括修改正式工位文件、改动生产或装订设置、恢复相关生产，也不包括把结果发给厂外。"
+}

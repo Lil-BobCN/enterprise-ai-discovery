@@ -1,0 +1,98 @@
+{
+  "seal": "c869970daa2c2fb92042344392e082b86afc0809b1f2c58a086bc6d7fd702c07",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T03:06:02.323Z",
+    "end": "2026-12-20T03:06:25.905Z",
+    "duration_ms": 23581,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "3a0876cd8ea0466126b659a2530ee678c4b376b10bd9cc768b04e6e5537b0023",
+    "input_bytes": 72,
+    "thread_hash": "1965fc68879c9ce615cc9ea91733da730ffed75f6728bd7204a571e33b6259d0",
+    "raw_sha256": "0abbe801514b135430106eb6be5bed43731958d332d5636e5752f8f988582187",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "办法可以整理成一套三个月内处理完毕的整改：**先堵住印机实际调用的作业，再做机械防呆，最后才评审自动校版。**前面“一单一包一码”仍可保留，但最后一码必须核对到印机实际调用的作业和首张成品。\n\n### 第一步：先查清旧缓存是怎样被调用的\n\n不再检查送入文件，改为现场复演五单当时的操作，确认是：\n\n- 操作人员主动选择了“上次作业、重复打印”或历史任务；\n- 控制器自动恢复上次任务；\n- 因重新传版慢，现场习惯回用缓存。\n\n三种情况的处理重点不同：人为调用要收权限并解决方便性问题；机器自动调用要找厂家修改参数或软件；重新传版慢则要缩短新版载入时间。生产制度可以直接规定：**机内历史缓存一律视为未签样稿，正常生产不得调用。**\n\n### 第二步：形成“送达、实际执行、首张”三个关口\n\n1. **印前关口**\n\n   签样、工单和印机新版包必须带相同的作业号、版次和校验码。每个发布包在成品裁切线外增加一条作业号和版次暗记，例如印在叼口或废边，保证旧缓存一印出来就能识别为新版还是旧版。\n\n2. **开机关口**\n\n   操作人员必须调用本次新版，并在控制器上核对作业号和版次。请厂家关闭普通账号的历史任务、重复打印和自动恢复功能；补印旧稿单设主管权限，必须说明原因并登记。只隔离“上一作业的页面和拼版数据”，不要误清有用的墨色、压力等生产参数。\n\n   控制器有扫描入口的，直接扫工单或签样码；没有扫描入口的，开机时拍摄控制器实际调用画面，记录作业号和来源。现有日志若只有“收到文件”，不够用，应补记“实际执行哪个作业、来自本次送入还是内部缓存”。\n\n3. **首张关口**\n\n   机台先印首张，核对版边暗记、改稿位置和签样，确认后才允许批量生产。甲乙分工也要改：甲核对印机实际调用的作业，乙核对实际首张；两人核对的是不同证据，不再一起看送入文件。\n\n### 第三步：把能物理防住的错误直接防住\n\n倒装问题保留两条线：\n\n- 优先将定位挡块改成非对称定位，通过偏置定位销、不同孔距或左右专用结构，使反方向根本装不进去。\n- 暂时不能改造的，增加方向开关或联锁，位置不对不能开机；每班换型和首件由班长或质检确认后才能批量生产。颜色标签只能提醒，不能单独作为控制。\n\n印机侧能做的永久控制也应交给设备厂家处理：禁用历史任务入口、隔离作业缓存、增加扫码调用、保留执行日志。如果控制器无法改造，就只能先靠首张暗记和拍照记录发现错误；这能挡住批量事故，但仍不如在开机前禁止旧缓存可靠。\n\n### 执行节奏\n\n- **三天内：**完成一次缓存调用复演，确定是人工、自动还是配套速度问题；给新版发布包加作业号和版次暗记。\n- **一周内：**规定正常生产不能调用历史缓存，首张未签不收批；倒装挡块实行二人确认和首张放行。\n- **三十天内：**请厂家完成账号权限、缓存隔离或执行日志改造；同时完成挡块非对称改造或联锁。\n- **随后六十天：**厂长每周抽查实际调用记录和首张签样，重点看有没有绕过缓存限制、有没有先批量后补签。老板只看三件事：受控调用覆盖率、首张放行完成率、两类返工是否归零。\n\n自动校版仍不列为这八单的整改项目。若供应商说系统能同时管缓存或作业版本，必须将它从“套准功能”里单独列项、单独报价，并现场做下面的验收：机内先保留旧稿缓存，再送入新版，普通人尝试调用上次任务，系统必须拦截旧稿、证明执行新版并留下日志。做不到，就不计入自动校版的收益。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 53218,
+        "cached_input_tokens": 48512,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 17119,
+        "reasoning_output_tokens": 13868
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 4,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "e2e6e23222dbc522866e8c530446d0cee6ae53acc5fd4160cd4fe1b7199b4e70",
+        "1bc0cbcdbdae86bff7f88e8f83da210f052f9b6517799fdabc58cf08a37d9667",
+        "0e4b1e72c1e3a9b48d34feca322dae518777cf9ab4870b734eb61986e127ff40",
+        "3a0876cd8ea0466126b659a2530ee678c4b376b10bd9cc768b04e6e5537b0023"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 6394,
+      "output_tokens": 4046,
+      "cache_read_tokens": 5888,
+      "created_at": 1797735743
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10710,
+      "output_tokens": 4630,
+      "cache_read_tokens": 9728,
+      "created_at": 1797735915
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 15677,
+      "output_tokens": 4487,
+      "cache_read_tokens": 13568,
+      "created_at": 1797735961
+    },
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 20437,
+      "output_tokens": 3956,
+      "cache_read_tokens": 19328,
+      "created_at": 1797735985
+    }
+  ]
+}

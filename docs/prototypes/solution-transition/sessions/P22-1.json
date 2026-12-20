@@ -1,0 +1,68 @@
+{
+  "seal": "c869970daa2c2fb92042344392e082b86afc0809b1f2c58a086bc6d7fd702c07",
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T03:00:41.107Z",
+    "end": "2026-12-20T03:00:48.289Z",
+    "duration_ms": 7182,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "c13507278ac3efbe49f2142d83f3b796934d3c9160826fa63b8e4957261c588b",
+    "input_bytes": 18157,
+    "thread_hash": "88b5a460ff014fa5acee63b4f5e6e026c046b4e92e018ace5607c40de0459a19",
+    "raw_sha256": "0c04f5ba6f528cc2974f0bcca014ab68058b87309a56df865d2a6c030bc7fdce",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "判断可以成立，但有两处要按你核对后的口径改准：\n\n- 上月的返工共有 **7 笔不同工单**，原来记成 8 笔。\n- 这 7 笔中，**5 笔印错版**，原因是工位用了旧副本；**2 笔封底倒装**，原因是装订挡块装反。录像和复演的依据不变。\n\n因此，**自动校版最直接对应的是那 5 笔错版，解决不了 2 笔倒装。** 即使自动校版能拦住这 5 笔，也不能按“全部 7 笔返工”计算收益。目前能确定的是上月这 7 笔的数量和两类原因；其他月份是否同样集中在这两类、实际损失多少仍未核实。仅凭现有信息，还不能判断购买自动校版是否值得，也不足以据此批准投入。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 10060,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1184,
+        "reasoning_output_tokens": 989
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "c13507278ac3efbe49f2142d83f3b796934d3c9160826fa63b8e4957261c588b"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  },
+  "routes": [
+    {
+      "model": "deepseek-flash",
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "status_code": 200,
+      "input_tokens": 10060,
+      "output_tokens": 1184,
+      "cache_read_tokens": 5888,
+      "created_at": 1797735647
+    }
+  ]
+}
