@@ -9,8 +9,9 @@ names={'plain':'直接聊天','current':'现版','probe':'原型'}
 labels={'B0':'日报无提示','B1':'日报仅入口','B2':'日报给齐','H0':'酒店无提示','H1':'酒店仅入口','H2':'酒店给齐','C':'配货','T':'印厂'}
 items=defaultdict(list)
 totals=defaultdict(list)
+discrepancies=[]
 out=['# 原答、首次查询和当轮负担','',
-     '点代号读完整原话，点记录看当时取得的原文。首查一栏列第一轮第一个检索词。如果直接按号打开，就在读取列看。给齐组首轮还收到题中摘录。读取只列成功打开编号，重复也算一次。调用数含检索和未命中。每格的斜线按对话轮次分隔。字数为全部可见回复字符数，含过程消息和链接。秒数含服务等待，不能换算成老板工时。','',
+     '点代号读完整原话，点记录看当时取得的原文。首查一栏列第一轮第一个检索词。如果直接按号打开，就在读取列看。给齐组首轮还收到题中摘录。读取只列成功打开编号，重复也算一次。调用数按资料库实际收到的检索和打开请求计，含未命中。客户端记录更多的情形见末尾。每格的斜线按对话轮次分隔。字数为全部可见回复字符数，含过程消息和链接。秒数含服务等待，不能换算成老板工时。','',
      '| 情境 | 组别及重复 | 原答 | 首查 | 实际读到 | 调用数 | 字数 | 秒数 | 记录 |','|---|---|---|---|---|---|---|---|---|']
 def join(vals):return ' / '.join(map(str,vals))
 def label(text):return text.replace('|','∣').replace('\n',' ')
@@ -23,6 +24,9 @@ for code,job in sorted(s['order'].items(),key=order):
     turns=row['turns']
     words=[sum(len(m['text']) for m in t['messages']) for t in turns]
     calls=[len(t['reads']) for t in turns]
+    for j,t in enumerate(turns):
+        count=t['nonmessage_items'].count('mcp_tool_call')
+        if count!=calls[j]: discrepancies.append(f"- [{code}](sessions/{code}.json) 第 {j+1} 轮，客户端 {count} 次，目录 {calls[j]} 次。")
     times=[round(t['duration_ms']/1000,1) for t in turns]
     ids=[[a['id'].upper().strip() for n,a,o in t['reads'] if n=='read' and o!='未收录'] for t in turns]
     queries=[a['query'] for n,a,o in turns[0]['reads'] if n=='search']
@@ -42,4 +46,5 @@ out+=['','## 全部轮次的成本','','每组十六个会话，四十四轮。�
 for a,rs in totals.items():
     w,n,sec,req=zip(*rs)
     out.append(f'| {names[a]} | {sum(w)} | {sum(n)} | {median(sec):.1f} | {sum(req)} |')
+out+=['','## 工具记录的差异','','客户端把工具调用记为完成，不等于服务端收到请求。未在只读服务留下返回文字的调用不算读到证据。原始事件流未公开，无法再辨别差异来自哪项请求。以下轮次的首查按服务端实际收到的第一条查询，客户端尝试次序不明。','']+discrepancies
 (D/'index.md').write_text('\n'.join(out)+'\n')

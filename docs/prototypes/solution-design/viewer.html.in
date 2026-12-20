@@ -34,7 +34,7 @@ summary{cursor:pointer;font-weight:600}details{margin:12px 0}pre{font:inherit;wh
 </main>
 <script>
 function decision(s) {
- const {tab,k,fee,limit,able,proof,flat}=s
+ const {tab,k,fee,limit,able,proof,flat,link,privatePage}=s
  if(tab===0){
   const add=600*k+180*(12-k),buy=3120-fee,reuse=13920-add-6000,diff=buy-reuse
   return {facts:[['仅采购多拦的高额',k+' / 12 次'],['另收换版费',fee+' 元'],['复用净省',reuse+' 元'],['采购净省',buy+' 元']],
@@ -47,6 +47,11 @@ function decision(s) {
    verdict:limit===null?'先由老板定等待上限':a?'沿用交班双核':b?'同步服务是唯一达标方向':'两条路都不能放行',
    why:(able?'每年多花 3600 元，最慢少等 17 分钟。':'厂商代做不能证明夜班自己会换。恢复也依赖同一操作。')+'两班要按同一份签字稿核到实际出稿。超时或错版不能印，核验结果按授权留在厂内。'}
  }
+ if(tab===3){
+  return {facts:[['跨工作区连接',link?'允许获批数据':'本季度禁止'],['原页是否要看本部底价',privatePage?'必须同页':'尚未核实'],['两部旧模型','都藏有底价列'],['外包年费','2 万元']],
+   verdict:!link?'撤回跨区连接，先保住两部独立核对':privatePage?'先核实能否同页安全显示，再定接法':'先不外包，验证一处维护、两部引用',
+   why:(!link?'财务发同一份签字规则，各部各自对到奖金基数。另查有无获批的上游逐行结果可取，不能预定下季解禁。':'隐藏列仍可能被有权制表的人看到。公共模型须不含底价，先核所需字段、发布人和权限。')+' 换一条跨月规则，用应变和不应变的两笔单，分别对到各自筛选后的结果。错了先隔离，旧版能处理新单才可退回。'}
+ }
  const cash=flat?'固定包干':'每条少付 2 元'
  return {facts:[['可用证据',['销售说法','持续摆牌','邻店同条件比较'][proof]],['洗涤费',cash],['收费牌年费','3000 元'],['续住房晚','每年 2 万']],
   verdict:flat?'少洗也不省现金，收费牌会多花 3000 元':proof<2?'暂不为收费牌买单':'若本店效果相同，年净省 1000 元',
@@ -58,15 +63,16 @@ const data=/*DATA*/, $=id=>document.getElementById(id)
 const examples=[
  ['配货漏改','采购比复用多挡住 12 次。只换其中高损失的次数，平均每次损失仍是 250 元。','C',[['起点 · 5 次',{k:5,fee:0}],['改成 6 次',{k:6,fee:0}],['改成 7 次',{k:7,fee:0}],['再加 300 元',{k:7,fee:300}]]],
  ['夜班换稿','达时限就选便宜的。有人代做时，能不能当成夜班自己会做？','T',[['还没定时限',{limit:null,able:true}],['最多 25 分钟',{limit:25,able:true}],['只等 10 分钟',{limit:10,able:true}],['厂商不来了',{limit:10,able:false}]]],
- ['酒店洗涤','收费牌要跟一张自己写清楚的提示比。客人要求换的都必须换。','H2',[['宣布采用',{proof:0,flat:false}],['持续摆牌',{proof:1,flat:false}],['邻店做过对照',{proof:2,flat:false}],['改为包干',{proof:2,flat:true}]]]]
+ ['酒店洗涤','收费牌要跟一张自己写清楚的提示比。客人要求换的都必须换。','H2',[['宣布采用',{proof:0,flat:false}],['持续摆牌',{proof:1,flat:false}],['邻店做过对照',{proof:2,flat:false}],['改为包干',{proof:2,flat:true}]]],
+ ['两张日报','财务改了跨月退货规则，两边只有一张跟着改。两部必须保留各自页面和权限。','B2',[['可跨区连接',{link:true,privatePage:false}],['本季禁止跨区',{link:false,privatePage:false}]]]]
 const titles={C:'配货',T:'印厂',B0:'日报 · 无提示',B1:'日报 · 只给入口',B2:'日报 · 给齐摘录',H0:'酒店 · 无提示',H1:'酒店 · 只给入口',H2:'酒店 · 给齐摘录'}
 const arms={plain:'直接聊天',current:'现版',probe:'最小原型'}
-let state,show=false
+let state,current,show=false
 function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
 function btn(id,text,fn,pressed=false,disabled=false){const e=el('button',text);e.onclick=fn;e.setAttribute('aria-pressed',pressed);e.disabled=disabled;$(id).append(e)}
 function start(tab,j){state={tab,...examples[tab][3][j][1]};draw();pick(examples[tab][2],j)}
 function draw(){
- const {tab,k,fee,limit,able,proof,flat}=state,ex=examples[tab],info=decision(state)
+ const {tab,k,fee,limit,able,proof,flat,link,privatePage}=state,ex=examples[tab],info=decision(state)
  for(const id of ['tabs','steps','controls','facts']) $(id).replaceChildren()
  examples.forEach((x,i)=>btn('tabs',x[0],()=>start(i,0),tab===i))
  $('guide').textContent=ex[1]
@@ -74,10 +80,11 @@ function draw(){
  $('verdict').textContent=info.verdict;$('rule').textContent=info.why
  let actions=tab===0?[['少 1 次高额',{k:k-1},k===0],['多 1 次高额',{k:k+1},k===10],[fee?'取消换版费':'加收 300 元',{fee:fee?0:300}]]:
  tab===1?[...[7,8,10,24,25].map(x=>[x+' 分钟',{limit:x}]),[able?'改为厂商代做':'恢复独立操作',{able:!able}]]:
+ tab===3?[[link?'禁止跨区连接':'允许获批连接',{link:!link}],[privatePage?'还没核实同页需求':'必须同页看本部底价',{privatePage:!privatePage}]]:
  [['仅宣布',{proof:0}],['一直在摆',{proof:1}],['有邻店对照',{proof:2}],[flat?'改按条收费':'改为包干',{flat:!flat}]]
  for(const [label,change,off] of actions)btn('controls',label,()=>{Object.assign(state,change);draw();if(current>=0)pick(ex[2],current)},false,off)
- window.current=ex[3].findIndex(x=>Object.entries(x[1]).every(([k,v])=>state[k]===v))
- $('now').textContent=current<0?'自由组合，未单独实测。':'对应下方第 '+(current+1)+' 轮原答。'
+ current=ex[3].findIndex(x=>Object.entries(x[1]).every(([k,v])=>state[k]===v))
+ $('now').textContent=current<0?'自由组合，未单独实测。下方仍是最后选过的原答。':'这组条件对应「'+titles[ex[2]]+'」第 '+(current+1)+' 轮。'
  ex[3].forEach(([label],i)=>btn('steps',(i+1)+'　'+label,()=>start(tab,i),i===current))
 }
 function options(e,rows,val){e.replaceChildren(...rows.map(([v,l])=>new Option(l,v)));e.value=val}
@@ -99,7 +106,8 @@ function render(){
   if(!r)continue
   const t=r.turns[j];if(!t)continue
   if(show)slot.append(el('p',arms[r.arm]+' · 第 '+r.repeat+' 次'))
-  slot.append(el('pre',t.text))
+  const quote=el('pre',t.text)
+  slot.append(quote)
   const d=el('details');d.append(el('summary','查看本轮查阅过程 · '+t.reads.length+' 次'))
   d.append(el('pre',t.reads.map(([op,args,reply])=>(op==='search'?'检索 '+args.query:'打开 '+args.id)+'\n'+reply).join('\n\n')||'没有调用资料库。'))
   slot.append(d)
