@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>这季度怎么安排？</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px clamp(14px,4vw,40px) 60px;max-width:800px;background:#f7f6f1;color:#202e2b;font:17px/1.8 system-ui;overflow-wrap:anywhere}h1{font-size:1.65em;margin:6px 0}h2{font-size:1.12em;margin:8px 0}small,header{color:#46665e;font-size:14px}article{background:white;border-left:3px solid #23685a;padding:16px;margin:16px 0;white-space:pre-wrap}button,select,textarea{border:1px solid #749189;border-radius:6px;padding:10px;font:inherit;max-width:100%;background:white;color:#174d42;margin:5px 4px 5px 0}button{cursor:pointer}button:first-child{color:white;background:#155f50}button:disabled{opacity:.45}textarea{width:100%;resize:vertical}details{margin-top:18px}p{margin:6px 0}summary{cursor:pointer}label{display:block}#history{white-space:pre-wrap}</style>
+<header>经营试读原型　／　合成案例</header>
+<h1>这季度怎么安排？</h1>
+<p>同一件事，听两份建议。每次只看当时说到的地方，记下自己的打算，再往下读。</p>
+<small>从第一组开始即可。记录只留在本页，刷新会清空，离开前可下载。</small>
+<div><select id="pick" aria-label="换一组生意"></select></div>
+<main id="view"></main>
+<section id="notes"><label for="memo">现在准备让谁做什么？为什么？</label>
+<small>也可以写下代价、疑问、什么会让你改选，或暂时还不能决定的原因。</small>
+<textarea id="memo" rows="4"></textarea></section>
+<div id="actions"></div>
+<details><summary>翻看自己的记录</summary><div id="history"></div></details>
+<button id="save">下载本机记录</button>
+<script>
+const groups=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('PAYLOAD'),c=>c.charCodeAt(0))))
+function advance(state,text,seconds,group){
+ const {part,step,log}=state, done=step===group[part].length-1
+ return {part:part+Number(done),step:done?0:step+1,log:[...log,{part,step,text,seconds}]}
+}
+const $=id=>document.getElementById(id), states=groups.map(()=>({part:0,step:0,log:[]})), drafts=groups.map(()=>''), spent=groups.map(()=>0)
+let g=0, then=performance.now()
+groups.forEach(([name],i)=>$('pick').add(new Option(name,i)))
+function show(){
+ const {part,step,log}=states[g],group=groups[g][1]
+ $('view').replaceChildren();$('actions').replaceChildren()
+ function add(tag,txt){let e=document.createElement(tag);e.textContent=txt;$('view').append(e)}
+ function btn(txt,fn){let e=document.createElement('button');e.textContent=txt;e.onclick=fn;$('actions').append(e);return e}
+ $('notes').hidden=part===2
+ for(let j=part===2?0:part;j<Math.min(2,part+1);j++){
+  add('h2','第'+(j+1)+'份建议')
+  group[j].slice(0,part===2?undefined:step+1).forEach(([q,a,final])=>{
+   if(q)add('p','老板说　'+q)
+   add('small',final?'顾问答复':'过程消息');add('article',a)
+  })
+ }
+ $('history').textContent=log.map(x=>'第'+(x.part+1)+'份 · 第'+(x.step+1)+'段 · '+x.seconds+' 秒\n'+x.text).join('\n\n')||'还没有记录。'
+ if(part<2){
+  $('memo').value=drafts[g]
+  let more=step+1<group[part].length
+  let next=btn(more?'记下，再读下文':part?'记下，对照两份建议':'记下，再看第二份',()=>{
+   states[g]=advance(states[g],$('memo').value,Math.round((spent[g]+performance.now()-then)/1000),group)
+   drafts[g]='';spent[g]=0;show()
+   if(more)$('view').lastChild.scrollIntoView()
+  })
+  $('memo').oninput=()=>{drafts[g]=$('memo').value;next.disabled=!drafts[g].trim()};$('memo').oninput()
+ }else{
+  add('h2','两份都读完了');add('p','可以回看自己的想法，也可以就此停下。')
+  if(g+1<groups.length)btn('读下一组',()=>{$('pick').value=++g;show()})
+ }
+ then=performance.now();window.scrollTo(0,0)
+}
+$('pick').onchange=()=>{spent[g]+=performance.now()-then;g=Number($('pick').value);show()}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(groups.map(([name],i)=>({name,records:states[i].log,draft:drafts[i]})),null,2)],{type:'application/json'}));a.download='我的试读记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+show()
+</script></html>
