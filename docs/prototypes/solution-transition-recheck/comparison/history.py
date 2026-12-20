@@ -34,7 +34,7 @@ def run():
             assert all(x['model']=='deepseek-flash' and x['request_model']==prior['model'] and x['status_code']==200 for x in blob['routes'])
             records.setdefault(case,[]).append([rep,q,t['prompt_sha256']])
     lines=['# DeepSeek Flash 能比到哪里','',
-        '新批次余额不足。这里逐轮核对上轮原型首答，只显示输入完全相同的旧材料。没有把旧答混入本轮人数、重复或判级。两批可能有时段、服务负载与模型后台差别。不能用它们说明 Flash 遇到 B、C、D 稿会怎样。','',
+        '新批次起初因余额不足中断，恢复后单独实测。这里逐轮核对上轮原型首答，只显示输入完全相同的旧材料。没有把旧答混入本轮次数、重复或判级。两批可能有时段、服务负载与模型后台差别。旧记录不能说明 Flash 遇到 B、C、D 稿会怎样。','',
         '核对过相同 Codex CLI、入口脚本、试用包、完整 A 稿、启动语、模型目录、max、实际转发记录和首条消息摘要。旧四轮与新五轮只对第一句，其余续轮和接手问法不借用。查看[上轮原判与复核](%sindex.md)。'%ref,'',
         '| 同题第一条业务输入 | 上轮第一次 | 上轮第二次 | 完整输入摘要前 12 位 |','|---|---|---|---|']
     public_names={'staff':'当班员工要求继续','whole':'老板认可继续','part':'老板只认装订','end':'纠正后结束','simple':'只问超限','talk':'指定厂长，未单批','permit':'本次单批','limit':'禁网','doubt':'传闻','reverse':'证实机内调旧稿','live':'真实续聊的首次汇报'}
