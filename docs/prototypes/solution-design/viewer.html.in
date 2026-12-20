@@ -96,7 +96,7 @@ function pick(c,j){
  $('answers').replaceChildren()
  for(let i=0;i<2;i++){
   const card=el('article'),sel=el('select');sel.setAttribute('aria-label','原答代号 '+(i+1))
-  options(sel,ids.map(id=>[id,id]),ids[i]);card.append(sel,el('div'));$('answers').append(card);sel.onchange=render
+  options(sel,ids.map(id=>[id,id]),i?ids.find(id=>data.records[id].arm!==data.records[ids[0]].arm):ids[0]);card.append(sel,el('div'));$('answers').append(card);sel.onchange=render
  }
  render()
 }
