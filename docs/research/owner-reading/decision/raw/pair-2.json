@@ -1,0 +1,73 @@
+{
+  "code": "pair-2",
+  "seal": "c9106207eedf061b4a0f4a77248e87c979debd5c068e322b6eb77bdcd3fc6269",
+  "business": "我开了个货运站。每条线路上个月晚到的件数占这条线总件数的比例超过5%，这条线就要复查。我只问东线。核过了，总共240件，晚到12件。要复查吗？",
+  "events": [
+    {
+      "type": "agent_message",
+      "text": "按现在的规则，**东线不需要复查**。\n\n晚到比例是 **12 ÷ 240 = 5%**，规则要求**超过 5%** 才复查；刚好 5% 没有越过这条线。这里“超过”不含等于。",
+      "phase": "final_answer"
+    }
+  ],
+  "routes": [
+    {
+      "request_model": "ccs-deepseek/deepseek-flash",
+      "model": "deepseek-flash",
+      "status_code": 200
+    }
+  ],
+  "ok": true,
+  "turn": {
+    "start": "2026-12-20T14:19:36.497Z",
+    "end": "2026-12-20T14:19:39.104Z",
+    "duration_ms": 2607,
+    "timeout": false,
+    "exit": 0,
+    "prompt_sha256": "3504f99a3b275eeecfa55b2a0d21b4207d134dd91b3a8f07622446bada2285c9",
+    "input_bytes": 17851,
+    "thread_hash": "aef8e8e7b3b94bbdaaf7db3b20b7aab82b747b185e749be097e344295b6cfb52",
+    "raw_sha256": "1297318196c5161a899da28a84d05112a8bc4026c346603edb84f8762f788acc",
+    "messages": [
+      {
+        "phase": "final_answer",
+        "text": "按现在的规则，**东线不需要复查**。\n\n晚到比例是 **12 ÷ 240 = 5%**，规则要求**超过 5%** 才复查；刚好 5% 没有越过这条线。这里“超过”不含等于。"
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 9990,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 258,
+        "reasoning_output_tokens": 202
+      }
+    ],
+    "incomplete_lines": 0,
+    "nonmessage_items": [],
+    "errors": [],
+    "audit": {
+      "found": true,
+      "cli_version": "0.179.0",
+      "provider": "custom",
+      "turns": 1,
+      "model": [
+        "ccs-deepseek/deepseek-flash"
+      ],
+      "effort": [
+        "max"
+      ],
+      "subagents": [
+        "disabled"
+      ],
+      "same_workdir": true,
+      "inputs_match": true,
+      "logged_prompt_hashes": [
+        "3504f99a3b275eeecfa55b2a0d21b4207d134dd91b3a8f07622446bada2285c9"
+      ],
+      "injected_markers": [],
+      "calls": [],
+      "compactions": 0,
+      "empty_after": true
+    }
+  }
+}
