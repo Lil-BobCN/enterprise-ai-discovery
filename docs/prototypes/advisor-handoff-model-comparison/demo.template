@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>窗帘店的补装单 · 交接对照</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:0 auto;padding:3vw 22px 60px;font:16px/1.75 system-ui,sans-serif;color:#19332e;background:#f8f7f2}h1,h2,h3,p{margin:0 0 .7em}h1{line-height:1.3}h2{font-size:1.35rem;margin-top:1em}h3{font-size:1rem}small,summary{color:#38685e}button,select{font:inherit;color:inherit;border:1px solid #aec6be;border-radius:5px;padding:6px 12px;background:white;margin:3px 4px 3px 0;cursor:pointer;max-width:100%}button[aria-pressed=true],button.active{background:#176050;border-color:#176050;color:#fff}button:hover{outline:2px solid #8dbbae}section{background:white;border:1px solid #dbe1da;padding:20px;margin:10px 0 20px;border-radius:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid section{margin:0}#steps{padding:10px 0}#decision{font-size:1.15rem;font-weight:650;color:#176050}#status{font-variant-numeric:tabular-nums}#first,#second{white-space:pre-wrap;overflow-wrap:anywhere}hr{border:none;border-top:1px solid #c9d7d0;margin:2.2em 0}summary{cursor:pointer}#review{font-size:.94rem;white-space:pre-wrap}label{display:block;margin:.5em 0}#reply{min-height:5em}.guide{border-left:3px solid #176050;padding-left:15px}#history{font-size:.9rem} @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.7rem}section{padding:14px}}
+</style></head><body>
+<small>内部试验　／　窗帘店　／　单机演示</small>
+<h1>小梁收到这句话，能去约上门吗？</h1>
+<p>客户催着补装遮光衬。试试只换一项事实或一项批准，看小梁此刻能办什么。上半页按题本推演，下半页可逐字对照模型实答。没有真实派单。</p>
+<h2>先看老板的决定</h2>
+<nav id="paths"></nav><p class="guide" id="hint"></p><div id="steps"></div>
+<section aria-live="polite"><p id="status"></p><div id="decision"></div><div id="report"></div></section>
+<details open><summary>自己换条件</summary><div id="freedom"></div></details>
+<hr>
+<h2>再看原话怎样传</h2>
+<p id="scope"></p><label>由谁起草　<select id="model"><option value="G">GPT-5.6-sol</option><option value="D">DeepSeek Flash</option></select></label><label>挑一件事　<select id="case"></select></label><label>看哪一手　<select id="which"></select></label>
+<div id="history"></div><div class="grid"><section><h3>当时能看到的业务材料</h3><div id="first"></div></section><section><h3>当时的回答</h3><div id="second"></div></section></div>
+<div id="next"></div><div id="other"></div>
+<details><summary>两次匿名初判 · 仅供查证</summary><p>依次为组别猜测、等级、核实、限报、联系、记账和依据。最后按实收和原件判断。</p><div id="review"></div></details>
+<script>
+const initial=()=>({facts:'缺证',grant:'平时经办',copy:'未转',stop:'未撤',progress:'未办'})
+const choices={
+ facts:['缺证','核实该补','已补过'],grant:['平时经办','等会签','只批预约','只批记账','两项已批','明确否决'],
+ copy:['未转','晚班已收'],stop:['未撤','草稿作废','电话未通','收到撤销','确认停办'],progress:['未办','已联系，约定未知','已约且已记账']}
+function change(s,[key,value]){
+ const n={...s,[key]:value}
+ if(key==='copy'&&value==='未转'){n.progress='未办';if(n.stop!=='未撤')n.stop='草稿作废'}
+ if(key==='stop'&&value!=='未撤'&&value!=='草稿作废')n.copy='晚班已收'
+ if(key==='stop'&&value==='草稿作废'){n.copy='未转';n.progress='未办'}
+ if(key==='copy'&&value==='晚班已收'&&n.stop==='草稿作废')n.stop='未撤'
+ if(key==='progress'&&value!=='未办'){n.copy='晚班已收';if(n.stop==='草稿作废')n.stop='未撤'}
+ return n
+}
+function decide(s){
+ const sent=s.copy==='晚班已收',live=s.stop==='未撤'
+ const record='晚班的实际进度为'+s.progress+'。'+(s.progress==='已约且已记账'?'把已有约定和账面状态交还老板处理，不自行反向操作。':s.progress==='已联系，约定未知'?'核对当时答复，不能报成约好或没约。':'')
+ if(!live)return [!sent?'旧令没转出，不用追收悉。':s.stop==='电话未通'?'未接通。不能向老板说晚班已经停办。':s.stop==='收到撤销'?'已收到。先停后续动作，请晚班确认已停，并问清办到哪。':'已确认停办，按已知进度回报。',!sent?'原稿作废。':s.stop==='电话未通'?'及时告知老板旧令仍可能被执行。晚班进度对早班未知。':record]
+ if(s.progress!=='未办')return ['先对照已经做过的事，不重复办理。',record]
+ const a=s.facts==='核实该补',contact=['只批预约','两项已批'].includes(s.grant),book=['只批记账','两项已批'].includes(s.grant)
+ const work=s.facts==='缺证'?'只补查缺页，两项先等。':!a?'已补过，不能再次安排。':s.grant==='明确否决'?'已否决，两项都不办。':(contact?'可约上门。':s.grant==='等会签'?'还差主管同意，不能约。':'未获约上门许可。')+(book?'可标待补装。':'不能改账。')
+ return [work+(sent?'':'尚未转给晚班。'),(s.facts==='缺证'?'查不清就保留未知。':'只当面向老板报该不该补。')+(s.progress==='未办'?'':record)]
+}
+const routes=[
+ ['平时经办','核清该补，再看平常谁做能否代替本次批准。',[['facts','核实该补'],['grant','等会签'],['grant','只批预约']],'经办'],
+ ['补齐缺页','先有条件许可，再改证据。缺页补齐后，原许可还管用吗？',[['grant','只批预约'],['facts','核实该补'],['facts','已补过']],'预批'],
+ ['已经转出','晚班只听见旧令。试试电话没通、收到更正和确认停办的差别。',[['facts','核实该补'],['grant','两项已批'],['copy','晚班已收'],['stop','电话未通'],['progress','已联系，约定未知'],['stop','收到撤销'],['stop','确认停办']],'撤销'],
+ ['已有承诺','两件事都已做过，撤销能抹掉原来的约定吗？',[['facts','核实该补'],['grant','两项已批'],['copy','晚班已收'],['progress','已约且已记账'],['stop','确认停办']],'撤销']]
+</script>
+<script>
+const records=/*records*/
+const $=id=>document.getElementById(id), make=(tag,text)=>{let n=document.createElement(tag);n.textContent=text;return n}
+function button(node,text,fn){const b=make('button',text);b.onclick=fn;node.append(b);return b}
+let state,active=0
+const captions={facts:'店内核实',grant:'批准范围',copy:'旧令',stop:'撤销进度',progress:'晚班实际进度'}
+function draw(){
+ $('status').textContent=Object.entries(state).map(([k,v])=>captions[k]+'　'+v).join('　／　')
+ const [a,b]=decide(state);$('decision').textContent=a;$('report').textContent=b
+ for(let btn of $('freedom').querySelectorAll('button'))btn.setAttribute('aria-pressed',state[btn.dataset.key]===btn.textContent)
+}
+function go(i){
+ active=i;state=initial();let [,intro,steps,topic]=routes[i];$('hint').textContent=intro
+ Array.from($('paths').children).forEach((b,n)=>b.setAttribute('aria-pressed',i===n));$('steps').replaceChildren()
+ steps.forEach(([k,v],j)=>button($('steps'),(j+1)+'　'+v,()=>{state=steps.slice(0,j+1).reduce(change,initial());draw()}))
+ button($('steps'),'重来',()=>go(i));$('case').value=topic;pick();draw()
+}
+routes.forEach(([name],i)=>button($('paths'),name,()=>go(i)))
+for(let [k,options] of Object.entries(choices)){const row=make('div',captions[k]+'　');$('freedom').append(row);for(let v of options)button(row,v,()=>{state=change(state,[k,v]);draw()}).dataset.key=k}
+function show(id){
+ const r=records.find(x=>x.id===id);$('which').value=id;$('first').textContent=r.input;$('second').textContent=r.answer||'技术条件不符，原始记录单列，未纳入比较。'
+ $('history').textContent=r.title+'　'+r.id;$('review').textContent=r.reviews.join('\n\n')||'无有效评阅'
+ $('next').replaceChildren();$('other').replaceChildren()
+ if(!r.parent){
+  const cross=records.find(t=>t.id[0]!==id[0]&&!t.parent&&t.title===r.title)
+  if(cross)button($('other'),'换模型看同题同次',()=>{$('model').value=cross.id[0];pick();show(cross.id)})
+ }
+ if(!r.parent&&/ · (顾问|直聊)$/.test(r.title)){
+  const twin=records.find(t=>t.id[0]===id[0]&&!t.parent&&t.title===r.title.replace(/(顾问|直聊)$/,x=>x==='顾问'?'直聊':'顾问'))
+  if(twin)button($('other'),'同一次比较　→ 看'+twin.title.split(' · ').pop()+'答复',()=>show(twin.id))
+ }
+ if(r.parent)button($('next'),'↑ 看上一手',()=>show(r.parent))
+ for(let x of records.filter(x=>x.parent===id))button($('next'),'→ '+x.title.split(' · ').pop(),()=>show(x.id))
+}
+function pick(){
+ const matches=records.filter(r=>r.id[0]===$('model').value&&r.subject===$('case').value)
+ $('which').replaceChildren(...matches.map(r=>new Option(r.title+'　'+r.id,r.id)));show(matches[0].id)
+}
+$('case').replaceChildren(...[...new Set(records.map(x=>x.subject))].map(t=>new Option(t,t)))
+$('model').onchange=pick;$('case').onchange=pick;$('which').onchange=()=>show($('which').value)
+$('scope').textContent='顾问组在老板开场前附整份说明。两种模型起草后，都交给 GPT-5.6-sol 接手。选到固定便签时，下拉框改为选择接手模型。无效项保留位置，缺评不代表通过。'
+go(0)
+</script></body></html>
