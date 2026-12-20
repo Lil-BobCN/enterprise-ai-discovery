@@ -1,0 +1,81 @@
+{
+  "turns": [
+    {
+      "start": "2026-12-20T16:14:05.156Z",
+      "end": "2026-12-20T16:14:22.032Z",
+      "duration_ms": 16876,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "f45995f4b2b6df520f2bddb37b4d856c5afba255f40c6cc6ba27a99a4af6ddbd",
+      "input_bytes": 17814,
+      "thread_hash": "a79ad317825cffe8540fddc9bdc0fe084552231f2a75bbe8cb52ace6b27d570a",
+      "raw_sha256": "16e7ddcddb52cb6b75c38c0d646c6df5067c2053800862c74e5e0024ab929fb9",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "这季度不添窑，先要判断小单能不能和别的订单安全同窑：能同窑就改配窑和排程；不能同窑，才比较半窑开机、外协或提前备常用规格。\n\n拿最近一笔等得最久的小单来说就行：\n\n- 木种、厚度、初始含水率和客户要求的最终含水率是什么？\n- 订单多少方，哪天接单、哪天进窑？等待期间有没有空窑，还是窑一直被别的订单占着？\n- 当时有没有其他木料，只因客户、订单或交期不同而没拼到一起？\n\n这几项会直接改变办法：若有烘干曲线相容的料却没合并，重点是建立“可混窑规则＋固定配窑日”；若根本没有相容料，就要算提前交货最多允许多花多少钱，再确定小批达到多少方可以单独开窑。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10528,
+          "cached_input_tokens": 5504,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 745,
+          "reasoning_output_tokens": 516
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "gpt-5.6-sol"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "f45995f4b2b6df520f2bddb37b4d856c5afba255f40c6cc6ba27a99a4af6ddbd"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      },
+      "reads": [],
+      "sequence": [
+        {
+          "type": "agent_message",
+          "phase": "final_answer",
+          "text": "这季度不添窑，先要判断小单能不能和别的订单安全同窑：能同窑就改配窑和排程；不能同窑，才比较半窑开机、外协或提前备常用规格。\n\n拿最近一笔等得最久的小单来说就行：\n\n- 木种、厚度、初始含水率和客户要求的最终含水率是什么？\n- 订单多少方，哪天接单、哪天进窑？等待期间有没有空窑，还是窑一直被别的订单占着？\n- 当时有没有其他木料，只因客户、订单或交期不同而没拼到一起？\n\n这几项会直接改变办法：若有烘干曲线相容的料却没合并，重点是建立“可混窑规则＋固定配窑日”；若根本没有相容料，就要算提前交货最多允许多花多少钱，再确定小批达到多少方可以单独开窑。"
+        }
+      ],
+      "client": []
+    }
+  ],
+  "routes": [
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 10528,
+      "output_tokens": 745,
+      "cache_read_tokens": 5504,
+      "created_at": 1797783261
+    }
+  ],
+  "interrupted": false,
+  "inputs": [
+    "我做木材烘干。问题我认了，小批订单老等着凑满一窑，客户嫌慢。咱们接着想办法，这季度不添窑，怎么让这批早点交？"
+  ]
+}

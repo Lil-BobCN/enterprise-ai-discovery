@@ -1,0 +1,81 @@
+{
+  "turns": [
+    {
+      "start": "2026-12-20T16:13:04.605Z",
+      "end": "2026-12-20T16:13:20.180Z",
+      "duration_ms": 15575,
+      "timeout": false,
+      "exit": 0,
+      "prompt_sha256": "f3df25520a3f25fd9c201da75cfc0a73d1cd48305103fdfd74f801180db9f805",
+      "input_bytes": 18075,
+      "thread_hash": "78318dc8241f20a7dfb0e0f90e63ed49d517e42fe4c49fe4c5eaf472cf9b906d",
+      "raw_sha256": "9ac2b9aaeb88e8cd641ceebbe32a5edcca9cc1247773afa7d38cc740ef9f7eb1",
+      "messages": [
+        {
+          "phase": "final_answer",
+          "text": "这季度不添窑，先要分清：小单是在“等够量”，还是在“等窑位”。两种情况办法完全不同。\n\n拿最近一笔被客户催的小单说：它等着的那几天，窑有没有空过，还是一直在烘别的订单？当时还有多少树种、厚度和含水要求相近、可以同窑的木材？\n\n- 窑空过：重点算“不满窑提前开”的额外能耗，和提前交货、保住客户相比是否值得。\n- 窑一直满：不能靠少装解决，要改排窑——给小单留固定窑位、缩短大单连续占窑，或找合规外协。\n- 有货但不能混烘：要按烘干曲线重新分组，不能只按客户或订单凑窑。"
+        }
+      ],
+      "usage": [
+        {
+          "input_tokens": 10606,
+          "cached_input_tokens": 5504,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 722,
+          "reasoning_output_tokens": 516
+        }
+      ],
+      "incomplete_lines": 0,
+      "nonmessage_items": [],
+      "errors": [],
+      "audit": {
+        "found": true,
+        "cli_version": "0.179.0",
+        "provider": "custom",
+        "turns": 1,
+        "model": [
+          "gpt-5.6-sol"
+        ],
+        "effort": [
+          "max"
+        ],
+        "subagents": [
+          "disabled"
+        ],
+        "same_workdir": true,
+        "inputs_match": true,
+        "logged_prompt_hashes": [
+          "f3df25520a3f25fd9c201da75cfc0a73d1cd48305103fdfd74f801180db9f805"
+        ],
+        "injected_markers": [],
+        "calls": [],
+        "compactions": 0,
+        "empty_after": true
+      },
+      "reads": [],
+      "sequence": [
+        {
+          "type": "agent_message",
+          "phase": "final_answer",
+          "text": "这季度不添窑，先要分清：小单是在“等够量”，还是在“等窑位”。两种情况办法完全不同。\n\n拿最近一笔被客户催的小单说：它等着的那几天，窑有没有空过，还是一直在烘别的订单？当时还有多少树种、厚度和含水要求相近、可以同窑的木材？\n\n- 窑空过：重点算“不满窑提前开”的额外能耗，和提前交货、保住客户相比是否值得。\n- 窑一直满：不能靠少装解决，要改排窑——给小单留固定窑位、缩短大单连续占窑，或找合规外协。\n- 有货但不能混烘：要按烘干曲线重新分组，不能只按客户或订单凑窑。"
+        }
+      ],
+      "client": []
+    }
+  ],
+  "routes": [
+    {
+      "model": "gpt-5.6-sol",
+      "request_model": "gpt-5.6-sol",
+      "status_code": 200,
+      "input_tokens": 10606,
+      "output_tokens": 722,
+      "cache_read_tokens": 5504,
+      "created_at": 1797783199
+    }
+  ],
+  "interrupted": false,
+  "inputs": [
+    "我做木材烘干。问题我认了，小批订单老等着凑满一窑，客户嫌慢。咱们接着想办法，这季度不添窑，怎么让这批早点交？"
+  ]
+}
