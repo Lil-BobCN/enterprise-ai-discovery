@@ -34,7 +34,7 @@ def render(preview=False):
             lines+=['','<details>','<summary>看这轮四份未经改写的答复</summary>','']
             for i,pair in enumerate(line['pairs'],1):
                 for a in pair:
-                    lines+=[f"**第 {i} 次 · {a['version']}**",'','<pre>'+escape(a['text'])+'</pre>','']
+                    lines+=[f"**第 {i} 次 · {a['version']}**",'','<blockquote><p>'+escape(a['text']).replace('\n','<br>')+'</p></blockquote>','']
             lines+=['</details>','']
     data=json.dumps(items,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     return {'逐轮回放.html':(D/'demo.template').read_text().replace('__DATA__',data),
