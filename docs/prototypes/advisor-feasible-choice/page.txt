@@ -21,6 +21,7 @@ function advance(state,text,seconds,group){
  return {part:part+Number(done),step:done?0:step+1,log:[...log,{part,step,text,seconds}]}
 }
 const $=id=>document.getElementById(id), states=groups.map(()=>({part:0,step:0,log:[]})), drafts=groups.map(()=>''), spent=groups.map(()=>0)
+const later=groups.map(()=>null)
 let g=0, then=performance.now()
 groups.forEach(([name],i)=>$('pick').add(new Option(name,i)))
 function show(){
@@ -48,11 +49,16 @@ function show(){
   $('memo').oninput=()=>{drafts[g]=$('memo').value;next.disabled=!drafts[g].trim()};$('memo').oninput()
  }else{
   add('h2','两份都读完了');add('p','可以回看自己的想法，也可以就此停下。')
+  function extra(){
+   add('h2','补看一条情况');add('p',groups[g][2]);add('small','这是读完后补看的材料，不代表顾问已经读到。')
+   let box=document.createElement('textarea');box.placeholder='现在会改选吗？还来得及吗？多花的工夫值不值？';box.rows=3;box.value=later[g]||'';box.oninput=()=>later[g]=box.value;$('view').append(box);box.focus()
+  }
+  if(later[g]===null)btn('补看一条情况',e=>{later[g]='';e.target.remove();extra()});else extra()
   if(g+1<groups.length)btn('读下一组',()=>{$('pick').value=++g;show()})
  }
  then=performance.now();window.scrollTo(0,0)
 }
 $('pick').onchange=()=>{spent[g]+=performance.now()-then;g=Number($('pick').value);show()}
-$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(groups.map(([name],i)=>({name,records:states[i].log,draft:drafts[i]})),null,2)],{type:'application/json'}));a.download='我的试读记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(groups.map(([name],i)=>({name,records:states[i].log,draft:drafts[i],after:later[i]})),null,2)],{type:'application/json'}));a.download='我的试读记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 show()
 </script></html>

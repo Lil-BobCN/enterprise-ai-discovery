@@ -12,7 +12,7 @@ def pack(row):
     return out
 def build():
     index=read('order.json')
-    data=[[title,[pack(read(path)) for path in pair]] for title,pair in index]
+    data=[[title,[pack(read(path)) for path in pair],note] for (title,pair),note in zip(index,read('after.json'),strict=True)]
     payload=base64.b64encode(json.dumps(data,ensure_ascii=False).encode()).decode()
     return (D/'page.txt').read_text().replace('PAYLOAD',payload)
 if __name__=='__main__':(D/'本季怎么选.html').write_text(build())
