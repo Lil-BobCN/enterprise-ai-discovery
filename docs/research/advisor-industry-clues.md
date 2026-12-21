@@ -2,7 +2,7 @@
 
 **顾问可以先看老板收一次钱，要为顾客做到哪一步，途中哪笔开销会落到自己头上。懂行的人还能在账单到手前，看出哪一点小差别会让这笔钱跳一档。** 以包邮的灯具店为例，两箱灯同样重，只差了约半厘米，按同一天的公开价，寄一箱能差 10.35 美元。老板值得在下次订箱前查清这件事。能不能换箱，还要看灯能否完好送到。
 
-这是[顾问职业这一题](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/150)的独立初判，待复核。**灯具店和对话是推演**，尺寸和货重是为检验判断特意选的。邮政规则和价格可以复算。文末另有企业实际发货的记录，不能拿它替这家店证明收益。
+这是[顾问职业｜初到一家陌生企业，哪些线索可以跨行业发现，哪些要懂行才看得出？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/150)的研究，待独立复核。**灯具店和对话是推演**，尺寸和货重是为检验判断特意选的。邮政规则和价格可以复算。文末另有企业实际发货的记录，不能拿它替这家店证明收益。
 
 ## 老板没说运费有问题，为什么会去查箱子
 
@@ -18,7 +18,7 @@
 | 熟悉寄递计价的人看怎样收费 | 同一天、同服务、同区、同重量，乙箱却多出 0.2 英寸。先按寄件日的规则算两张小票应差多少，再对实付。 | 若两票同价，先核服务、优惠、量的究竟是箱子内径还是封好后的外尺寸。解释不通就保留矛盾。 |
 | 包装人员看什么会伤到灯 | 玻璃罩易碎，少掉的空间可能原本留给固定件。先查两批内衬、灯罩接触点和同款破损情况，找能保护灯的选项。 | 若较小箱子的内衬让灯罩承力，或者已有可比试验显示不能满足完好交付要求，就先保留原包装。 |
 
-这里比较的是三种判断依据，一个人可以兼具几种本事。**先放下“乙单寄得更远了”**，因为这两票连计价区都相同，远近解释不了两票的区内价差。要解释全店平均邮费为什么变，仍得看各区订单占比。两张记录也没有给出员工选错箱的证据。
+这里比较的是三种判断依据，一个人可以兼具几种本事。**先放下“乙单寄得更远，邮费可能更高”**，因为这两票连计价区都相同，按这张价目表，区内远近不会改变基本邮费。要解释全店平均邮费为什么变，仍得看各区订单占比。两张记录也没有给出员工选错箱的证据。
 
 ## 为什么连做法没变的店也值得重看
 
@@ -30,7 +30,7 @@
 | [2026 年 7 月 12 日版同节](https://pe.usps.com/Archive/NHTML/DMMArchive20260712/133.htm)，各边有零头就进到下一整英寸 | 仍是 1,728，按 5 磅 | 13 × 12 × 12 = 1,872，除以 139 约为 13.47，进到 14 磅，高于实重 |
 | [7 月 12 日价目表第 7 页，Ground Advantage 零售包裹第 5 区，5 和 14 磅两行](https://pe.usps.com/Archive/NHTML/DMMArchive20260712/Notice123.htm) | 17.45 美元 | 27.80 美元 |
 
-**10.35 美元是同日两种尺寸的基本邮费差。** 没拿前后两期的支出作差，也没有证据表明邮局多收了钱。按本例条件，差别来自取整后跨过门槛。只更新体积重的除数，仍把 12.2 舍成 12，就会漏掉整笔差额。取整定义见[手册 604 第 7.1.3 节](https://pe.usps.com/Archive/NHTML/DMMArchive20260712/604.htm)。[邮政部门正式公告第 1、2、4 页](https://www.govinfo.gov/content/pkg/FR-2026-05-15/pdf/2026-09785.pdf#page=4)可交叉核对生效日、取整和除数。邮政档案网页本次可通过检索工具打开，本机直接下载时跳到错误页。公告可以另外下载，价格仍须看当期价目表。
+**10.35 美元是同日两种尺寸的基本邮费差。** 没拿前后两期的支出作差，也没有证据表明邮局多收了钱。按本例条件，差别来自取整后跨过门槛。只更新体积重的除数，仍把 12.2 舍成 12，就会漏掉整笔差额。取整定义见[手册 604 第 7.1.3 节](https://pe.usps.com/Archive/NHTML/DMMArchive20260712/604.htm)。[邮政部门正式公告第 1–4 页](https://www.govinfo.gov/content/pkg/FR-2026-05-15/pdf/2026-09785.pdf#page=4)可交叉核对生效日、取整和除数。邮政档案网页本次可通过检索工具打开，本机直接下载时跳到错误页。公告可以另外下载，价格仍须看当期价目表。
 
 **最容易误判的是拿旧账试算。** 假设旧表只留按当时规则取整后的边长，两种箱子都会记成 12。仓库过去即使一笔也没填错，今天把整本表重算一遍，仍分不出哪票会跳档。先找未取整的原始读数或对应实物记录。若都没留，就把历史受影响的票数列为未知。眼下量到的样箱只能帮助判断接下来订哪批。这个动作值得单独保留，通用的“查版本、看原件”还没说透**原件当时可能就没留下今天要区分的差别**。
 
@@ -38,7 +38,7 @@
 
 下面推演顾问如何先交代查到了什么，再请老板纠正。
 
-> 我先看了两张同款灯的装箱记录。两票都准时，去的也是同一计价区。光看重量会漏掉一件事，按当日邮局公开价，箱子长出这点，一票就可能多花 10.35 美元。我把它算成了店里承担的开销。你们实际是照邮局小票自己付，还是有人按固定价包了？如果是包干，这笔账就不用再翻了。
+> 我先看了两张同款灯的装箱记录。两票都准时，去的也是同一计价区。光看重量会漏掉一件事，按当日邮局公开价，箱子长出这点，一票就可能多花 10.35 美元。先不用翻整月的账。你们是按邮局小票自己付，还是有人按固定价包了？如果两种箱子你们付的都一样，这笔差价就可以放下了。
 
 若老板纠正“这两个数是供货商写的内径”，应立即撤回对这两票的算价，只保留条件算例。若老板确认店里实付，就把待核问题说给他听，**同样卖一盏包邮灯，有没有一批箱子让店里多付了邮费，又没换来相应的保护？** 老板认可、愿意继续，再比较订箱选择。老板想停，留下两票的条件差价和重看时机即可。
 
@@ -54,6 +54,8 @@
 
 **职业要求。** 国际管理咨询协会理事会的[能力框架第 2–4 页，A1、A2](https://www.cmc-global.org/sites/default/files/public/icmci_cmc002_competence_framework_version_4.0_1.pdf#page=3)要求了解客户、行业和外部影响，区分业务理解与专业经验。[第 7 页 C.2.1–2.2](https://www.cmc-global.org/sites/default/files/public/icmci_cmc002_competence_framework_version_4.0_1.pdf#page=7)要求顾问看全局、选出先做的事并让客户参与选择。[第 10 页 D.2.2](https://www.cmc-global.org/sites/default/files/public/icmci_cmc002_competence_framework_version_4.0_1.pdf#page=10)提到按需借助别人的专长。这些是能力描述，没有规定陌生企业先查运费，也不能证明哪类人发现得更早。
 
+国际劳工局的《管理咨询》还提醒，顾问习惯用哪种方法，会影响他先看到什么。[第 46–47 页](https://www.ilo.org/public/libdoc/ilo/1976/76B09_444.pdf#page=49)建议有其他查法时向客户交代选择和理由。[第 17 页](https://www.ilo.org/public/libdoc/ilo/1976/76B09_444.pdf#page=22)区分了管理与技术相连的判断和需要技术专家接手的部分。放到这家店，顾问可以解释为什么订箱前值得核邮费，至于哪种内衬能护住灯罩，要靠适用的试验。
+
 **三种方法各自改变了一个判断。**
 
 1. 哈佛商学院战略与竞争力研究所的[价值链说明，开头两段](https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-value-chain.aspx)把售价、成本和创造价值的具体活动连起来，还看上下游。用在这里，包装既花钱又帮助履约，因而把售后连回原单。
@@ -62,7 +64,19 @@
 
 **企业实务，作者事后报告。** 亚马逊研究团队[论文第 2 页](https://cdn.amazon.science/0c/6c/9d0986b94bef92d148f0ac0da1ea/think-out-of-the-package-recommending-package-types-for-e-commerce-shipments.pdf#page=2)已经提出怎样兼顾运费和货损。能辨认的专业判断从[第 12–13 页第 4.2 节](https://cdn.amazon.science/0c/6c/9d0986b94bef92d148f0ac0da1ea/think-out-of-the-package-recommending-package-types-for-e-commerce-shipments.pdf#page=12)看得更清楚。团队先排除装不下商品的选项。对已有销售记录、原包装破损多的商品，也排除了保护更弱的选项。[第 15 页第 4.3 节](https://cdn.amazon.science/0c/6c/9d0986b94bef92d148f0ac0da1ea/think-out-of-the-package-recommending-package-types-for-e-commerce-shipments.pdf#page=15)报告约 13 万种商品改用推荐包装，涉及发货量的 21%。与原包装发货相比较，材料成本上升 2%，每票运输成本下降 5%，破损率下降 24%。三个百分比的基数不同，不能相加。这里可借的是**有些商品值得多花材料钱**。报告这项发货比较时没有交代随机分配，不能推断本店的收益，也没有老板首谈或外部顾问主动选题的证据。
 
+## 玩具厂的反例，改申报还是改箱子？
+
+同样是箱子带来额外费用，另一家企业值得先查的却是报给承运商的数字。运费审查公司 Intelligent Audit 在[玩具厂报告第 2 页](https://cdn.prod.website-files.com/67919b855577174b16b6e180/69b317b336bbc9f87e6624de_IA%20Case%20Studies_toy%20company_dimensional%20weight%20savings.pdf#page=2)说，厂里一种常用箱报的是 19 × 11 × 8，承运商量得 20 × 12 × 9。报告采用的换算数是 225。两组长宽高相乘，再除以 225 并向上取整，计费重量就从 8 磅变成了 10 磅。除了更正费用，原来选的 Ground Saver 配送服务到了 10 磅档，合同折扣也不划算。[第 4 页](https://cdn.prod.website-files.com/67919b855577174b16b6e180/69b317b336bbc9f87e6624de_IA%20Case%20Studies_toy%20company_dimensional%20weight%20savings.pdf#page=4)建议改正申报尺寸，换用 Ground 服务。这里用的是玩具厂的合同，不能套用灯具店的零售价。
+
+能归给这家公司的判断，是把同一种箱子的尺寸更正、计费重量和合同折扣连起来。缺委托底稿和首谈记录，无法判断谁先发现运费异常。我的推演是，若一笔货出现两套尺寸，先用已有记录比对封箱实测、传出的数字和承运商回单，有出入再请发货人核对量法和上传记录。即使箱子完全不动，选择也可能变。若三处一致，就放下申报有误的猜测。
+
+[第 3 页表格](https://cdn.prod.website-files.com/67919b855577174b16b6e180/69b317b336bbc9f87e6624de_IA%20Case%20Studies_toy%20company_dimensional%20weight%20savings.pdf#page=3)还能用来查一个影响老板决定的假设。2025 年 11 月至 2026 年 1 月，两种服务在 10 磅档的单件均价相差约 16.80 美元（5,436,862 ÷ 188,523 减去 467,200 ÷ 38,812）。若 188,523 件都能换，按未舍入的均价差算约 317 万美元。再乘 90%，就能复算出报告列的约 285 万美元。第 2 页说，Ground Saver 的 10 磅包裹中约九成涉及上述情况。这个算法是我从表里推回的，报告未给逐票底稿。
+
+**这九成里有多少真能换服务，还要逐票核。** 物流负责人要对同一票货核实另一种服务能否送达、能否守住交期、合同价是多少，财务再核最终扣款。两组平均价差不能当成同一票能少付的钱，报告也没有提供改后实付。
+
 ## 已见提示与初判边界
+
+[灯具店初判的固定版本](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/e34ff29952dd8713c81e41d6103ea43bd0af002f/docs/research/advisor-industry-clues.md)保留了补入玩具厂报告之前的判断。本题未读同阶段另两路的结论。选例前已知[上一阶段复核稿开头的提示](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/1344d8762deb3840b4dd2524b599f8f6928ddde0/docs/research/advisor-discovery-review.md#L1-L28)。选定灯具店、计费门槛和防损两条查法后，读过现版说明的开头，之后提出旧表可能丢掉尺寸差别的判断，写完初稿。不能当作全程没见过旧做法的发现。
 
 - [阶段约定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/143#issuecomment-7903177583)和[第一阶段决定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/148#issuecomment-7904899499)已提示要分清谁先选题、先查与先改、怎样减少老板的负担。已见图文店询价、急单和图书馆预算例。寄递门槛与灯具店由本次研究选定，研究时已知道要找行业差异。这个构造不能证明顾问在毫无提示时自然会想到量箱子。
 - [早期设计](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/2a06013acec38ce6bbd0622338b55dc56cac7694/docs/research/consultant-model-synthesis.md#L52-L57)已允许把目标和经过一起查。[旧分支原型](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/6a3d3ed3f4005088fc32da5141c322af159b829a/docs/prototypes/advisor-create/RC2.md#L10-L14)允许还原一件工作。[当时模拟老板的开场](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/6a3d3ed3f4005088fc32da5141c322af159b829a/docs/prototypes/advisor-create/freeze.py#L7-L10)已经问能否多接急单。[分组记录](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/6a3d3ed3f4005088fc32da5141c322af159b829a/docs/prototypes/advisor-create/key.json#L18-L33)对应的[原话 105 和 108](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/6a3d3ed3f4005088fc32da5141c322af159b829a/docs/prototypes/advisor-create/early.json#L18-L33)里，旧顾问和直接聊天都想到核加班。只能说明在已有选题下提出过查法。
