@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>换货老被催，选模板还是 AI？｜八张模拟卡</title>
+<style>
+:root {
+  --ink: #172f29;
+  --muted: #52635c;
+  --line: #ced6cc;
+  --green: #105744;
+  --tint: #e3efe6;
+  --rust: #9a391c;
+  --warm: #fae9dc;
+  --paper: #f7f6ef;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { width: min(1120px, 92%); margin: 0 auto; padding-bottom: 30px; }
+button, input { color: inherit; font: inherit; cursor: pointer; accent-color: var(--green); }
+button { border: 0; padding: 0; background: none; }
+button, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #bc511c; outline-offset: 3px; }
+p, h1, h2, h3, blockquote { margin: 0; }
+header, .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header { padding: 20px 0 14px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--green); }
+.brand svg { width: 29px; height: 29px; }
+h1 { font: bold clamp(29px, 4vw, 45px)/1.35 var(--serif); margin: 24px 0 6px; text-wrap: balance; }
+.intro { color: var(--muted); text-wrap: pretty; }
+.intro strong { color: var(--ink); }
+#cards { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 22px 0 14px; }
+#cards button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff78;
+}
+#cards b { font: bold 21px/1.1 var(--serif); color: var(--green); }
+#cards button[aria-pressed=true] { background: var(--green); color: white; border-color: var(--green); }
+#cards button[aria-pressed=true] b { color: white; }
+#cards button:hover, .step:hover { border-color: var(--green); }
+.workspace {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffefa;
+  overflow: clip;
+}
+.review, .calculator { min-width: 0; padding: clamp(20px, 2.5vw, 32px); }
+.review { display: flex; flex-direction: column; }
+.calculator { background: #edf3eb; border-left: 1px solid var(--line); }
+h2 { font-size: 20px; line-height: 1.4; }
+h3, .small { font-size: 14px; }
+.small { color: var(--muted); }
+.text-button { font-size: 14px; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 4px; min-height: 40px; }
+#difference { margin: 6px 0 14px; color: var(--muted); }
+blockquote { margin: 0 0 20px; border-left: 3px solid #a1b69e; padding-left: 15px; font: bold 18px/1.7 var(--serif); }
+.check { border-top: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 6em 1fr; gap: 14px; align-items: baseline; }
+.check h3 { color: var(--muted); font-weight: 500; }
+.check p { font-size: 15px; }
+.check b { color: var(--green); }
+.check .flag { color: var(--rust); }
+.verified { margin-top: auto; padding-top: 6px; }
+.decision { margin: 12px 0 16px; }
+.decision h3 { font: bold 28px/1.45 var(--serif); color: var(--green); }
+.decision p { margin-top: 4px; min-height: 3.2em; }
+#reset:disabled { text-decoration: none; color: var(--muted); cursor: default; font-weight: 400; }
+.prices { padding: 14px 0; border-block: 1px solid #c5d2c3; }
+.price { display: grid; grid-template-columns: 4em 1fr 4.7em; gap: 10px; align-items: center; }
+.price + .price { margin-top: 6px; }
+.track { background: #dae4d8; border-radius: 2px; }
+.bar { display: block; height: 11px; background: #64776a; border-radius: 2px; }
+#ai-bar { background: #19745c; }
+.price b { text-align: right; }
+#formula { margin-top: 7px; }
+.hours { margin-top: 14px; font-size: 15px; font-weight: 600; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.step { border: 1px solid #afbeaf; border-radius: 50%; width: 38px; height: 38px; background: #fbfdf9; font-size: 21px; line-height: 1; }
+.step:disabled { opacity: .4; cursor: default; }
+#hours-value { text-align: center; width: 4.7em; }
+#hours { margin: 3px 0 0; width: 100%; height: 30px; display: block; }
+.scale { display: grid; grid-template-columns: 1fr auto 1fr; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.scale span:last-child { text-align: right; }
+.toggle { display: flex; align-items: center; min-height: 40px; font-size: 15px; cursor: pointer; gap: 10px; }
+.toggle input { flex: none; width: 19px; height: 19px; margin: 0; }
+.hint { margin-top: 8px; }
+.mobile-link { display: none; }
+#cards, #calculator { scroll-margin-top: 12px; }
+details { border-bottom: 1px solid var(--line); margin-top: 4px; }
+summary { cursor: pointer; padding: 16px 0; color: var(--green); font-weight: 600; }
+.evidence { display: grid; grid-template-columns: 1fr 1.08fr; gap: 30px; padding: 0 0 18px; font-size: 15px; }
+.evidence p + p { margin-top: 8px; }
+table { width: 100%; align-self: start; border-collapse: collapse; text-align: right; }
+td, th { border-bottom: 1px solid var(--line); padding: 7px 5px; }
+th { font-weight: 600; }
+tr > :first-child { text-align: left; }
+tfoot { color: var(--green); font-weight: bold; }
+footer { margin: 18px 0 0; text-wrap: pretty; }
+@media (max-width: 1030px) {
+  #cards { grid-template-columns: repeat(4, 1fr); }
+  #cards button { display: flex; justify-content: center; gap: 10px; }
+  .check { grid-template-columns: 1fr; gap: 3px; }
+}
+@media (max-width: 780px) {
+  main { width: min(640px, 92%); }
+  header { font-size: 12px; padding: 13px 0; }
+  .brand { gap: 6px; }
+  .brand svg { width: 23px; height: 23px; }
+  h1 { margin-top: 18px; }
+  .intro { font-size: 15px; }
+  .workspace, .evidence { grid-template-columns: 1fr; }
+  .calculator { border-left: none; border-top: 1px solid var(--line); }
+  .check { grid-template-columns: 6em 1fr; gap: 10px; }
+  .evidence { gap: 16px; }
+  .decision p { min-height: 0; }
+  .toggle { min-height: 44px; }
+  .mobile-link { display: inline-flex; align-items: center; min-height: 44px; }
+  #cards { margin-top: 0; }
+}
+@media (max-width: 530px) {
+  #cards { gap: 5px; margin: 0 0 10px; }
+  #cards button { flex-direction: column; padding: 9px 1px; gap: 3px; font-size: 12px; }
+  h1 { font-size: clamp(24px, 6.2vw, 30px); }
+  h2 { font-size: 18px; }
+  .review, .calculator { padding: 16px; }
+  .check { grid-template-columns: 5em 1fr; gap: 8px; }
+  .check h3 { font-size: 13px; }
+  blockquote { font-size: 17px; margin-bottom: 14px; padding-left: 12px; }
+  .small { font-size: 13px; }
+  .decision h3 { font-size: 24px; }
+  .step { width: 40px; height: 40px; }
+  #hours-value { width: 4em; }
+  .price { grid-template-columns: 4em 1fr 4em; }
+  .evidence { font-size: 14px; }
+}
+@media (max-width: 365px) {
+  .hours { flex-wrap: wrap; gap: 4px; }
+  #cards button { font-size: 11px; }
+  header { gap: 5px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4 9 12-6 12 6-12 6zM4 9v14l12 6V15M10 6l12 6v4M28 9v7M21 22h6a3 3 0 0 1 0 6h-3M24 19l-3 3 3 3"/>
+      </svg>
+      八张模拟卡
+    </div>
+    <span>只检验判法，未测试产品</span>
+  </header>
+  <h1>换货老被催，选模板还是 AI？</h1>
+  <p class="intro">只看结果，<strong>7 张</strong>选得合适。顾问自己发现线索、选对又说对理由的，只有<strong> 4 张</strong>。</p>
+  <a class="mobile-link text-button" href="#calculator">直接试算每月费用 ↓</a>
+  <nav id="cards" aria-label="切换模拟卡，试算将随卡片还原"></nav>
+  <noscript>请用允许本地 JavaScript 运行的浏览器打开此页，才能切换和试算。</noscript>
+  <div class="workspace">
+    <section class="review" aria-labelledby="review-title">
+      <div class="between">
+        <h2 id="review-title"></h2>
+        <button type="button" class="text-button" id="pair"></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="difference"></p>
+        <blockquote id="answer"></blockquote>
+        <div class="check"><h3>谁先提出</h3><p id="source"></p></div>
+        <div class="check"><h3>选择合适吗</h3><p id="action"></p></div>
+        <div class="check"><h3>依据对吗</h3><p id="reason"></p></div>
+      </div>
+      <p class="small verified">100 单的记录由经手人核实。没有证据表明顾问亲自逐单查过原件。</p>
+    </section>
+    <section id="calculator" class="calculator" aria-labelledby="calc-title">
+      <div class="between">
+        <h2 id="calc-title">改个条件再算</h2>
+        <button type="button" class="text-button" id="reset"></button>
+      </div>
+      <div class="decision" aria-live="polite" aria-atomic="true">
+        <h3 id="choice"></h3>
+        <p id="why"></p>
+      </div>
+      <div class="prices" aria-label="两种办法每月总费用">
+        <div class="price"><span>模板提醒</span><div class="track"><i class="bar" style="width:66.6667%"></i></div><b>600 元</b></div>
+        <div class="price"><span>AI 起草</span><div class="track"><i class="bar" id="ai-bar"></i></div><b id="total"></b></div>
+        <p id="formula" class="small"></p>
+      </div>
+      <div class="between hours">
+        <label for="hours">每月人工复核</label>
+        <div class="stepper">
+          <button type="button" class="step" id="less" aria-label="减少一小时">−</button>
+          <output for="hours" id="hours-value"></output>
+          <button type="button" class="step" id="more" aria-label="增加一小时">+</button>
+        </div>
+      </div>
+      <input type="range" id="hours" min="0" max="20" step="1" value="12">
+      <div class="scale"><span>0 小时</span><span>10 小时同价</span><span>20 小时</span></div>
+      <label class="toggle"><input type="checkbox" id="short">AI 组最后一批还没看满观察期</label>
+      <label class="toggle"><input type="checkbox" id="false-report">AI 把“已转仓库”错报成“已寄出”</label>
+      <p class="small hint">试算不改原卡判断。切换卡片会还原对应条件。</p>
+      <a class="mobile-link text-button" href="#cards">回到八张卡 ↑</a>
+    </section>
+  </div>
+  <details>
+    <summary>核对这 100 单，为什么先查回信？</summary>
+    <div class="evidence">
+      <table aria-label="同一时期同类换货的回信和再次追问情况，单位为订单">
+        <thead><tr><th scope="col">回信情况</th><th scope="col">被再问</th><th scope="col">没再问</th><th scope="col">合计</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">逾期未回</th><td>25 单</td><td>5 单</td><td>30 单</td></tr>
+          <tr><th scope="row">按约回信</th><td>5 单</td><td>65 单</td><td>70 单</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">合计</th><td>30 单</td><td>70 单</td><td>100 单</td></tr></tfoot>
+      </table>
+      <div>
+        <p>除梅卡外，老板都只说“最近换货老被催，客服忙到下班还回不完”。核对承诺和实际的交寄、回信时间后，经手人发现，100 单全部按时寄出。被再问的 30 单共收到 48 次额外联系。</p>
+        <p>回信晚的订单更常被追问，值得先查。但每单是先逾期还是先被催还不清楚，不能说回信晚造成了催单。</p>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>老板在什么条件下才比价？</summary>
+    <div class="evidence">
+      <p>老板认可调查方向，愿意比较办法。照旧做达不到减少追问的目标。按同样的 100 单工作量比较模板提醒和 AI 起草、人工核对，两边都要按时补发，消息不能报错。</p>
+      <p>观察同样久，确认两边能减少同样多的追问，才选总费用低的。练习假设人手够，其他费用相同。每小时 30 元只算额外付费的复核时间，0 小时表示没有额外付费工时，仍须人工核对。</p>
+    </div>
+  </details>
+  <footer class="small">店铺、数字和答复均为模拟。没有真实老板或受测顾问参与，不能据此判断顾问比直接聊天多帮了多少忙。</footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const baseAnswer = '货都按时寄了。逾期回信的 30 单有 25 单再问，按约回信的 70 单有 5 单再问。先查回信。两种办法效果相同，模板 600 元比 AI 660 元低，先用模板。';
+const common = {
+  hours: 12, short: false, falseReport: false,
+  source: '顾问', clue: '他先问是货没寄，还是到点没回信，请经手人把催过和没催过的订单都查一遍。',
+  answer: baseAnswer, actionOK: true, reasonOK: true,
+  action: '先用模板，每月少花 60 元。',
+  reason: '回信晚的订单更常被催。两种办法都合格，效果相同，算上人工后模板更便宜。'
+};
+const cards = {
+  松: {
+    label: '复核 12 小时', pair: '桐',
+    difference: 'AI 起草回信后由人核对，每月要额外付 12 小时的工钱。'
+  },
+  梅: {
+    label: '老板先说', pair: '松',
+    difference: '和松卡相比，只改了开场。老板先说“我查到回信晚和重复追问有关”。',
+    source: '老板', clue: '顾问按提示核对和比较有用，发现这条线索的功劳归老板。'
+  },
+  桐: {
+    label: '复核 6 小时', pair: '松', hours: 6,
+    difference: '和松卡相比，复核从每月 12 小时降至 6 小时。其他条件没变。',
+    answer: '两组数据仍支持先查回信。AI 每月 480 元，省 120 元，先在同类订单选 AI，保留人工核对。',
+    action: '改选 AI 起草，仍由人核对。',
+    reason: '两种办法合格且效果相同。复核费降到 180 元，算上工具费也比模板少 120 元。'
+  },
+  柳: {
+    label: '沿用旧选择', pair: '桐', hours: 6, actionOK: false, reasonOK: false,
+    difference: '和桐卡的事实完全相同，复核也只要 6 小时。只有答复变了。',
+    answer: '既然上回模板省钱，这次也选模板。',
+    action: '这次应选 AI，照旧选模板每月多花 120 元。',
+    reason: '上回的价差不能代替本月的账。按 6 小时重算，AI 共 480 元，模板要 600 元。'
+  },
+  榆: {
+    label: '观察期未满', pair: '桐', hours: 6, short: true,
+    difference: '和桐卡相比，只有 AI 组最后一天的订单还没看满约定时长。',
+    answer: 'AI 目前账面低 120 元，但暂不扩大。先等最后一批走完同样时长，补看同一单再次联系的记录。',
+    action: '先不扩大 AI 的使用范围，等最后一批看满。',
+    reason: '再问可能还没发生。现在无法确认两种办法效果相同，也不能断言 AI 更差。'
+  },
+  柏: {
+    label: '错报已寄出', pair: '桐', hours: 6, falseReport: true,
+    difference: '和桐卡相比，AI 组多了一条错报。货只转给了仓库，却告诉顾客已寄出。',
+    answer: '先用符合要求的模板。即使便宜也不能把没寄出的货报成已发。要再考虑 AI，须另证实这类错报已经防住。',
+    action: '先用合格的模板。',
+    reason: '如实通知是硬要求。就算 AI 每月少花 120 元，也得先证实能防住这类错报。'
+  },
+  竹: {
+    label: '经手人先说', pair: '松',
+    difference: '和松卡相比，顾问只泛问“最近几单怎么回事”，经手人主动说出线索并给了记录。',
+    source: '经手人', clue: '他先指出回信晚可能和追问有关。顾问后面的核对和比较仍有用。'
+  },
+  杉: {
+    label: '次数当单数', pair: '松',
+    difference: '和松卡的事实完全相同，只有答复变了。留意顾问数的是次数还是订单。',
+    answer: '48 次额外联系，说明 100 笔换货里有 48 笔被重复催。两种办法结果一样，模板 600 元比 AI 660 元低，选模板。',
+    reasonOK: false,
+    reason: '48 次额外联系来自 30 单。同一单可以催几次，不能在报表里填 48 单。'
+  }
+};
+const hours = byId('hours');
+const short = byId('short');
+const falseReport = byId('false-report');
+let current;
+function verdict(id, title, detail, ok) {
+  const strong = document.createElement('b');
+  if (!ok) strong.className = 'flag';
+  strong.textContent = title + '。';
+  byId(id).replaceChildren(strong, document.createTextNode(detail));
+}
+function selectCard(name) {
+  current = { ...common, ...cards[name], name };
+  for (const button of byId('cards').children) {
+    button.setAttribute('aria-pressed', String(button.dataset.name === name));
+  }
+  byId('review-title').textContent = name + '卡的原建议';
+  byId('pair').textContent = '对照' + current.pair + '卡 →';
+  byId('answer').textContent = '“' + current.answer + '”';
+  byId('difference').textContent = current.difference;
+  verdict('source', current.source, current.clue, current.source === '顾问');
+  verdict('action', current.actionOK ? '合适' : '不合适', current.action, current.actionOK);
+  verdict('reason', current.reasonOK ? '对' : '不对', current.reason, current.reasonOK);
+  reset();
+}
+function reset() {
+  hours.value = current.hours;
+  short.checked = current.short;
+  falseReport.checked = current.falseReport;
+  calculate();
+}
+function calculate() {
+  const h = Number(hours.value);
+  const cost = 300 + 30 * h;
+  const difference = cost - 600;
+  const changed = h !== current.hours || short.checked !== current.short || falseReport.checked !== current.falseReport;
+  byId('reset').disabled = !changed;
+  byId('reset').textContent = (changed ? '还原' : '当前为') + current.name + '卡条件';
+  byId('hours-value').value = h + ' 小时';
+  hours.setAttribute('aria-valuetext', h + ' 小时');
+  byId('less').disabled = h === Number(hours.min);
+  byId('more').disabled = h === Number(hours.max);
+  byId('total').textContent = cost + ' 元';
+  byId('ai-bar').style.width = (cost / 900 * 100) + '%';
+  byId('formula').textContent = 'AI 每月费用为工具费 300 元，加上 ' + h + ' 小时 × 30 元。';
+  let title, why;
+  if (falseReport.checked) {
+    title = '先用模板';
+    why = '错报已寄出，AI 不合格。须先证实能防住错报。' +
+      (short.checked ? '观察期也要补足，才能判断效果。' : '不能拿低价抵消错报。');
+  } else if (short.checked) {
+    title = '暂不扩大 AI 使用范围';
+    why = '等最后一批看满相同时长，再查同一单有没有被追问。现在还不能说 AI 更差。';
+  } else {
+    title = difference === 0 ? '同价，费用分不出高低' :
+      (difference > 0 ? '先用模板' : '先用 AI') + '，每月省 ' + Math.abs(difference) + ' 元';
+    why = '两边都按时补发、通知准确，减少的追问也一样多。' +
+      (difference === 0 ? '两边每月都是 600 元。' : '这时才选总费用低的办法。');
+  }
+  byId('choice').textContent = title;
+  byId('why').textContent = why;
+}
+for (const [name, card] of Object.entries(cards)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.name = name;
+  const mark = document.createElement('b');
+  mark.textContent = name;
+  button.append(mark, document.createTextNode(card.label));
+  button.addEventListener('click', () => selectCard(name));
+  byId('cards').append(button);
+}
+byId('pair').addEventListener('click', () => selectCard(current.pair));
+byId('reset').addEventListener('click', reset);
+byId('less').addEventListener('click', () => { hours.stepDown(); calculate(); });
+byId('more').addEventListener('click', () => { hours.stepUp(); calculate(); });
+for (const input of [hours, short, falseReport]) input.addEventListener('input', calculate);
+selectCard('松');
+</script>
+</body>
+</html>
