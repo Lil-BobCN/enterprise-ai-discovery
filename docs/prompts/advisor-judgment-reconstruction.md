@@ -1,5 +1,7 @@
 # 从真实企业的决定倒推顾问能力，换个情境还能用吗？
 
+> **后续任务先读[顾问能力与 Codex 的研究次序](advisor-capability-transfer.md)。** 本文保留农场例子和重建方法。先回顾旧成果、与负责人选定研究角度，再决定何时采用这些方法。下文的实验提议仍需另行授权。
+
 供[负责人取舍](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/171)审阅的任务提示词。沿用[上一版任务](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/b566717c87c90fcfc15466532d993a85671328f7/docs/prompts/advisor-judgment.md)的产品目标和验收约定，调整本轮建议的先后顺序。先用现有报告检验能重建哪一步，再决定是否补找原始委托。本文供研究者使用，案例和判据不发给受测顾问。
 
 ## 先看这次改了什么
