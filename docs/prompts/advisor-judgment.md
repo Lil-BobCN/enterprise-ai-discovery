@@ -1,10 +1,12 @@
 # 如何让智能体在关键时刻用上优秀企业顾问的判断方法？
 
-请在当前工作区的 `Lil-BobCN/issue-140` 分支接手[负责人审阅｜老板没给方向时，怎样才算顾问比直聊多帮了一步，值得继续投入吗？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/140)。用 `wayfinder` 继续当前审阅，按仓库的 [AGENTS.md](../../AGENTS.md)、[术语表](../../GLOSSARY.md)和 [Wayfinder 约定](../agents/issue-tracker.md#wayfinder)工作。用 GitHub 核对[企业顾问总地图](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/1)、审阅评论、指派和依赖的最新状态。
+先看[上次审阅的决定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/140#issuecomment-7935639809)和[一份真实委托的核实记录](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/161#issuecomment-7935765513)。后续取舍由[核过真实委托后，有什么依据值得恢复下一项工作？](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/162)承接。用 `wayfinder` 核对进度，按仓库的 [AGENTS.md](../../AGENTS.md)、[术语表](../../GLOSSARY.md)和 [Wayfinder 约定](../agents/issue-tracker.md#wayfinder)工作。用 GitHub 核对[企业顾问总地图](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/1)、审阅评论、指派和依赖的最新状态。
 
 **核心问题是，怎样把优秀企业顾问长期积累的专业判断和思维方式，转化成智能体在特定业务情境下能主动用对的思考方法？** 同时要有办法证明，换一家没练过的企业，老板仍能从中受益。
 
-本轮先和负责人把研究目标、取证办法和判断标准想清楚。写下这份交接时，审阅仍开放，[小范围对照](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/142#issuecomment-7913659087)已归档，[整合顾问包](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/81)仍暂停。负责人认可研究方向，尚未决定投入哪一项。先读[真实案例分段稿](../research/advisor-judgment/case.md)，再查[一页复盘](../research/advisor-judgment/README.md)和[评阅方案](../research/advisor-judgment/protocol.md)。开测、改包、建票或改地图，按各自的决定范围推进。
+**审阅和获准的一次选材核实都已结束。** 候选的早期材料缺少当事人填写的申请或首谈，公开会又已有议题，无法确认老板起初没指定问题，也分不清谁先选了重点。[该项目及同源材料已登记](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/23#issuecomment-7935764505)，不得改写成无方向开场。未经新决定，不补选、编题、开测或改包。[小范围对照](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/142#issuecomment-7913659087)仍归档，[整合顾问包](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/81)仍暂停。
+
+以下是已审阅的工作依据。需要复查时看[真实案例分段稿](../research/advisor-judgment/case.md)、[一页复盘](../research/advisor-judgment/README.md)和[评阅方案](../research/advisor-judgment/protocol.md)。研究原件和排除清单不进入试用包。先核对新增决定，只重看受影响的判断，无须重做已完成的复盘。
 
 ## 先读这本八页小册子
 
@@ -65,12 +67,12 @@
 
 今后顾问与直聊两组只用 **GPT 6.3 Astra，推理强度 High**。先核实实际配置、入口、工具与权限，核不到就报告缺口。旧结果保留当时的配置和适用范围。小范围探索不能抵扣[同版正式对照](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/157#issuecomment-7910474985)。正式对照仍要求至少一个目标应用、同一入口、同一冻结候选包，两种开场各用一家不同的陌生企业，每家至少两对独立对话，且各有两次可复核的顾问增量。交付、真实经营效果和商业转化分别判断。
 
-## 第一次向负责人交回什么
+## 回查上次交给负责人的材料
 
-先用一件生意讲清楚，再请负责人作决定。给出以下三样东西。
+以下三项已随审阅稿交回。日后若取得新证据，只更新受影响的判断。
 
 1. **一页复盘。** 并排放两厂当时可见的事实、调查团的选择、后来才有的证据和仍未知的事。附原件页码。只有以后实际取得可比对话，才并列顾问和直聊的逐轮原答及判定。
 2. **一条方法和一份测试方案。** 用一正一反两个情境演示怎样判。写清什么表现会推翻你对方法、触发时机或考题的解释。标明哪些已做、哪些只是提议。
 3. **下一步建议。** 说明最值得先消除的一个疑点、理由、代价和停止条件。若需要新增 Wayfinder 议题，列出原议题接不住的具体问题、依赖和答案将改变的决定。暂时说不清的保留为待澄清问题。是否需要专项地图，取决于这些决定之间的关系。
 
-[本轮审阅](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/140)继续开放，换材料不代表批准下一步投入。每轮只讨论当前能决定的分歧。提问前用 `grill-with-docs`、`grilling` 和 `domain-modeling`，附推荐答案。负责人确认的范围再落实到 GitHub。不要因为交接、认可判法或完成研究而自行解除暂停。
+后续如需[负责人作决定](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/162)，先核对选材结论和现有的暂停范围。每轮只讨论当前能决定的分歧。提问前用 `grill-with-docs`、`grilling` 和 `domain-modeling`，附推荐答案。负责人确认的范围再落实到 GitHub。不要因为交接、认可判法或完成研究而自行解除暂停。

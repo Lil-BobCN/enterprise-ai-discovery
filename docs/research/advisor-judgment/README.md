@@ -21,4 +21,4 @@
 
 [逐段读原案，先不看结论](case.md) · [怎样查到可以作决定](method.md) · [如何判断顾问多帮了什么](protocol.md) · [过去测试的局限](evidence.md)
 
-2026 年 12 月 22 日审阅稿。[审阅](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/140)仍开放，[小范围对照](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/142#issuecomment-7913659087)已归档，[整合顾问包](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/81)仍暂停。
+2026 年 12 月 22 日。[本轮审阅已结束](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/140#issuecomment-7935639809)，获准核实的[一份候选](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/161#issuecomment-7935765513)缺少初始委托证据，未采用。[小范围对照](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/142#issuecomment-7913659087)已归档，[整合顾问包](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/81)仍暂停。
