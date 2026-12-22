@@ -31,6 +31,8 @@
 
 **两条超出原问题的发现。** [调查会改变现场][]，介绍买家可能创造了机会，叫柜员登记离开人数也可能拖长队伍，后者尚属推测。[改做法会改变以后看得见的证据][]，减到 30 份再卖光，账上就看不出原本能否卖 40 份。要有改动前后的接待记录或独立观察才能分清。
 
+**2026 年 12 月 22 日补记 · 先查哪种损失？** [瓶厂与铁路的复算、原件和反例](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/5259adde3811502fbf826ec71926d8c1e9792958/docs/research/advisor-record-loss.md)。沿[瓶厂第 27–31 页](https://openjicareport.jica.go.jp/pdf/11681970_10.PDF#page=27)追到厂方技改计划，二厂好取样，一厂降次品率也列为重点。查英国铁路 `P-coded pre-cancellations`，按[表 3128](https://dataportal.orr.gov.uk/statistics/performance/p-coded-cancellations/table-3128-cancellations-by-operator-and-p-code-periodic/)复算首期 24 家，补回撤班后取消比例最高的公司换了，加权总量最高的没换。只为选比例最高的一家，固定其他数据，TransPennine 全程撤班在 351–535 趟时，部分撤班是否重复才可能改判。未得瓶厂逐次底表和逐趟调度单，不能据此给全厂排工序或核出旅客损失。
+
 ## 值不值得换办法，老板实际得到了什么？
 
 - **买分拣机能回本吗？** 多伦多图书馆的[任务书][]已有合仓计划。[顾问建议 11][]中的分拣机后来进入[追加预算申请第 1–2 页][]。这一步有客户行动。报告称 6.5 年回本，按一次付清、每年净省不变且不计利息，169 万加元除以 22.5 万约为 7.5 年，[要看实际用工和逐年收支][]。找装机记录的回查词是 `Ellesmere`、`38,024`。
