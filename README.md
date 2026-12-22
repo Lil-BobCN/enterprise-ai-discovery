@@ -1,5 +1,7 @@
 # 企业经营问题顾问
 
+**研究交接**　[旧测试出了哪些题，测到了顾问哪一步？](docs/research/advisor-test-history/README.md) 按经营问题查直接聊天、带顾问说明的原答和后来的更正。后续安排见[研究地图](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/172)。下方信息条件版开工示例保留当时的工作顺序。
+
 **从[信息条件版工作地图 #72](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/72)选任务，从最新的 `origin/main` 开分支。** 首项是 [#73 研究怎样验收](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/73)。先弄清老板照着答复会不会做错决定，再考虑怎样改顾问。
 
 当前的[信息条件版 1.0](skills/enterprise-discovery/SKILL.md)是内部候选，尚未通过交付验收。RC17 修订已停止。[总地图 #1](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/1)保留历次决定。任务状态、阻塞和结论以 GitHub 为准。

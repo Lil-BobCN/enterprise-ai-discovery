@@ -2,6 +2,8 @@
 
 这里保留新阶段会直接使用的原文。历版仅供复核，安装包以 [trial 目录](../../trial/) 为准。旧测试已公开给开发者，只能帮助诊断或复查回归。开展三路独立取证时，请先分别封存首稿，再看本页。
 
+想知道旧题究竟测到了哪一步，可从[旧测试交接](../research/advisor-test-history/README.md)开始。按[早期题与历版复验](../research/advisor-test-history/early.md)或[发奖、查账、采购和授权](../research/advisor-test-history/decisions.md)找老板的开场、哪组没加顾问说明、主持人何时给了提示，以及旧结论后来怎样改过。
+
 ## 查验收有没有改变顾问行为
 
 | 要核对的问题 | 主干上的原件 | 同时期的补充证据 |
