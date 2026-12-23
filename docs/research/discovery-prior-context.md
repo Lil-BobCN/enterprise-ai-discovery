@@ -36,6 +36,30 @@
 
 这里能看见顾问把管理者的行为也放进了讨论。哪一句话促使他这样问、两位管理者回去后有没有改变做法，现有材料都无法确认。作者在[第 152 页](https://www.metanoiainstituutti.fi/wp-content/uploads/2012/08/V%C3%84IT%C3%96SKIRJA-Puutio_Risto.pdf#page=152)也说明，研究没有查明两人是否把会上讨论的做法带回工作中。
 
+## 多谈一轮，谁对问题看得更清楚了？
+
+在[接下来的讨论](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/197)里，负责人选了我们读这场会的经过和芬兰企业的会议记录。我们同意分开看[认识上的进展和实际改善](../../GLOSSARY.md#人与-ai-共同解决问题)。要看出前者，得把同一个人先后的判断放在一起。要判断后者，得回到他希望改变的那件事上看结果。
+
+### 我们纠正了哪一处判断？
+
+AI 一度以为，这次多想了一步，才知道“如果分工确实能商量，就放下只能听命的猜想”。但[更早的芬兰案例笔记，第 61 行](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/67479b0658594316b7885855e91f832ea0f486aa/docs/research/advisor-commission-trace.md#L61)已经写了这条。[选定案例时的讨论](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/194#issuecomment-7985029560)也早就提出，要看员工能不能参与工作安排。把这两点算成项目这次才发现的事，会高估这轮讨论。
+
+读到第 25 行时，AI 已经提到顾问请员工想个替代词，既给了她表达意见的机会，也容易让谈话停在挑词上。负责人提醒，先看听的人想做什么、当时已经知道什么。回看顾问的开场，才有了他自己说过的依据。他希望大家能展开对话。这条依据让我们更有理由保留两种解释，仍不能确定他为什么这样接话。
+
+这次最能核实的变化，恰好是 AI 纠正了自己对这轮讨论的评价。起初只比了两次讨论，便以为撤回猜想的条件是新发现。再往前查，发现旧笔记已经写过。以后要判断我们多看清了什么，除了比较讨论前后说了什么，还得查更早的材料里有没有同一个判断。把旧判断重新用上，和第一次发现它，值得分开记。
+
+回看前后的记录，还有个容易带偏下一问的地方。[同一委托的另一篇研究，作者稿第 9–10 页](https://www.academia.edu/54130612/Inviting_Participation_in_Organizational_Change_Through_Ownership_Talk)交代，一些研发人员觉得客服同事在使唤自己。[论文第 143、145 页](https://www.metanoiainstituutti.fi/wp-content/uploads/2012/08/V%C3%84IT%C3%96SKIRJA-Puutio_Risto.pdf#page=143)也提到两部门的关系。不能把这段背景直接安到第一名员工身上。我们会先问“你想到的是哪一次？当时是谁向谁提了什么要求？”，等听完再判断要不要专门查主管派活。旧笔记已经提醒要问双方，这次回查纠正了我们只盯着主管的倾向。
+
+### 芬兰总监自己说了什么，又做了什么？
+
+顾问举例说，经理曾夸员工的报告写得好。总监接着说，得常想想十五年前的自己。当年要是上司肯定他做得好，他会高兴很久。这里能看见他用自己的经历解释一句肯定为什么有分量。不能断定他以前从没这样想过，也不能把经理早已做过的事算成会后的效果。[第 147 页片段 2，第 5–24 行及第 148 页分析](https://www.metanoiainstituutti.fi/wp-content/uploads/2012/08/V%C3%84IT%C3%96SKIRJA-Puutio_Risto.pdf#page=147)
+
+同场临近结束时，总监说旧习可能很难改。请两位管理者回看自己怎么派活的是顾问。作者把两人的简短回应理解为当场接受了建议。总监没有在这段话里自己举出一次派活，说今后准备怎样改。[第 149–150 页片段 3 及分析](https://www.metanoiainstituutti.fi/wp-content/uploads/2012/08/V%C3%84IT%C3%96SKIRJA-Puutio_Risto.pdf#page=149)
+
+后来第二次集体活动上，总监说着说着，意识到自己又要全讲完了，就让别人接着说。**这一次他确实让出了发言机会。** 当时顾问本来就请大家轮流说。仅凭这次让话，不能断定是上次谈话促成的，更不能推断回到岗位后，他改变了分工方式。[同一委托的作者稿第 20–21 页，片段 2a 第 13–17 行](https://www.academia.edu/54130612/Inviting_Participation_in_Organizational_Change_Through_Ownership_Talk)
+
+我们核到的片段没有交代某次日常工作里，谁提出了不同意见、安排有没有因此调整、后续合作有没有改善。现有记录能说明我们该去看什么，不能替这家企业回答结果怎样。
+
 ## 放回已有的研究框架
 
 [研究起点](https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/c9ae59f338de8725d8c72fc7d8bf3cb8469ee22c/docs/research/worldview-method-practice.md)谈到，人利用条件，也会在实践中改变条件。顾问把自己的理解说出口，员工便多了一种可以认同、修正或反驳的说法。提问和回应也在改变接下来能知道什么。
