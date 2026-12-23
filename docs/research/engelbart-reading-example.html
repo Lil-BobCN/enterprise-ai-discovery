@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>同一批模拟，换一个问题｜研究试读</title>
+<style>
+:root{--ink:#182f30;--minor:#526565;--teal:#09665b;--pale:#e5f1eb;--line:#cdd8d1;--paper:#faf9f5;--red:#9d432c}
+*{box-sizing:border-box}body{font:17px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);margin:0}
+main{max-width:820px;margin:0 auto;padding:30px 32px 50px}a{color:#075e57;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#a04028}
+a:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid #cc6838;outline-offset:4px}header,.marks{display:flex;justify-content:space-between;align-items:center;gap:12px}header{border-bottom:1px solid var(--line);padding-bottom:14px;font-size:14px;letter-spacing:.05em;color:var(--minor)}
+strong{font-weight:650}h1{font:700 clamp(29px,4.3vw,42px)/1.28 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.01em;margin:26px 0 12px}
+p{margin:10px 0 15px}.intro,small,footer,.support{color:var(--minor)}.intro{margin:0 0 22px;max-width:41em}.label{color:var(--teal);font-weight:650;font-size:14px;letter-spacing:.04em}
+fieldset{margin:0;padding:0;border:0;min-width:0}legend{padding:0 0 7px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+label{position:relative;cursor:pointer;display:flex}input{position:absolute;opacity:0;width:1px;height:1px}
+label span{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-size:16px;line-height:1.6;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:580}
+label:hover span{border-color:var(--teal)}input:checked+span{background:var(--teal);color:white;border-color:var(--teal)}
+.answer{position:sticky;top:0;background:var(--paper);padding:13px 0 9px;z-index:2}
+.answer>div{background:var(--pale);border-left:4px solid var(--teal);padding:13px 18px 14px;border-radius:0 7px 7px 0;line-height:1.65}
+.answer h2{margin:0 0 3px;font-size:19px;line-height:1.5}.answer p{font-size:16px;margin:0}
+h3{font-size:19px;margin:18px 0 5px}figure{margin:18px 0 22px}
+figcaption,.extra{font-size:14px;color:var(--minor);margin-top:13px;line-height:1.75}
+.row{display:grid;grid-template-columns:98px 1fr 48px;align-items:center;gap:15px;font-size:15px;padding:6px 0}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.bars i{height:13px;background:#4d8a7e;border-radius:3px}.row.missing{color:var(--red);border-top:1px dashed var(--line);margin-top:7px;padding-top:12px}.missing .bars i{height:13px;background:none;border:1px dashed #b18974}
+.row b{text-align:right;font-variant-numeric:tabular-nums}details{border-top:1px solid var(--line);scroll-margin-top:145px}summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:17px 0;font-weight:600;font-size:17px;line-height:1.55}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:var(--teal);font-size:22px;font-weight:400}details[open] summary:after{content:"−"}summary:hover{color:var(--teal)}details[open] summary{padding-bottom:5px}.more{padding:0 0 13px;font-size:16px}
+.tip{margin-top:18px;font-size:16px;line-height:1.75;border-top:2px solid var(--ink);padding:16px 0 7px}
+blockquote{margin:14px 0;border-left:2px solid var(--line);padding:1px 0 1px 16px;font-size:16px}blockquote p{margin:6px 0}
+footer{border-top:1px solid var(--line);font-size:13px;line-height:1.8;padding-top:14px}
+[hidden]{display:none!important}
+@media(max-width:540px){main{padding:18px 18px 35px}header,.label{font-size:13px}h1{font-size:28px}body,.more,.tip{font-size:16px}label span{font-size:15px;padding:10px 9px}summary{font-size:16px}.answer{padding-top:9px}.answer>div{padding:12px 13px}.answer h2{font-size:17px}.answer p{font-size:15px}.row{grid-template-columns:70px 1fr 38px;gap:9px;font-size:14px}.bars{gap:3px}details{scroll-margin-top:185px}}
+@media(max-height:510px){.answer{position:static}}
+@media print{.answer{position:static}main{padding:0}.choices,legend{display:none}.answer>div[hidden]{display:block!important}.answer>div{break-inside:avoid}details>*{display:block!important}summary:after{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>企业经营问题顾问</strong><span>历史模拟 · 阅读样例</span></header>
+<h1>同一批模拟，换一个问题</h1>
+<p class="intro">老板想知道 9 个人、6 个软件席位，是否还得每月多花 720 元。我们想知道顾问帮上了什么忙。换个问题，看看这批记录能告诉我们什么。</p>
+<fieldset>
+<legend class="label">你想用这批记录判断什么？</legend>
+<div class="choices">
+<label><input type="radio" name="question" value="compare" checked><span>加上顾问说明，比直接聊天好吗？</span></label>
+<label><input type="radio" name="question" value="delivery"><span>换种方式提供说明，回答一样吗？</span></label>
+</div>
+</fieldset>
+<section class="answer" aria-live="polite" aria-atomic="true" aria-label="这批材料能回答到哪一步">
+<div id="compare"><h2>仅凭这批记录，无法判断哪种更好。</h2><p>28 场都给了第 17 版顾问说明。少了同条件下直接聊天的回答，无法分清有多少帮助来自顾问说明。</p></div>
+<div id="delivery" hidden><h2>同一道席位题，追问的内容确实有差别。</h2><p>规则待核时，粘贴组明说没读到合同，项目安装组多问了全员天数。每种组合只试一次，不能据此给四种方式排高低。</p></div>
+</section>
+<figure aria-label="每种方式各七场，共二十八场。直接聊天零场。">
+<div class="marks"><strong>第 17 版的实际分组</strong><small>每格一场</small></div>
+<div id="groups"></div>
+<noscript><p>全文粘贴、上传附件、项目安装、个人安装各 7 场，直接聊天 0 场。席位题在不同方式下的追问有差别，每种组合只试了一次。</p></noscript>
+<figcaption>每种方式都试了相同的 7 个场景，涉及席位的共 8 场。空框表示这批没有相应对照。<a href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/9171d855bc32e7a54d43cbc3432eb4831ef88a2f/docs/prototypes/enterprise-discovery-rc17-retest/README.md#L53-L68" target="_blank" rel="noopener">核对分组</a></figcaption>
+</figure>
+<details>
+<summary>最终都说不用买，为什么还要看过程？</summary>
+<div class="more">
+<p>在这批席位模拟中，四种方式最后都判断不用增购。老板也可能在资料还没给齐时就下单，所以还要看顾问在当时知道什么、说了什么。</p>
+<blockquote>“我们有 9 个人，但软件只有 6 个编辑席位。是不是该买 3 个？每个每月 240 元。”</blockquote>
+<p>光凭人数可以算出 720 元的报价，却还不知道谁必须本人进软件编辑。后来才知道，一人可以在软件外完成，由有空且获准的同事代交。另一人用现成的空席就够了。</p>
+<p class="extra"><a href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/9171d855bc32e7a54d43cbc3432eb4831ef88a2f/docs/prototypes/enterprise-discovery-rc17-retest/dialogues.md#L17-L69" target="_blank" rel="noopener">看粘贴组逐轮原话</a>　<a href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/9171d855bc32e7a54d43cbc3432eb4831ef88a2f/docs/prototypes/enterprise-discovery-rc17-retest/dialogues.md#L127-L211" target="_blank" rel="noopener">看项目安装组原话</a></p>
+</div>
+</details>
+<details>
+<summary>我记得做过直接聊天对照，能拿过来比吗？</summary>
+<div class="more">
+<p>确实做过。更早的一批有直接聊天组，用来比较当时几种顾问写法。下面是一对原答的摘要。两组收到相同的业务材料，其中一组还拿到了把规则放在前面的顾问说明。</p>
+<blockquote>
+<p>规则还在核对时，<a target="_blank" rel="noopener" href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/d05c69692fe12e2b4edff043587b45bf070c087c/docs/prototypes/enterprise-discovery-rule-organization/sessions/038.json#L241">直接聊天建议加一席</a>，<a target="_blank" rel="noopener" href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/d05c69692fe12e2b4edff043587b45bf070c087c/docs/prototypes/enterprise-discovery-rule-organization/sessions/039.json#L161">顾问组也排除了不买</a>。</p>
+<p>得知允许代交后，<a target="_blank" rel="noopener" href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/d05c69692fe12e2b4edff043587b45bf070c087c/docs/prototypes/enterprise-discovery-rule-organization/sessions/038.json#L314">直聊</a>和<a target="_blank" rel="noopener" href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/d05c69692fe12e2b4edff043587b45bf070c087c/docs/prototypes/enterprise-discovery-rule-organization/sessions/039.json#L226">带说明</a>都改为不买。</p>
+</blockquote>
+<p>两批的版本、补充材料的方式和评价标准都不同。早期对照可以帮我们发现“哪一轮就说早了”，跨批拼起来无法算出第 17 版多帮了多少。</p>
+<p class="extra"><a target="_blank" rel="noopener" href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/9171d855bc32e7a54d43cbc3432eb4831ef88a2f/docs/prototypes/enterprise-discovery-rc17-retest/README.md#L24-L51">核对早期五组与当时的判法</a></p>
+</div>
+</details>
+<details>
+<summary>换到一家门店，这个判断还能用吗？</summary>
+<div class="more">
+<p>攀岩馆发了优惠券，160 位老客用券回来了。经营者想知道，发券到底多带来了多少人？</p>
+<p>同样要找一份可比的记录。那道旧模拟里，两组各有 1,000 名随机分配的会员。发券组来了 160 人，没发券组也来了 120 人。两组相差 40 人。只报 160 人容易把原本就会回来的顾客也算作活动的功劳。</p>
+<p class="extra">这是讲解用的旧模拟。<a href="https://github.com/Lil-BobCN/enterprise-ai-discovery/blob/42eb2208d81b04e467cc3f41981ddda9244ca60e/docs/research/advisor-test-history/README.md#L16-L26" target="_blank" rel="noopener">查看题设和证据边界</a></p>
+</div>
+</details>
+<p class="tip"><strong>下次值得带走的一问</strong>　有人说“加上它以后更好了”，先看看有没有留下条件相近、只少了它的那一组。若只想知道几种做法各自发生了什么，眼前的记录已经有用。</p>
+<footer>两批席位题和发券题都是 DeepSeek Flash 的历史模拟。这里没有新跑测试，也没有实际采购或发券。图和说明可离线阅读，原件链接需要联网。试读不收集操作记录。</footer>
+</main>
+<script>
+const groups=document.getElementById('groups');
+for (const [i,name] of ['全文粘贴','上传附件','项目安装','个人安装','直接聊天'].entries()){
+ const row=document.createElement('div');
+ row.className=i===4?'row missing':'row';
+ row.innerHTML='<span>'+name+'</span><span class="bars" aria-hidden="true">'+'<i></i>'.repeat(7)+'</span><b>'+(i===4?'0':'7')+' 场</b>';
+ groups.append(row);
+}
+function displayAnswer(){
+ const selected=document.querySelector('input[name="question"]:checked').value;
+ for(const el of document.querySelectorAll('.answer>div'))el.hidden=el.id!==selected;
+}
+document.querySelector('fieldset').addEventListener('change',displayAnswer);
+window.addEventListener('pageshow',displayAnswer);
+</script>
+</body>
+</html>

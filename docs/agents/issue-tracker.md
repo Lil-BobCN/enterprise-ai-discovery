@@ -24,6 +24,8 @@
 
 ## Wayfinder
 
+本项目用[逻辑分解](wayfinder-decomposition.md)补充 Wayfinder。建图、拆题或重排阶段前，先核对目标、实际问题、已有证据和前后依赖。不同分析角度可以指向同一个决定，不按角度逐个建票。下列地图结构和 GitHub 操作沿用原约定。
+
 - **工作地图**。以带 `wayfinder:map` 标签的议题保存工作笔记、已做决定和待澄清问题。每个子任务使用一个子议题。无法建立子议题关系时，在工作地图的任务列表中添加子议题链接。
 - **子议题类型**。用 `wayfinder:<type>` 记录类型，取值为 `research`、`prototype`、`grilling` 或 `task`。
 - **选取并认领**。从工作地图的未关闭子议题中选取无阻塞、未分配的议题。开工前用 `gh issue edit <编号> --add-assignee @me` 认领。
