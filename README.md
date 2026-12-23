@@ -1,6 +1,6 @@
 # 企业经营问题顾问
 
-> **人与 AI 共同实践研究**　[从这里接手](docs/prompts/start-practice-research.md) · [研究总地图](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/185) · [第一轮实践](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/186)。下方保留顾问项目早期的开工记录，当前任务与进度请查对应地图。
+> **人与 AI 共同实践研究**　[从这里接手](docs/prompts/start-practice-research.md) · [研究总地图](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/185) · [第一轮结论](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/186#issuecomment-7982394358)。下方保留顾问项目早期的开工记录，当前任务与进度请查对应地图。
 
 **从[信息条件版工作地图 #72](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/72)选任务，从最新的 `origin/main` 开分支。** 首项是 [#73 研究怎样验收](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/73)。先弄清老板照着答复会不会做错决定，再考虑怎样改顾问。
 
