@@ -24,7 +24,9 @@
 
 **先看两种成绩怎样分开。** [贝里和布罗德本特 1984 年三项实验的原刊摘要](https://journals.sagepub.com/doi/abs/10.1080/14640748408402156)报告，练习改善了控制成绩，事后问卷未见相应改善。单给口头指导，问卷进步，控制成绩未见相应进步。但把指导和边做边说结合起来，控制成绩也进步了。听来的知识有时能帮上手，不能单凭前两项结果认定它妨碍操作。这里核到摘要，未据此比较各组效果大小。
 
-**再看两种成绩究竟考了什么。** [布赫纳等 1995 年实验二，第 177–179 页表 3、4](https://www.psychologie.uni-heidelberg.de/ae/allg/mitarb/jf/Buchner_Funke_Ber_1995_QJEP.pdf#page=12)让人调人手，争取让模拟糖厂的产量落在目标附近。一共三轮，每轮操作 20 次。问卷有 24 题，给出原先情况和操作，问接下来会怎样。研究者另数每人实际遇见过多少种“原先产量、所用人手、随后产量”的组合。
+**再看两种成绩究竟考了什么。** [布赫纳等 1995 年实验二，第 177–179 页表 3、4](https://www.psychologie.uni-heidelberg.de/ae/allg/mitarb/jf/Buchner_Funke_Ber_1995_QJEP.pdf#page=12)让人调人手，争取让模拟糖厂的产量落在目标附近。一共三轮，每轮操作 20 次。问卷有 24 题，每题先给三次用工与产量记录，再给下一次用工人数，请人预测产量。研究者另数每个人在练习中遇到过多少种变化。
+
+例如，原先产量是 5,000 吨，下一步用 800 人。按[第 168 页表 1 的基础规则](https://www.psychologie.uni-heidelberg.de/ae/allg/mitarb/jf/Buchner_Funke_Ber_1995_QJEP.pdf#page=3)，接下来应是 11,000 吨。模拟还会加随机波动。问卷要人从用工人数推产量，操作要人从目标产量倒推用工人数。[第 171–172 页](https://www.psychologie.uni-heidelberg.de/ae/allg/mitarb/jf/Buchner_Funke_Ber_1995_QJEP.pdf#page=6)说明了波动与题型。
 
 | 实验二的安排 | 平均遇见多少种变化 | 问卷平均答对几题 |
 | --- | ---: | ---: |
