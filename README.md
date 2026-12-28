@@ -2,7 +2,7 @@
 
 本仓库有两条工作线。打开相应的总图，就能看到已经作出的决定，以及还有哪些问题值得查。
 
-- [人与 AI 共同实践](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/185)研究怎样发现问题、解决问题，让人掌握方向，也能把学到的判断用在别处。[三层研究的起点和查法](docs/research/research-methods.md)说明怎样从已有知识出发，拆解目标、选择方法。
+- [人与 AI 共同实践](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/185)研究怎样发现问题、解决问题，让人掌握方向，也能把学到的判断用在别处。[首版研究方法论](docs/research/research-methods.md)说明怎样拆解目标和选择方法。[三层研究的总体设计](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/207)安排从一般理论到企业顾问、再到智能体的研究。
 - [企业经营顾问](https://github.com/Lil-BobCN/enterprise-ai-discovery/issues/1)研究怎样帮助老板改善经营。[信息条件版 1.0](skills/enterprise-discovery/SKILL.md)是内部候选，尚未通过交付验收。旧版 RC17 已停止修订。
 
 ## 在新对话里接手
